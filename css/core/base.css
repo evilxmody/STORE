@@ -1,0 +1,199 @@
+/* ==========================================================
+   BASE LAYOUT
+========================================================== */
+
+html,
+body{
+
+    background:var(--color-bg);
+
+    color:var(--color-text);
+
+    transition:
+    background var(--transition),
+    color var(--transition);
+
+}
+
+/* ==========================================================
+   CONTAINER
+========================================================== */
+
+.container{
+
+    width:min(var(--container),92%);
+
+    margin-inline:auto;
+
+}
+
+/* ==========================================================
+   SECTIONS
+========================================================== */
+
+.section{
+
+    padding-block:var(--space-11);
+
+}
+
+.section-sm{
+
+    padding-block:var(--space-8);
+
+}
+
+.section-lg{
+
+    padding-block:calc(var(--space-12) + var(--space-8));
+
+}
+
+/* ==========================================================
+   GRID
+========================================================== */
+
+.grid{
+
+    display:grid;
+
+}
+
+.flex{
+
+    display:flex;
+
+}
+
+.center{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+/* ==========================================================
+   CARD
+========================================================== */
+
+.card,
+.panel{
+
+    background:var(--color-surface);
+
+    border:1px solid var(--color-border);
+
+    border-radius:var(--radius-lg);
+
+    box-shadow:var(--shadow-sm);
+
+    transition:all var(--transition);
+
+}
+
+.card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:var(--shadow-md);
+
+}
+
+/* ==========================================================
+   DIVIDER
+========================================================== */
+
+.hr{
+
+    height:1px;
+
+    background:var(--color-border);
+
+    border:none;
+
+    margin-block:var(--space-8);
+
+}
+
+/* ==========================================================
+   SCROLLBAR
+========================================================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:var(--color-bg);
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:var(--color-primary);
+
+    border-radius:999px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:var(--color-primary-hover);
+
+}
+
+/* Firefox */
+
+*{
+
+    scrollbar-width:thin;
+
+    scrollbar-color:
+    var(--color-primary)
+    var(--color-bg);
+
+}
+
+/* ==========================================================
+   FOCUS
+========================================================== */
+
+:focus-visible{
+
+    outline:2px solid var(--color-primary);
+
+    outline-offset:2px;
+
+}
+
+/* ==========================================================
+   IMAGES
+========================================================== */
+
+img{
+
+    user-select:none;
+
+    -webkit-user-drag:none;
+
+}
+
+/* ==========================================================
+   TRANSITIONS
+========================================================== */
+
+a,
+button,
+input,
+textarea,
+select{
+
+    transition:all var(--transition);
+
+}

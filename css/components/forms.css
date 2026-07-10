@@ -1,0 +1,274 @@
+/* ==========================================================
+   FORM LAYOUT
+========================================================== */
+
+.form{
+    display:grid;
+    gap:var(--space-6);
+}
+
+.field{
+    display:flex;
+    flex-direction:column;
+    gap:var(--space-2);
+}
+
+.field-label{
+    font-size:var(--fs-sm);
+    font-weight:var(--fw-medium);
+    color:var(--color-text-light);
+}
+
+/* ==========================================================
+   INPUTS
+========================================================== */
+
+.input,
+.textarea,
+.select,
+input,
+textarea,
+select{
+
+    width:100%;
+
+    min-height:var(--input-height);
+
+    padding:0 var(--space-5);
+
+    border:1px solid var(--color-border);
+
+    border-radius:var(--radius-md);
+
+    background:var(--color-surface);
+
+    color:var(--color-text);
+
+    transition:all var(--transition);
+
+}
+
+textarea{
+
+    min-height:160px;
+
+    padding:var(--space-4);
+
+    resize:vertical;
+
+}
+
+.input:hover,
+.textarea:hover,
+.select:hover,
+input:hover,
+textarea:hover,
+select:hover{
+
+    border-color:var(--color-primary);
+
+}
+
+.input:focus,
+.textarea:focus,
+.select:focus,
+input:focus,
+textarea:focus,
+select:focus{
+
+    border-color:var(--color-primary);
+
+    box-shadow:0 0 0 4px var(--ripple);
+
+}
+
+/* ==========================================================
+   PLACEHOLDER
+========================================================== */
+
+::placeholder{
+
+    color:var(--color-text-muted);
+
+}
+
+/* ==========================================================
+   SEARCH
+========================================================== */
+
+.search-box{
+
+    position:relative;
+
+}
+
+.search-box input{
+
+    padding-inline-start:48px;
+
+}
+
+.search-box svg,
+.search-box i{
+
+    position:absolute;
+
+    left:18px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:var(--color-text-muted);
+
+}
+
+/* ==========================================================
+   SELECT
+========================================================== */
+
+select{
+
+    appearance:none;
+
+    cursor:pointer;
+
+}
+
+/* ==========================================================
+   CHECKBOX
+========================================================== */
+
+.checkbox{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    cursor:pointer;
+
+}
+
+.checkbox input{
+
+    width:20px;
+
+    height:20px;
+
+}
+
+/* ==========================================================
+   RADIO
+========================================================== */
+
+.radio{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+/* ==========================================================
+   SWITCH
+========================================================== */
+
+.switch{
+
+    position:relative;
+
+    width:52px;
+
+    height:30px;
+
+}
+
+.switch input{
+
+    display:none;
+
+}
+
+.switch-slider{
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:999px;
+
+    background:var(--color-border);
+
+    transition:var(--transition);
+
+}
+
+.switch-slider::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:24px;
+
+    height:24px;
+
+    left:3px;
+
+    top:3px;
+
+    border-radius:50%;
+
+    background:white;
+
+    transition:var(--transition);
+
+}
+
+.switch input:checked + .switch-slider{
+
+    background:var(--color-primary);
+
+}
+
+.switch input:checked + .switch-slider::before{
+
+    transform:translateX(22px);
+
+}
+
+/* ==========================================================
+   VALIDATION
+========================================================== */
+
+.is-error{
+
+    border-color:var(--color-danger)!important;
+
+}
+
+.is-success{
+
+    border-color:var(--color-success)!important;
+
+}
+
+.error-text{
+
+    font-size:var(--fs-sm);
+
+    color:var(--color-danger);
+
+}
+
+.success-text{
+
+    font-size:var(--fs-sm);
+
+    color:var(--color-success);
+
+}

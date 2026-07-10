@@ -1,0 +1,164 @@
+/* ==========================================================
+   KEYFRAMES
+========================================================== */
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes fadeDown{
+from{
+opacity:0;
+transform:translateY(-40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes scaleIn{
+from{
+opacity:0;
+transform:scale(.92);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+@keyframes modalIn{
+from{
+opacity:0;
+transform:translateY(25px) scale(.96);
+}
+to{
+opacity:1;
+transform:translateY(0) scale(1);
+}
+}
+
+@keyframes toastIn{
+from{
+opacity:0;
+transform:translateY(-20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes float{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-10px);
+}
+}
+
+@keyframes pulse{
+0%{
+box-shadow:0 0 0 0 rgba(0,0,0,.2);
+}
+100%{
+box-shadow:0 0 0 18px transparent;
+}
+}
+
+@keyframes shine{
+0%{
+left:-100%;
+}
+100%{
+left:120%;
+}
+}
+
+@keyframes skeleton{
+0%{
+background-position:-200px 0;
+}
+100%{
+background-position:calc(200px + 100%) 0;
+}
+}
+
+/* ==========================================================
+   CLASSES
+========================================================== */
+
+.fade-in{
+animation:fadeIn .5s ease both;
+}
+
+.fade-up{
+animation:fadeUp .7s ease both;
+}
+
+.fade-down{
+animation:fadeDown .7s ease both;
+}
+
+.scale-in{
+animation:scaleIn .45s ease both;
+}
+
+.float{
+animation:float 4s ease-in-out infinite;
+}
+
+.pulse{
+animation:pulse 2s infinite;
+}
+
+/* Reveal */
+
+.reveal{
+
+opacity:0;
+
+transform:translateY(40px);
+
+transition:all .8s ease;
+
+}
+
+.reveal.active{
+
+opacity:1;
+
+transform:none;
+
+}
+
+/* Skeleton */
+
+.skeleton{
+
+background:linear-gradient(
+90deg,
+var(--color-surface-2) 25%,
+rgba(255,255,255,.4) 50%,
+var(--color-surface-2) 75%
+);
+
+background-size:400px 100%;
+
+animation:skeleton 1.4s infinite linear;
+
+}

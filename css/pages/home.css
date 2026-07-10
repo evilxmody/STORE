@@ -1,0 +1,64 @@
+/* ==========================================================
+   HOME PAGE EXTRAS
+========================================================== */
+
+.empty-state{
+    text-align:center;
+    padding:var(--space-11) 0;
+}
+
+.empty-title{
+    font-size:var(--fs-lg);
+    font-weight:var(--fw-semibold);
+    margin-bottom:var(--space-2);
+}
+
+.empty-subtitle{
+    color:var(--color-text-light);
+}
+
+/* FEATURES */
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:var(--space-6);
+    padding-block:var(--space-10);
+}
+
+.feature-card{
+    text-align:center;
+    padding:var(--space-7) var(--space-5);
+    border-radius:var(--radius-lg);
+    background:var(--color-surface);
+    border:1px solid var(--color-border);
+}
+
+.feature-icon{
+    width:56px;
+    height:56px;
+    margin-inline:auto;
+    margin-bottom:var(--space-4);
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:var(--color-surface-2);
+    font-size:var(--fs-xl);
+}
+
+.feature-card h3{
+    font-size:var(--fs-md);
+    font-weight:var(--fw-bold);
+    margin-bottom:var(--space-1);
+}
+
+.feature-card p{
+    color:var(--color-text-light);
+    font-size:var(--fs-sm);
+}
+
+@media (max-width:768px){
+    .features{
+        grid-template-columns:1fr;
+    }
+}

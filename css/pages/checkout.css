@@ -1,0 +1,105 @@
+/* ==========================================================
+   CHECKOUT PAGE
+========================================================== */
+
+.checkout-section{
+    padding:var(--space-6);
+    border-radius:var(--radius-lg);
+    background:var(--color-surface);
+    border:1px solid var(--color-border);
+    margin-bottom:var(--space-5);
+}
+
+.checkout-payment-select{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:var(--space-3);
+}
+
+/* PAYMENT METHODS */
+
+.payment-methods{
+    display:flex;
+
+    flex-direction:column;
+
+    gap:var(--space-3);
+}
+
+.payment-card{
+    display:flex;
+    align-items:center;
+    gap:var(--space-3);
+    padding:var(--space-4);
+    border-radius:var(--radius-md);
+    border:1px solid var(--color-border);
+    cursor:pointer;
+    transition:var(--transition-fast);
+}
+
+.payment-card:hover{
+    border-color:var(--color-primary-soft);
+}
+
+.payment-card.active{
+    border-color:var(--color-primary);
+    box-shadow:0 0 0 2px var(--color-primary-soft) inset;
+}
+
+.payment-icon{
+    width:40px;
+    height:40px;
+    display:grid;
+    place-items:center;
+    border-radius:var(--radius-sm);
+    background:var(--color-surface-2);
+    font-size:var(--fs-lg);
+}
+
+.payment-details{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+}
+
+.payment-note{
+    font-size:var(--fs-xs);
+    color:var(--color-text-muted);
+}
+
+.payment-badges{
+    display:flex;
+    gap:var(--space-3);
+    flex-wrap:wrap;
+}
+
+/* COUPON */
+
+.coupon-box{
+    display:flex;
+    gap:var(--space-3);
+}
+
+.coupon-box .input{
+    flex:1;
+}
+
+/* ORDER SUMMARY */
+
+.summary{
+    display:flex;
+    flex-direction:column;
+    gap:var(--space-3);
+}
+
+.summary-item{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    font-size:var(--fs-sm);
+    color:var(--color-text-light);
+}
+
+.summary-item strong{
+    color:var(--color-text);
+}

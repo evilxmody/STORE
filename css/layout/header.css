@@ -1,0 +1,278 @@
+/* ==========================================================
+   HEADER
+========================================================== */
+
+.app-header{
+
+    position:sticky;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:var(--header-height);
+
+    z-index:var(--z-header);
+
+    background:var(--glass-bg);
+
+    backdrop-filter:blur(18px);
+
+    -webkit-backdrop-filter:blur(18px);
+
+    border-bottom:1px solid var(--glass-border);
+
+    transition:all var(--transition);
+
+}
+
+.app-header.scrolled{
+
+    box-shadow:var(--shadow-md);
+
+}
+
+/* ==========================================================
+   HEADER ROW
+========================================================== */
+
+.header-row{
+
+    height:100%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:var(--space-6);
+
+}
+
+/* ==========================================================
+   LOGO
+========================================================== */
+
+.brand{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:var(--space-3);
+
+}
+
+.brand-mark{
+
+    width:46px;
+
+    height:46px;
+
+    border-radius:50%;
+
+    background:linear-gradient(
+        135deg,
+        var(--color-primary),
+        var(--color-primary-hover)
+    );
+
+    box-shadow:var(--glow);
+
+}
+
+.brand-text{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.brand-name{
+
+    font-size:1.25rem;
+
+    font-weight:var(--fw-black);
+
+    letter-spacing:.08em;
+
+}
+
+.brand-tagline{
+
+    font-size:var(--fs-xs);
+
+    color:var(--color-text-light);
+
+}
+
+/* ==========================================================
+   NAVIGATION
+========================================================== */
+
+.nav{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:var(--space-6);
+
+}
+
+.nav-link{
+
+    position:relative;
+
+    padding:10px 0;
+
+    font-weight:var(--fw-medium);
+
+    color:var(--color-text-light);
+
+    transition:var(--transition);
+
+}
+
+.nav-link:hover{
+
+    color:var(--color-primary);
+
+}
+
+.nav-link.active{
+
+    color:var(--color-primary);
+
+}
+
+.nav-link::after{
+
+    content:"";
+
+    position:absolute;
+
+    bottom:-2px;
+
+    left:0;
+
+    width:0;
+
+    height:2px;
+
+    background:var(--color-primary);
+
+    transition:var(--transition);
+
+}
+
+.nav-link:hover::after,
+
+.nav-link.active::after{
+
+    width:100%;
+
+}
+
+/* ==========================================================
+   ACTIONS
+========================================================== */
+
+.header-actions{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:var(--space-3);
+
+}
+
+/* ==========================================================
+   SEARCH
+========================================================== */
+
+.header-search{
+
+    width:320px;
+
+    position:relative;
+
+}
+
+.header-search input{
+
+    padding-inline:48px 18px;
+
+    border-radius:999px;
+
+}
+
+.header-search svg{
+
+    position:absolute;
+
+    left:18px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    color:var(--color-text-muted);
+
+}
+
+/* ==========================================================
+   BADGE
+========================================================== */
+
+.cart-btn{
+
+    position:relative;
+
+}
+
+.cart-count,
+.badge{
+
+    position:absolute;
+
+    top:-6px;
+
+    right:-6px;
+
+    min-width:22px;
+
+    height:22px;
+
+    padding-inline:6px;
+
+    border-radius:999px;
+
+    display:grid;
+
+    place-items:center;
+
+    background:var(--color-primary);
+
+    color:#fff;
+
+    font-size:11px;
+
+    font-weight:700;
+
+}
+
+/* ==========================================================
+   MOBILE MENU BUTTON
+========================================================== */
+
+.menu-toggle{
+
+    display:none;
+
+}

@@ -1,0 +1,150 @@
+/* ==========================================================
+   SHARED INNER PAGE LAYOUT
+   (used across checkout / product / admin / contact / track / legal pages)
+========================================================== */
+
+.page{
+    padding-block:var(--space-9) var(--space-11);
+}
+
+.crumbs{
+    display:flex;
+    align-items:center;
+    gap:var(--space-2);
+    font-size:var(--fs-sm);
+    color:var(--color-text-light);
+    margin-bottom:var(--space-6);
+}
+
+.crumbs a{
+    color:var(--color-text-light);
+}
+
+.crumbs a:hover{
+    color:var(--color-primary);
+}
+
+.split{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:var(--space-8);
+}
+
+.two-col{
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:var(--space-8);
+    align-items:start;
+}
+
+.muted{
+    color:var(--color-text-light);
+}
+
+.tiny{
+    font-size:var(--fs-xs);
+    color:var(--color-text-muted);
+}
+
+.subtle-link,
+.link-btn{
+    color:var(--color-primary);
+    font-weight:var(--fw-medium);
+    text-decoration:underline;
+    text-underline-offset:3px;
+}
+
+.subtle-link:hover,
+.link-btn:hover{
+    color:var(--color-primary-hover);
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:var(--space-4);
+}
+
+.form-grid .field.full{
+    grid-column:1 / -1;
+}
+
+@media (max-width:640px){
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+/* ==========================================================
+   LEGAL / STATIC PAGES (privacy, terms, shipping-returns)
+========================================================== */
+
+.legal-page{
+    max-width:820px;
+    margin-inline:auto;
+}
+
+.policy-hero{
+    text-align:center;
+    padding-bottom:var(--space-8);
+}
+
+.policy-hero h1{
+    font-size:var(--fs-2xl);
+    font-weight:var(--fw-bold);
+    margin-bottom:var(--space-3);
+}
+
+.policy-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:var(--space-6);
+}
+
+.policy-stack{
+    display:flex;
+    flex-direction:column;
+    gap:var(--space-6);
+}
+
+.policy-stack h2,
+.policy-stack h3{
+    margin-bottom:var(--space-2);
+}
+
+@media (max-width:768px){
+    .split,
+    .two-col,
+    .policy-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+/* ==========================================================
+   CONTACT PAGE
+========================================================== */
+
+.contact-form{
+    display:flex;
+    flex-direction:column;
+    gap:var(--space-4);
+}
+
+.contact-info{
+    display:flex;
+    flex-direction:column;
+    gap:var(--space-5);
+}
+
+.info-list{
+    display:flex;
+    flex-direction:column;
+    gap:var(--space-4);
+}
+
+.faq-shortcut{
+    margin-top:var(--space-6);
+    padding:var(--space-5);
+    border-radius:var(--radius-md);
+    background:var(--color-surface-2);
+}

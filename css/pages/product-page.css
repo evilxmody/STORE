@@ -1,0 +1,247 @@
+/* ==========================================================
+   PRODUCT PAGE
+========================================================== */
+
+.gallery{
+    position:relative;
+}
+
+.product-slider{
+    position:relative;
+    aspect-ratio:1/1;
+    border-radius:var(--radius-lg);
+    overflow:hidden;
+    background:var(--color-surface-2);
+}
+
+.slider-track{
+    display:flex;
+    width:100%;
+    height:100%;
+    transition:transform var(--transition-slow);
+}
+
+.slider-track img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    flex-shrink:0;
+}
+
+.slider-btn{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    z-index:2;
+    background:var(--glass-bg);
+    backdrop-filter:blur(10px);
+}
+
+.slider-btn.prev{
+    left:var(--space-4);
+}
+
+.slider-btn.next{
+    right:var(--space-4);
+}
+
+.slider-dots{
+    display:flex;
+    justify-content:center;
+    gap:var(--space-2);
+    margin-top:var(--space-4);
+}
+
+.slider-dots span{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:var(--color-border);
+    cursor:pointer;
+}
+
+.slider-dots span.active{
+    background:var(--color-primary);
+}
+
+.thumbs{
+    display:flex;
+    gap:var(--space-3);
+    margin-top:var(--space-4);
+    overflow-x:auto;
+}
+
+.thumbs button{
+    width:72px;
+    height:72px;
+    flex-shrink:0;
+    border-radius:var(--radius-sm);
+    overflow:hidden;
+    border:2px solid transparent;
+}
+
+.thumbs button.active{
+    border-color:var(--color-primary);
+}
+
+.thumbs img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* PRODUCT INFO */
+
+.product-title{
+    font-size:var(--fs-2xl);
+    font-weight:var(--fw-bold);
+}
+
+.price-row{
+    display:flex;
+    align-items:center;
+    gap:var(--space-3);
+}
+
+.compare{
+    color:var(--color-text-muted);
+    text-decoration:line-through;
+    font-size:var(--fs-md);
+}
+
+.product-meta{
+    display:flex;
+    flex-direction:column;
+    gap:var(--space-2);
+}
+
+.meta-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    font-size:var(--fs-sm);
+    color:var(--color-text-light);
+}
+
+.desc{
+    color:var(--color-text-light);
+    line-height:1.7;
+}
+
+.bullets{
+    display:flex;
+    flex-direction:column;
+    gap:var(--space-2);
+    padding-inline-start:var(--space-5);
+}
+
+.specs{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:var(--space-2) var(--space-6);
+}
+
+.totals{
+    display:flex;
+    flex-direction:column;
+    gap:var(--space-2);
+}
+
+.totals-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+/* ZOOM */
+
+.zoom-overlay{
+    position:fixed;
+    inset:0;
+    z-index:var(--z-modal);
+    background:var(--overlay-dark);
+    display:grid;
+    place-items:center;
+}
+
+.zoom-image{
+    max-width:90vw;
+    max-height:90vh;
+    object-fit:contain;
+    border-radius:var(--radius-md);
+}
+
+.zoom-preview{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background-repeat:no-repeat;
+    opacity:0;
+    transition:var(--transition-fast);
+}
+
+/* REVIEWS */
+
+.product-extra{
+    padding-block:var(--space-9);
+    border-top:1px solid var(--color-border);
+}
+
+.grid-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:var(--space-6);
+}
+
+.review-layout{
+    display:grid;
+    grid-template-columns:280px 1fr;
+    gap:var(--space-8);
+}
+
+.review-score{
+    text-align:center;
+}
+
+.review-score strong{
+    font-size:var(--fs-3xl);
+    font-weight:var(--fw-black);
+    display:block;
+}
+
+.rating-stars{
+    color:var(--color-star);
+    font-size:var(--fs-lg);
+}
+
+.rating-breakdown{
+    display:flex;
+    flex-direction:column;
+    gap:var(--space-2);
+    margin-top:var(--space-4);
+}
+
+.reviews-list{
+    display:flex;
+    flex-direction:column;
+    gap:var(--space-5);
+}
+
+.mini-products{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:var(--space-5);
+}
+
+@media (max-width:900px){
+    .review-layout{
+        grid-template-columns:1fr;
+    }
+    .mini-products{
+        grid-template-columns:repeat(2,1fr);
+    }
+    .specs{
+        grid-template-columns:1fr;
+    }
+}

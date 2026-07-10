@@ -1,0 +1,146 @@
+/* ==========================================================
+   DESIGN TOKENS
+========================================================== */
+
+:root{
+
+/* COLORS */
+
+--color-primary:#556B4F;
+--color-primary-hover:#6B805F;
+--color-primary-soft:#8B9B82;
+
+--color-success:#22C55E;
+--color-warning:#F59E0B;
+--color-danger:#EF4444;
+--color-star:#FBBF24;
+
+--color-bg:#F7F7F4;
+--color-surface:#FFFFFF;
+--color-surface-2:#F3F4F6;
+
+--color-text:#111827;
+--color-text-light:#6B7280;
+--color-text-muted:#9CA3AF;
+
+--color-border:#E5E7EB;
+
+--color-white:#FFFFFF;
+--color-black:#000000;
+
+/* GLASS */
+
+--glass-bg:rgba(255,255,255,.75);
+--glass-border:rgba(255,255,255,.30);
+
+/* OVERLAY */
+
+--overlay-dark:rgba(0,0,0,.55);
+
+/* SPACING */
+
+--space-1:4px;
+--space-2:8px;
+--space-3:12px;
+--space-4:16px;
+--space-5:20px;
+--space-6:24px;
+--space-7:32px;
+--space-8:40px;
+--space-9:48px;
+--space-10:64px;
+--space-11:80px;
+--space-12:96px;
+
+/* RADIUS */
+
+--radius-xs:8px;
+--radius-sm:12px;
+--radius-md:16px;
+--radius-lg:24px;
+--radius-xl:32px;
+--radius-full:999px;
+
+/* SHADOW */
+
+--shadow-xs:0 2px 8px rgba(0,0,0,.05);
+--shadow-sm:0 6px 18px rgba(0,0,0,.06);
+--shadow-md:0 14px 35px rgba(0,0,0,.08);
+--shadow-lg:0 24px 55px rgba(0,0,0,.12);
+--shadow-xl:0 35px 80px rgba(0,0,0,.18);
+
+/* EFFECTS */
+
+--glow:0 0 28px rgba(85,107,79,.18);
+--ripple:rgba(85,107,79,.20);
+
+/* TYPOGRAPHY */
+
+--fs-xs:.75rem;
+--fs-sm:.875rem;
+--fs-md:1rem;
+--fs-lg:1.125rem;
+--fs-xl:1.5rem;
+--fs-2xl:2rem;
+--fs-3xl:3rem;
+--fs-hero:4.5rem;
+
+--fw-regular:400;
+--fw-medium:500;
+--fw-semibold:600;
+--fw-bold:700;
+--fw-black:900;
+
+/* LAYOUT */
+
+--container:1440px;
+
+--header-height:82px;
+
+--btn-height:52px;
+
+--input-height:52px;
+
+/* MOTION */
+
+--transition-fast:.18s ease;
+--transition:.28s ease;
+--transition-slow:.45s ease;
+
+/* Z-INDEX */
+
+--z-header:1000;
+--z-dropdown:1100;
+--z-modal:1200;
+--z-toast:1300;
+
+}
+
+/* DARK */
+
+html[data-theme="dark"]{
+
+--color-primary:#5A1E2D;
+--color-primary-hover:#7A263D;
+--color-primary-soft:#A34B62;
+
+--color-bg:#0A0A0B;
+--color-surface:#141416;
+--color-surface-2:#1B1B1F;
+
+--color-text:#F4F4F4;
+--color-text-light:#B6B6BC;
+--color-text-muted:#8B8B93;
+
+--color-border:#26262B;
+
+--glass-bg:rgba(15,15,16,.75);
+--glass-border:rgba(255,255,255,.05);
+
+--overlay-dark:rgba(0,0,0,.72);
+
+--glow:0 0 30px rgba(122,38,61,.22);
+
+--ripple:rgba(122,38,61,.22);
+
+}

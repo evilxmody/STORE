@@ -1,0 +1,338 @@
+/* ==========================================================
+   PRODUCT CARD
+========================================================== */
+
+.product-card{
+
+    position:relative;
+
+    display:flex;
+
+    flex-direction:column;
+
+    overflow:hidden;
+
+    background:var(--color-surface);
+
+    border:1px solid var(--color-border);
+
+    border-radius:var(--radius-xl);
+
+    box-shadow:var(--shadow-sm);
+
+    transition:all var(--transition);
+
+}
+
+.product-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+/* ==========================================================
+   IMAGE
+========================================================== */
+
+.product-image{
+
+    position:relative;
+
+    aspect-ratio:4/5;
+
+    overflow:hidden;
+
+    background:var(--color-surface-2);
+
+}
+
+.product-image img{
+
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    transition:transform .6s ease,
+               opacity .35s ease;
+
+}
+
+/* الصورة الثانية */
+
+.product-image img:last-child{
+
+    opacity:0;
+
+}
+
+.product-card:hover .product-image img:first-child{
+
+    opacity:0;
+
+}
+
+.product-card:hover .product-image img:last-child{
+
+    opacity:1;
+
+}
+
+.product-card:hover img{
+
+    transform:scale(1.06);
+
+}
+
+/* ==========================================================
+   BADGES
+========================================================== */
+
+.product-badge{
+
+    position:absolute;
+
+    top:var(--space-4);
+
+    right:var(--space-4);
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+    z-index:2;
+
+}
+
+.badge-sale,
+.badge-new,
+.badge-stock{
+
+    padding:6px 12px;
+
+    border-radius:999px;
+
+    color:#fff;
+
+    font-size:var(--fs-xs);
+
+    font-weight:700;
+
+}
+
+.badge-sale{
+
+    background:var(--color-danger);
+
+}
+
+.badge-new{
+
+    background:var(--color-primary);
+
+}
+
+.badge-stock{
+
+    background:var(--color-success);
+
+}
+
+/* ==========================================================
+   WISHLIST
+========================================================== */
+
+.product-favorite{
+
+    position:absolute;
+
+    left:var(--space-4);
+
+    top:var(--space-4);
+
+    width:42px;
+
+    height:42px;
+
+    border-radius:50%;
+
+    display:grid;
+
+    place-items:center;
+
+    background:var(--glass-bg);
+
+    backdrop-filter:blur(14px);
+
+    border:1px solid var(--glass-border);
+
+    z-index:2;
+
+    transition:var(--transition);
+
+}
+
+.product-favorite:hover{
+
+    background:var(--color-primary);
+
+    color:var(--color-white);
+
+}
+
+/* ==========================================================
+   CONTENT
+========================================================== */
+
+.product-content{
+
+    padding:var(--space-6);
+
+}
+
+.product-category{
+
+    color:var(--color-text-muted);
+
+    font-size:var(--fs-sm);
+
+    margin-bottom:8px;
+
+}
+
+.product-title{
+
+    font-size:1.15rem;
+
+    font-weight:700;
+
+    margin-bottom:10px;
+
+}
+
+.product-title a:hover{
+
+    color:var(--color-primary);
+
+}
+
+/* ==========================================================
+   RATING
+========================================================== */
+
+.product-rating{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    margin-bottom:14px;
+
+}
+
+.product-stars{
+
+    color:var(--color-star);
+
+}
+
+.product-rating span{
+
+    color:var(--color-text-light);
+
+}
+
+/* ==========================================================
+   PRICE
+========================================================== */
+
+.product-price{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-bottom:18px;
+
+}
+
+.price{
+
+    font-size:1.3rem;
+
+    font-weight:800;
+
+}
+
+.old-price{
+
+    text-decoration:line-through;
+
+    color:var(--color-text-muted);
+
+}
+
+/* ==========================================================
+   COLORS
+========================================================== */
+
+.product-colors{
+
+    display:flex;
+
+    gap:10px;
+
+    margin-bottom:20px;
+
+}
+
+.color-dot{
+
+    width:20px;
+
+    height:20px;
+
+    border-radius:50%;
+
+    border:2px solid var(--color-border);
+
+    cursor:pointer;
+
+    transition:var(--transition-fast);
+
+}
+
+.color-dot.active{
+
+    transform:scale(1.2);
+
+    border-color:var(--color-primary);
+
+}
+
+/* ==========================================================
+   BUTTONS
+========================================================== */
+
+.product-actions{
+
+    display:grid;
+
+    grid-template-columns:1fr auto;
+
+    gap:12px;
+
+}

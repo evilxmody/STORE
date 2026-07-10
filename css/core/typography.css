@@ -1,0 +1,168 @@
+/* ==========================================================
+   TYPOGRAPHY
+========================================================== */
+
+body{
+
+    font-family:
+    "Inter",
+    "Cairo",
+    sans-serif;
+
+    font-size:var(--fs-md);
+
+    font-weight:var(--fw-regular);
+
+    color:var(--color-text);
+
+    line-height:1.6;
+
+    background:var(--color-bg);
+
+    text-rendering:optimizeLegibility;
+
+    -webkit-font-smoothing:antialiased;
+
+}
+
+/* Headings */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6{
+
+    color:var(--color-text);
+
+    font-weight:var(--fw-bold);
+
+    line-height:1.15;
+
+}
+
+h1{
+
+    font-size:clamp(2.8rem,5vw,var(--fs-hero));
+
+}
+
+h2{
+
+    font-size:var(--fs-3xl);
+
+}
+
+h3{
+
+    font-size:var(--fs-2xl);
+
+}
+
+h4{
+
+    font-size:var(--fs-xl);
+
+}
+
+h5{
+
+    font-size:var(--fs-lg);
+
+}
+
+h6{
+
+    font-size:var(--fs-md);
+
+}
+
+/* Paragraph */
+
+p{
+
+    color:var(--color-text-light);
+
+    margin-bottom:var(--space-4);
+
+}
+
+/* Links */
+
+a{
+
+    color:inherit;
+
+    text-decoration:none;
+
+    transition:var(--transition-fast);
+
+}
+
+/* Lists */
+
+ul,
+ol{
+
+    padding:0;
+
+    margin:0;
+
+}
+
+li{
+
+    list-style:none;
+
+}
+
+/* Small */
+
+small{
+
+    font-size:var(--fs-sm);
+
+    color:var(--color-text-muted);
+
+}
+
+/* Titles */
+
+.page-title{
+
+    font-size:var(--fs-3xl);
+
+    font-weight:var(--fw-black);
+
+}
+
+.section-title{
+
+    font-size:var(--fs-2xl);
+
+    font-weight:var(--fw-bold);
+
+    margin-bottom:var(--space-3);
+
+}
+
+.section-subtitle{
+
+    color:var(--color-text-light);
+
+    max-width:700px;
+
+    margin-bottom:var(--space-8);
+
+}
+
+/* Selection */
+
+::selection{
+
+    background:var(--color-primary);
+
+    color:var(--color-white);
+
+}

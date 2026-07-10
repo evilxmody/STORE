@@ -1,0 +1,27 @@
+/* ==========================================================
+   ORDER TRACKING
+========================================================== */
+
+.track-result{
+    margin-top:var(--space-6);
+}
+
+.track-result:empty{
+    display:none;
+}
+
+.orders-list{
+    display:flex;
+    flex-direction:column;
+    gap:var(--space-4);
+    margin-top:var(--space-5);
+}
+
+.orders-list:empty::after{
+    content:"لا توجد طلبات محفوظة بعد.";
+    display:block;
+    color:var(--color-text-light);
+    font-size:var(--fs-sm);
+    padding:var(--space-5) 0;
+    text-align:center;
+}

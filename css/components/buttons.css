@@ -1,0 +1,291 @@
+/* ==========================================================
+   BUTTONS
+========================================================== */
+
+.btn{
+
+    --btn-bg:var(--color-primary);
+    --btn-color:var(--color-white);
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:var(--space-2);
+
+    min-height:var(--btn-height);
+
+    padding-inline:var(--space-6);
+
+    border:1px solid transparent;
+
+    border-radius:var(--radius-md);
+
+    background:var(--btn-bg);
+
+    color:var(--btn-color);
+
+    font-size:var(--fs-md);
+
+    font-weight:var(--fw-semibold);
+
+    cursor:pointer;
+
+    user-select:none;
+
+    white-space:nowrap;
+
+    position:relative;
+
+    overflow:hidden;
+
+    transition:
+    transform var(--transition-fast),
+    background var(--transition),
+    color var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+
+}
+
+.btn:hover{
+
+    transform:translateY(-2px);
+
+}
+
+.btn:active{
+
+    transform:scale(.97);
+
+}
+
+.btn:disabled{
+
+    opacity:.55;
+
+    cursor:not-allowed;
+
+    pointer-events:none;
+
+}
+
+/* ==========================
+   PRIMARY
+========================== */
+
+.btn-primary{
+
+    --btn-bg:var(--color-primary);
+
+    --btn-color:var(--color-white);
+
+    box-shadow:var(--shadow-sm);
+
+}
+
+.btn-primary:hover{
+
+    --btn-bg:var(--color-primary-hover);
+
+    box-shadow:var(--glow);
+
+}
+
+/* ==========================
+   SECONDARY
+========================== */
+
+.btn-secondary{
+
+    --btn-bg:var(--color-surface);
+
+    --btn-color:var(--color-text);
+
+    border-color:var(--color-border);
+
+}
+
+.btn-secondary:hover{
+
+    background:var(--color-surface-2);
+
+}
+
+/* ==========================
+   OUTLINE
+========================== */
+
+.btn-outline{
+
+    --btn-bg:transparent;
+
+    --btn-color:var(--color-text);
+
+    border-color:var(--color-border);
+
+}
+
+.btn-outline:hover{
+
+    background:var(--color-surface-2);
+
+}
+
+/* ==========================
+   GHOST
+========================== */
+
+.btn-ghost{
+
+    --btn-bg:transparent;
+
+    --btn-color:var(--color-primary);
+
+}
+
+.btn-ghost:hover{
+
+    background:var(--ripple);
+
+}
+
+/* ==========================
+   SUCCESS
+========================== */
+
+.btn-success{
+
+    --btn-bg:var(--color-success);
+
+    --btn-color:var(--color-white);
+
+}
+
+/* ==========================
+   DANGER
+========================== */
+
+.btn-danger{
+
+    --btn-bg:var(--color-danger);
+
+    --btn-color:var(--color-white);
+
+}
+
+/* ==========================
+   SIZES
+========================== */
+
+.btn-sm{
+
+    min-height:40px;
+
+    padding-inline:var(--space-4);
+
+    font-size:var(--fs-sm);
+
+}
+
+.btn-lg{
+
+    min-height:60px;
+
+    padding-inline:var(--space-8);
+
+    font-size:var(--fs-lg);
+
+}
+
+/* ==========================
+   FULL WIDTH
+========================== */
+
+.btn-block{
+
+    width:100%;
+
+}
+
+/* ==========================
+   ICON BUTTON
+========================== */
+
+.icon-btn{
+
+    width:48px;
+
+    height:48px;
+
+    display:grid;
+
+    place-items:center;
+
+    border-radius:var(--radius-md);
+
+    border:1px solid var(--color-border);
+
+    background:var(--color-surface);
+
+    color:var(--color-text);
+
+    transition:var(--transition);
+
+}
+
+.icon-btn:hover{
+
+    background:var(--color-surface-2);
+
+    transform:translateY(-2px);
+
+}
+
+/* ==========================
+   FAB
+========================== */
+
+.btn-fab{
+
+    width:60px;
+
+    height:60px;
+
+    border-radius:50%;
+
+    position:fixed;
+
+    bottom:var(--space-7);
+
+    left:var(--space-7);
+
+    z-index:var(--z-modal);
+
+}
+
+/* ==========================
+   RIPPLE
+========================== */
+
+.btn::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:0;
+
+    height:0;
+
+    border-radius:50%;
+
+    background:var(--ripple);
+
+    transform:translate(-50%,-50%);
+
+    pointer-events:none;
+
+}

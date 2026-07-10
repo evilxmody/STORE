@@ -1,0 +1,149 @@
+/* ==========================================================
+   CATEGORIES
+========================================================== */
+
+.categories{
+
+    padding-block:var(--space-11);
+
+}
+
+.categories-header{
+
+    display:flex;
+
+    align-items:end;
+
+    justify-content:space-between;
+
+    gap:var(--space-6);
+
+    margin-bottom:var(--space-8);
+
+}
+
+.categories-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:var(--space-6);
+
+}
+
+/* ==========================================================
+   CATEGORY CARD
+========================================================== */
+
+.category-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:var(--radius-xl);
+
+    background:var(--color-surface);
+
+    border:1px solid var(--color-border);
+
+    box-shadow:var(--shadow-sm);
+
+    transition:all var(--transition);
+
+}
+
+.category-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:var(--shadow-lg);
+
+}
+
+.category-image{
+
+    aspect-ratio:1/1;
+
+    overflow:hidden;
+
+}
+
+.category-image img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    transition:transform .6s ease;
+
+}
+
+.category-card:hover img{
+
+    transform:scale(1.08);
+
+}
+
+.category-content{
+
+    padding:var(--space-6);
+
+}
+
+.category-title{
+
+    font-size:var(--fs-lg);
+
+    font-weight:var(--fw-bold);
+
+    margin-bottom:var(--space-2);
+
+}
+
+.category-count{
+
+    color:var(--color-text-light);
+
+    font-size:var(--fs-sm);
+
+}
+
+.category-arrow{
+
+    position:absolute;
+
+    top:var(--space-5);
+
+    left:var(--space-5);
+
+    width:46px;
+
+    height:46px;
+
+    display:grid;
+
+    place-items:center;
+
+    border-radius:50%;
+
+    background:var(--glass-bg);
+
+    backdrop-filter:blur(12px);
+
+    transition:all var(--transition);
+
+}
+
+.category-card:hover .category-arrow{
+
+    background:var(--color-primary);
+
+    color:var(--color-white);
+
+    transform:rotate(-45deg);
+
+}
