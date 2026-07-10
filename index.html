@@ -1,0 +1,370 @@
+﻿<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description"
+    content="MOODY STORE - Premium fashion essentials with timeless style, luxury quality and modern shopping experience." />
+
+  <meta name="keywords" content="MOODY STORE, Fashion, Clothing, Luxury, Streetwear, Egypt" />
+
+  <meta name="author" content="MOODY STORE">
+
+  <meta property="og:title" content="MOODY STORE">
+
+  <meta property="og:description" content="Premium Fashion Essentials" />
+
+  <meta property="og:type" content="website">
+
+  <meta property="og:image" content="assets/images/evil-logo.png">
+
+  <meta property="og:locale" content="ar_EG">
+
+  <title>MOODY STORE | Premium Fashion</title>
+
+<link rel="stylesheet" href="css/main.css">
+
+  <link rel="icon" href="assets/images/evil-logo.png" type="image/png" />
+  <script src="js/store-data.js" defer></script>
+  <script src="js/store-core.js" defer></script>
+  <script src="js/store.js" defer></script>
+</head>
+
+<body>
+
+  <!-- ===========================
+       HEADER
+  ============================ -->
+
+  <header class="app-header">
+
+    <div class="container header-row">
+
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.png" alt="MOODY STORE" class="brand-logo">
+
+        <div class="brand-text">
+          <span class="brand-name">MOODY STORE</span>
+          <span class="brand-tagline">Premium Fashion</span>
+        </div>
+      </a>
+
+      <nav class="nav">
+        <a href="#" class="nav-link active">Home</a>
+        <a href="#products" class="nav-link">Shop</a>
+        <a href="#categories" class="nav-link">Categories</a>
+        <a href="#">New</a>
+        <a href="#">Contact</a>
+      </nav>
+
+      <div class="header-search">
+        <input id="searchInput" class="search-input" type="search" placeholder="Search products...">
+      </div>
+
+      <div class="header-actions">
+
+        <button class="icon-btn">
+          ❤️
+        </button>
+
+        <button id="themeToggle" class="icon-btn">
+          🌙
+        </button>
+
+        <button id="cartOpen" class="icon-btn cart-btn" type="button">
+
+          🛒
+
+          <span id="cartCount" class="badge">0</span>
+
+        </button>
+
+        <button class="icon-btn menu-toggle">
+          ☰
+        </button>
+
+      </div>
+    </div>
+
+  </header>
+
+
+  <!-- ===========================
+       HERO
+  ============================ -->
+
+  <section class="hero">
+
+    <div class="container hero-grid">
+
+      <div class="hero-content">
+
+        <div class="hero-badge">
+          ✨ New Collection 2026
+        </div>
+
+        <h1 class="hero-title">
+          Wear Your
+          <span>Mood</span>
+        </h1>
+
+        <p class="hero-text">
+          Premium streetwear designed with minimal aesthetics and luxury quality.
+        </p>
+
+        <div class="hero-actions">
+
+          <a href="#products" class="btn btn-primary">
+            Shop Now
+          </a>
+
+          <a href="#categories" class="btn btn-secondary">
+            Explore
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="hero-image">
+
+        <img src="assets/images/hero1.png" alt="Hero">
+
+        <div class="hero-card">
+          <strong>Free Shipping</strong>
+          <span>Orders over 1500 EGP</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===========================
+       PRODUCTS
+  ============================ -->
+
+  <section class="section" id="products">
+
+    <div class="container">
+
+      <div class="section-head">
+
+        <div>
+          <h2 class="section-title">
+            Featured Products
+          </h2>
+
+          <p class="section-subtitle">
+            Discover our latest premium collection.
+          </p>
+        </div>
+
+        <button class="btn btn-outline">
+          View All
+        </button>
+
+      </div>
+
+      <div id="productsGrid" class="products-grid" aria-live="polite">
+
+      </div>
+
+      <div id="emptyState" class="empty-state" hidden>
+
+        <p class="empty-title">
+          لا توجد نتائج.
+        </p>
+
+        <p class="empty-subtitle">
+          جرّب كلمات بحث مختلفة أو غيّر التصنيف.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <main class="container main">
+  
+      <!-- ===========================
+         CATEGORIES
+    ============================ -->
+
+      <section class="categories" id="categories">
+
+        <div class="section-head">
+
+          <span>COLLECTIONS</span>
+
+          <h2>
+            Shop by Category
+          </h2>
+
+        </div>
+
+        <div class="categories-grid">
+
+          <a href="#" class="category-card">
+
+            <img src="assets/images/boxfit (4).jpg">
+
+            <div class="category-overlay">
+              <h3>HOODIES</h3>
+              <span>SHOP NOW →</span>
+            </div>
+
+          </a>
+
+          <a href="#" class="category-card">
+
+            <img src="assets/images/polo2.jpg">
+
+            <div class="category-overlay">
+              <h3>T-SHIRTS</h3>
+              <span>SHOP NOW →</span>
+            </div>
+
+          </a>
+
+          <a href="#" class="category-card">
+
+            <img src="assets/images/bagy1.jpg">
+
+            <div class="category-overlay">
+              <h3>PANTS</h3>
+              <span>SHOP NOW →</span>
+            </div>
+
+          </a>
+
+          <a href="#" class="category-card">
+
+            <img src="assets/images/lacoste1.jpg">
+
+            <div class="category-overlay">
+              <h3>ACCESSORIES</h3>
+              <span>SHOP NOW →</span>
+            </div>
+
+          </a>
+
+        </div>
+
+      </section>
+
+
+      <!-- ===========================
+         FEATURES
+    ============================ -->
+
+      <section class="features">
+
+        <article class="feature-card">
+
+          <div class="feature-icon">
+            🚚
+          </div>
+
+          <h3>Free Shipping</h3>
+
+          <p>Orders over 1500 EGP</p>
+
+        </article>
+
+        <article class="feature-card">
+
+          <div class="feature-icon">
+            🔄
+          </div>
+
+          <h3>Easy Returns</h3>
+
+          <p>14 Day Return</p>
+
+        </article>
+
+        <article class="feature-card">
+
+          <div class="feature-icon">
+            🔒
+          </div>
+
+          <h3>Secure Payment</h3>
+
+          <p>100% Secure Checkout</p>
+
+        </article>
+
+      </section>
+
+  </main>
+
+  <div id="drawerOverlay"></div>
+  <aside id="cartDrawer"></aside>
+  <div id="toastHost"></div>
+<footer class="site-footer">
+
+  <div class="container">
+
+    <p>© 2026 MOODY STORE. All rights reserved.</p>
+
+  </div>
+
+</footer>
+
+<div id="drawerOverlay" class="drawer-overlay" hidden></div>
+
+<aside id="cartDrawer" class="drawer" aria-hidden="true">
+
+  <header class="drawer-head">
+
+    <h2 class="drawer-title">سلة المشتريات</h2>
+
+    <button id="cartClose" class="icon-btn" type="button">
+      ✕
+    </button>
+
+  </header>
+
+  <div id="cartItems" class="drawer-body"></div>
+
+  <footer class="drawer-foot">
+
+    <div class="totals">
+
+      <div class="totals-row">
+
+        <span>الإجمالي</span>
+
+        <strong id="cartTotal">0</strong>
+
+      </div>
+
+    </div>
+
+    <div class="drawer-actions">
+
+      <a href="checkout.html" class="btn btn-primary">
+        إتمام الطلب
+      </a>
+
+      <button id="cartClear" class="btn btn-ghost" type="button">
+        تفريغ
+      </button>
+
+    </div>
+
+  </footer>
+
+</aside>
+
+<div id="toastHost" class="toast-host" aria-live="polite"></div>
+
+</body>
+</html> 

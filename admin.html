@@ -1,0 +1,375 @@
+﻿<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+   <meta property="og:title" content="MOODY STORE">
+<meta property="og:description" content="Premium Fashion Essentials">
+<meta property="og:type" content="website">
+    <title>MOODY STORE | Premium Fashion</title>
+    <link rel="stylesheet" href="css/store.css" />
+    <link rel="icon" href="assets/images/evil-logo.png" type="image/png" />
+    <script src="js/store-data.js" defer></script>
+    <script src="js/store-core.js" defer></script>
+    <script src="js/admin.js" defer></script>
+  </head>
+  <body class="admin-locked">
+    <header class="app-header">
+      <div class="container header-row">
+        <a class="brand" href="index.html" aria-label="الرجوع للمتجر">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">
+            <span class="brand-name" data-store-name>متجري</span>
+            <span class="brand-tagline" data-store-tagline></span>
+          </span>
+        </a>
+
+        <div class="header-actions">
+          <button class="icon-btn" type="button" id="themeToggle" aria-label="تبديل الوضع" title="الوضع">
+            <span class="icon" aria-hidden="true" data-icon="theme"></span>
+          </button>
+          <a class="icon-btn" href="index.html" aria-label="فتح المتجر" title="المتجر">
+            <span class="icon" aria-hidden="true" data-icon="search"></span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container page">
+      <div class="crumbs">
+        <a class="link-btn" href="index.html">
+          <span class="icon" aria-hidden="true" data-icon="back"></span>
+          <span>المتجر</span>
+        </a>
+        <span class="muted tiny">لوحة التحكم</span>
+      </div>
+
+      <section class="admin-grid">
+        <aside class="panel">
+          <h1 class="page-title" style="margin-bottom: 12px">إعدادات</h1>
+          <form id="settingsForm" class="form-grid" novalidate>
+            <label class="field">
+              <span class="field-label">اسم المتجر</span>
+              <input id="storeName" type="text" required />
+            </label>
+            <label class="field">
+              <span class="field-label">سطر صغير</span>
+              <input id="storeTagline" type="text" />
+            </label>
+            <label class="field">
+              <span class="field-label">عنوان الصفحة</span>
+              <input id="storeTitle" type="text" />
+            </label>
+            <div class="split">
+              <label class="field">
+                <span class="field-label">العملة</span>
+                <input id="storeCurrency" type="text" placeholder="EGP" />
+              </label>
+              <label class="field">
+                <span class="field-label">اللغة/المنطقة</span>
+                <input id="storeLocale" type="text" placeholder="ar-EG" />
+              </label>
+            </div>
+            <label class="field">
+              <span class="field-label">واتساب (اختياري)</span>
+              <input id="storeWhatsApp" type="text" placeholder="2010..." />
+            </label>
+            <label class="field">
+              <span class="field-label">لينك واتساب</span>
+              <input id="storeWhatsAppLink" type="url" placeholder="https://wa.me/qr/..." />
+            </label>
+            <label class="field">
+              <span class="field-label">باسورد لوحة التحكم</span>
+              <input id="adminPassword" type="password" autocomplete="new-password" />
+            </label>
+            <div class="split">
+              <label class="field">
+                <span class="field-label">شحن ثابت</span>
+                <input id="shipFlat" type="number" inputmode="numeric" />
+              </label>
+              <label class="field">
+                <span class="field-label">شحن مجاني فوق</span>
+                <input id="shipFreeOver" type="number" inputmode="numeric" />
+              </label>
+            </div>
+
+            <div class="drawer-actions" style="grid-template-columns: 1fr 1fr">
+              <button class="btn btn-primary" type="submit" id="saveSettings">حفظ</button>
+              <button class="btn btn-ghost" type="button" id="resetSettings">إرجاع</button>
+            </div>
+          </form>
+
+          <hr class="hr" />
+
+          <div class="form-grid">
+            <button class="btn btn-primary" type="button" id="saveProducts">حفظ المنتجات</button>
+            <button class="btn btn-primary" type="button" id="publishGithub">نشر على GitHub</button>
+            <div class="split">
+              <button class="btn btn-ghost" type="button" id="exportJson">تصدير JSON</button>
+              <button class="btn btn-ghost" type="button" id="exportJs">تصدير JS</button>
+            </div>
+            <div class="split">
+              <button class="btn btn-ghost" type="button" id="importJson">استيراد JSON</button>
+              <button class="btn btn-danger" type="button" id="resetProducts">مسح التعديلات</button>
+            </div>
+          </div>
+
+          <hr class="hr" />
+
+          <details class="sync-panel" open>
+            <summary class="subtle-link">ربط GitHub للموبايل</summary>
+            <div class="form-grid" style="margin-top: 10px">
+              <div class="split">
+                <label class="field">
+                  <span class="field-label">Owner</span>
+                  <input id="githubOwner" type="text" placeholder="username" autocomplete="off" />
+                </label>
+                <label class="field">
+                  <span class="field-label">Repo</span>
+                  <input id="githubRepo" type="text" placeholder="evil-store" autocomplete="off" />
+                </label>
+              </div>
+              <div class="split">
+                <label class="field">
+                  <span class="field-label">Branch</span>
+                  <input id="githubBranch" type="text" placeholder="main" autocomplete="off" />
+                </label>
+                <label class="field">
+                  <span class="field-label">ملف البيانات</span>
+                  <input id="githubDataPath" type="text" placeholder="store-data.js" autocomplete="off" />
+                </label>
+              </div>
+              <label class="field">
+                <span class="field-label">GitHub token</span>
+                <input id="githubToken" type="password" autocomplete="off" placeholder="Fine-grained token" />
+              </label>
+              <div class="drawer-actions" style="grid-template-columns: 1fr 1fr">
+                <button class="btn btn-primary" type="button" id="saveGithubSettings">حفظ الربط</button>
+                <button class="btn btn-ghost" type="button" id="loadGithubData">تحميل من GitHub</button>
+              </div>
+              <p class="muted tiny">
+                استخدم token بصلاحية Contents read/write للريبو ده فقط. التوكن بيتخزن على جهازك أنت.
+              </p>
+            </div>
+          </details>
+
+          <div id="importPanel" style="margin-top: 14px; border-top: 1px solid var(--border); padding-top: 14px" hidden>
+            <div class="grid-head" style="margin: 0 0 10px">
+              <h2 class="page-title" style="margin: 0">استيراد</h2>
+              <button class="icon-btn" type="button" id="closeImport" aria-label="إغلاق">
+                <span class="icon" aria-hidden="true" data-icon="close"></span>
+              </button>
+            </div>
+            <label class="field">
+              <span class="field-label">الصق JSON (مصفوفة منتجات)</span>
+              <textarea id="importText" rows="8" spellcheck="false"></textarea>
+            </label>
+            <button class="btn btn-primary btn-wide" type="button" id="applyImport">تطبيق</button>
+          </div>
+        </aside>
+
+        <section class="panel">
+          <div class="grid-head" style="margin: 0 0 10px">
+            <section class="panel products-panel">
+
+    <div class="products-toolbar">
+
+        <div>
+
+            <h2 class="page-title">Products</h2>
+
+            <p class="muted">
+                Manage your fashion collection
+            </p>
+
+        </div>
+
+        <div class="toolbar-actions">
+
+            <label class="field search-field">
+
+                <span class="icon" data-icon="search"></span>
+
+                <input
+                    id="productSearch"
+                    type="search"
+                    placeholder="Search product..."
+                >
+
+            </label>
+
+            <button
+                class="btn btn-primary"
+                id="addProduct"
+                type="button">
+
+                + Add Product
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <div
+        id="productsHost"
+        class="products-table">
+
+    </div>
+
+</section>
+
+
+        <section class="panel admin-orders-panel">
+          <div class="grid-head" style="margin: 0 0 10px">
+            <h2 class="page-title" style="margin: 0">الطلبات</h2>
+            <button class="btn btn-ghost" type="button" id="refreshOrders">تحديث</button>
+          </div>
+          <div class="admin-orders" id="ordersHost"></div>
+        </section>
+
+        <section class="panel admin-orders-panel">
+          <div class="grid-head" style="margin: 0 0 10px">
+            <h2 class="page-title" style="margin: 0">أرشيف الطلبات</h2>
+            <button class="btn btn-ghost" type="button" id="refreshArchive">تحديث</button>
+          </div>
+          <div class="admin-orders" id="ordersArchiveHost"></div>
+        </section>
+      </section>
+    </main>
+<div
+class="modal"
+id="productModal"
+hidden>
+
+<div class="modal-overlay"></div>
+
+<div class="modal-card">
+
+<div class="modal-header">
+
+<h2>Add Product</h2>
+
+<button
+id="closeProductModal"
+class="icon-btn">
+
+✕
+
+</button>
+
+</div>
+
+<div class="modal-body">
+
+<div class="form-grid">
+
+<label class="field">
+
+<span class="field-label">
+
+Product Name
+
+</span>
+
+<input id="productName">
+
+</label>
+
+<label class="field">
+
+<span class="field-label">
+
+Category
+
+</span>
+
+<input id="productCategory">
+
+</label>
+
+<label class="field">
+
+<span class="field-label">
+
+Price
+
+</span>
+
+<input
+type="number"
+id="productPrice">
+
+</label>
+
+<label class="field">
+
+<span class="field-label">
+
+Compare Price
+
+</span>
+
+<input
+type="number"
+id="productCompare">
+
+</label>
+
+</div>
+
+<hr>
+
+<h3>Colors</h3>
+
+<div id="variantsContainer"></div>
+
+<button
+type="button"
+class="btn btn-ghost"
+id="addVariant">
+
++ Add Color
+
+</button>
+
+<hr>
+
+<h3>Images</h3>
+
+<input
+type="file"
+multiple
+accept="image/*"
+id="productImages">
+
+<div
+id="imagePreview">
+
+</div>
+
+<div class="drawer-actions">
+
+<button
+class="btn btn-primary">
+
+Save Product
+
+</button>
+
+<button
+class="btn btn-ghost">
+
+Cancel
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+    <div class="toast-host" id="toastHost" aria-live="polite" aria-relevant="additions text"></div>
+  </body>
+</html>
