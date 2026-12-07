@@ -1,0 +1,87 @@
+/* ===========================
+   DASHBOARD LAYOUT
+=========================== */
+
+.main-content{
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+    background:#0A0A0B;
+}
+
+.dashboard-content{
+    flex:1;
+    padding:30px;
+}
+
+/* Sections */
+
+.dashboard-section{
+    margin-top:32px;
+}
+
+.dashboard-section:first-child{
+    margin-top:0;
+}
+
+.section-title{
+    color:#fff;
+    font-size:22px;
+    font-weight:700;
+    margin-bottom:18px;
+}
+
+.section-subtitle{
+    color:#8B8B93;
+    font-size:14px;
+    margin-top:4px;
+}
+
+/* Grid */
+
+.dashboard-grid{
+    display:grid;
+    gap:24px;
+}
+
+/* Cards */
+
+.dashboard-grid.cards{
+    grid-template-columns:repeat(4,1fr);
+}
+
+/* Bottom */
+
+.dashboard-bottom{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:24px;
+    margin-top:30px;
+}
+
+/* Blocks */
+
+.dashboard-block{
+    background:#141416;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:22px;
+    padding:24px;
+}
+
+/* Chart */
+
+.chart-box{
+    height:420px;
+}
+
+/* Orders */
+
+.orders-box{
+    min-height:400px;
+}
+
+/* Stock */
+
+.stock-box{
+    min-height:400px;
+}

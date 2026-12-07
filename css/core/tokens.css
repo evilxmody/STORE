@@ -73,6 +73,7 @@
 
 --glow:0 0 28px rgba(85,107,79,.18);
 --ripple:rgba(85,107,79,.20);
+--color-primary-tint:rgba(85,107,79,.12);
 
 /* TYPOGRAPHY */
 
@@ -96,6 +97,8 @@
 --container:1440px;
 
 --header-height:82px;
+
+--promo-height:40px;
 
 --btn-height:52px;
 
@@ -142,5 +145,7 @@ html[data-theme="dark"]{
 --glow:0 0 30px rgba(122,38,61,.22);
 
 --ripple:rgba(122,38,61,.22);
+
+--color-primary-tint:rgba(90,30,45,.12);
 
 }

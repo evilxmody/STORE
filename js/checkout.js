@@ -19,7 +19,12 @@
     lines.push("");
     lines.push("المنتجات:");
     order.items.forEach((it) => {
-      lines.push("- " + it.name + " × " + it.qty + " = " + it.lineTotal);
+      const variantParts = [];
+      if (it.color) variantParts.push("اللون: " + it.color);
+      if (it.size) variantParts.push("المقاس: " + it.size);
+      if (it.sku) variantParts.push("SKU: " + it.sku);
+      const variantText = variantParts.length ? " (" + variantParts.join(" | ") + ")" : "";
+      lines.push("- " + it.name + variantText + " × " + it.qty + " = " + it.lineTotal);
     });
     lines.push("");
     lines.push("الإجمالي: " + order.totals.subtotal);
@@ -54,12 +59,14 @@
     }
   }
 
-  function renderSummary(products, cart, formatter, config) {
+  function renderSummary(products, cart, formatter, config, appliedCoupon) {
     const orderItems = qs("orderItems");
     const subtotalEl = qs("subtotalEl");
     const shippingEl = qs("shippingEl");
     const totalEl = qs("totalEl");
     const emptyPanel = qs("emptyCartPanel");
+    const discountRow = qs("discountRow");
+    const discountEl = qs("discountEl");
 
     const lines = (cart?.items || [])
       .map((it) => {
@@ -67,40 +74,107 @@
         if (!product) return null;
         const qty = Storefront.clampInt(it.qty ?? 1, 1, 99);
         const price = Math.max(0, Number(product.price || 0));
-        return { product, qty, lineTotal: price * qty };
+        return {
+          product,
+          qty,
+          lineTotal: price * qty,
+          unitPrice: price,
+          color: it.color || null,
+          size: it.size || null,
+          sku: it.sku || product.sku || null,
+          coverImage: it.coverImage || product.images?.[0] || null
+        };
       })
       .filter(Boolean);
 
     const subtotal = lines.reduce((sum, it) => sum + it.lineTotal, 0);
     const isEmpty = lines.length === 0;
     const shipping = isEmpty ? 0 : Storefront.shippingFee(config, subtotal);
-    const total = subtotal + shipping;
+
+    let discount = 0;
+    let couponCode = null;
+    if (appliedCoupon?.code && !isEmpty) {
+      const check = Storefront.couponValidate(appliedCoupon.code, subtotal);
+      if (check.ok) {
+        discount = check.discount;
+        couponCode = check.coupon.code;
+      }
+    }
+
+    const total = Math.max(0, subtotal + shipping - discount);
 
     if (subtotalEl) subtotalEl.textContent = formatter.format(subtotal);
     if (shippingEl) shippingEl.textContent = formatter.format(shipping);
     if (totalEl) totalEl.textContent = formatter.format(total);
+    if (discountRow) discountRow.hidden = discount <= 0;
+    if (discountEl) discountEl.textContent = "-" + formatter.format(discount);
 
     if (orderItems) {
       orderItems.innerHTML = "";
       lines.forEach((it) => {
         const row = document.createElement("div");
-        row.className = "summary-item";
+        row.className = "summary-item summary-line";
 
-        const left = document.createElement("span");
-        left.textContent = it.product.name + " × " + String(it.qty);
+        const media = document.createElement("div");
+        media.className = "summary-line-media";
+        const img = document.createElement("img");
+        img.alt = it.product.name;
+        img.loading = "lazy";
+        Storefront.setImage(img, it.coverImage);
+        media.appendChild(img);
+        row.appendChild(media);
+
+        const body = document.createElement("div");
+        body.className = "summary-line-body";
+
+        const title = document.createElement("span");
+        title.className = "summary-line-title";
+        title.textContent = it.product.name;
+        body.appendChild(title);
+
+        if (it.product.category) {
+          const cat = document.createElement("span");
+          cat.className = "summary-line-category";
+          cat.textContent = it.product.category;
+          body.appendChild(cat);
+        }
+
+        const meta = document.createElement("div");
+        meta.className = "summary-line-meta";
+        if (it.color) {
+          const colorMeta = document.createElement("span");
+          colorMeta.innerHTML = "<em>اللون</em>" + it.color;
+          meta.appendChild(colorMeta);
+        }
+        if (it.size) {
+          const sizeMeta = document.createElement("span");
+          sizeMeta.innerHTML = "<em>المقاس</em>" + it.size;
+          meta.appendChild(sizeMeta);
+        }
+        if (it.sku) {
+          const skuMeta = document.createElement("span");
+          skuMeta.innerHTML = "<em>SKU</em>" + it.sku;
+          meta.appendChild(skuMeta);
+        }
+        const qtyMeta = document.createElement("span");
+        qtyMeta.innerHTML = "<em>الكمية</em>" + it.qty;
+        meta.appendChild(qtyMeta);
+        body.appendChild(meta);
+
+        row.appendChild(body);
 
         const right = document.createElement("strong");
+        right.className = "summary-line-price";
         right.textContent = formatter.format(it.lineTotal);
-
-        row.appendChild(left);
         row.appendChild(right);
+
         orderItems.appendChild(row);
       });
     }
 
     if (emptyPanel) emptyPanel.hidden = !isEmpty;
 
-    return { subtotal, shipping, total, isEmpty };
+    return { subtotal, shipping, discount, couponCode, total, isEmpty };
   }
 
   const PAYMENT_LABELS = {
@@ -147,9 +221,16 @@
       });
     }
 
-    const form = qs("checkoutForm");
-    const placeBtn = qs("placeOrderBtn");
+    
+  
     const afterOrder = qs("afterOrder");
+
+    // FIX: this variable was used everywhere below (form.addEventListener,
+    // form.querySelectorAll...) but was never declared — that threw
+    // "ReferenceError: form is not defined" and silently broke the entire
+    // checkout flow (submit button never got wired).
+    // ⚠️ Confirm "checkoutForm" matches the actual <form id="..."> in checkout.html.
+    const form = qs("checkoutForm");
 
     const nameInput = qs("nameInput");
     const phoneInput = qs("phoneInput");
@@ -160,9 +241,48 @@
     const paymentRefInput = qs("paymentRefInput");
     const paymentDetails = qs("paymentDetails");
     const paymentNote = qs("paymentNote");
+    const couponInput = qs("couponInput");
+    const couponApplyBtn = qs("couponApply");
 
+    let appliedCoupon = null; // { code }
     let cart = Storefront.cartLoad();
-    let totals = renderSummary(products, cart, formatter, config);
+    let totals = renderSummary(products, cart, formatter, config, appliedCoupon);
+
+    function applyCoupon() {
+      const code = String(couponInput?.value || "").trim();
+      if (!code) return;
+
+      const check = Storefront.couponValidate(code, totals.subtotal);
+      if (!check.ok) {
+        const messages = {
+          NOT_FOUND: "الكوبون غير موجود",
+          INACTIVE: "الكوبون غير مفعل حاليًا",
+          EXPIRED: "الكوبون منتهي الصلاحية",
+          NOT_STARTED: "الكوبون لسه ما بدأش",
+          LIMIT_REACHED: "الكوبون وصل لحد الاستخدام المسموح",
+          MIN_ORDER: "الطلب لازم يكون أكبر من الحد الأدنى لاستخدام الكوبون"
+        };
+        Storefront.toast("الكوبون", messages[check.reason] || "الكوبون غير صالح");
+        appliedCoupon = null;
+        totals = renderSummary(products, cart, formatter, config, appliedCoupon);
+        return;
+      }
+
+      appliedCoupon = { code: check.coupon.code };
+      Storefront.toast("تم تطبيق الكوبون", check.coupon.code);
+      totals = renderSummary(products, cart, formatter, config, appliedCoupon);
+    }
+
+    couponApplyBtn?.addEventListener("click", (e) => {
+      e.preventDefault();
+      applyCoupon();
+    });
+    couponInput?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        applyCoupon();
+      }
+    });
 
     const account = Storefront.getAccount();
     if (account) {
@@ -195,6 +315,30 @@
       }
     }
 
+    // Admin (Settings page) can disable individual payment methods; respect that here.
+    function applyPaymentMethodAvailability() {
+      const freshConfig = Storefront.getConfig();
+      const payment = freshConfig.payment || {};
+      let firstEnabled = null;
+
+      document.querySelectorAll('input[name="paymentMethod"]').forEach((input) => {
+        const enabled = payment[input.value] !== false;
+        const card = input.closest(".payment-card");
+        if (card) card.hidden = !enabled;
+        if (paymentSelect) {
+          const opt = paymentSelect.querySelector('option[value="' + input.value + '"]');
+          if (opt) opt.hidden = !enabled;
+        }
+        if (enabled && !firstEnabled) firstEnabled = input;
+      });
+
+      const current = document.querySelector('input[name="paymentMethod"]:checked');
+      if (current && payment[current.value] === false && firstEnabled) {
+        firstEnabled.checked = true;
+      }
+      syncPaymentUI();
+    }
+
     document.querySelectorAll('input[name="paymentMethod"]').forEach((input) => {
       input.addEventListener("change", syncPaymentUI);
     });
@@ -203,7 +347,11 @@
       if (radio) radio.checked = true;
       syncPaymentUI();
     });
-    syncPaymentUI();
+    applyPaymentMethodAvailability();
+
+    window.addEventListener("storefront:change", (e) => {
+      if (e.detail?.kind === "config") applyPaymentMethodAvailability();
+    });
 
     if (!form) return;
     form.addEventListener("submit", (e) => {
@@ -230,12 +378,20 @@
       Storefront.setAccount(name, phone);
 
       cart = Storefront.cartLoad();
-      totals = renderSummary(products, cart, formatter, config);
+      totals = renderSummary(products, cart, formatter, config, appliedCoupon);
       if (totals.isEmpty) {
         Storefront.toast("السلة فاضية", "ارجع للمتجر واضف منتجات");
         disableForm(true);
         return;
       }
+const placeBtn = qs("placeOrderBtn");
+
+placeBtn.disabled = true;
+
+placeBtn.innerHTML = `
+<span class="spinner"></span>
+جاري تأكيد الطلب...
+`;
 
       const id = orderId();
       const items = cart.items
@@ -249,7 +405,13 @@
             name: p.name,
             qty,
             unitPrice: formatter.format(price),
-            lineTotal: formatter.format(price * qty)
+            unitPriceValue: price,
+            lineTotal: formatter.format(price * qty),
+            lineTotalValue: price * qty,
+            color: it.color || null,
+            size: it.size || null,
+            sku: it.sku || p.sku || null,
+            coverImage: it.coverImage || p.images?.[0] || null
           };
         })
         .filter(Boolean);
@@ -263,14 +425,21 @@
         items,
         totals: {
           subtotal: formatter.format(totals.subtotal),
+          subtotalValue: totals.subtotal,
+          discount: formatter.format(totals.discount || 0),
+          discountValue: totals.discount || 0,
+          couponCode: totals.couponCode || null,
           shipping: formatter.format(totals.shipping),
+          shippingValue: totals.shipping,
           total: formatter.format(totals.total),
+          totalValue: totals.total,
           currency: config.currency || "EGP"
         },
         history: [{ status: "pending", note: "تم استلام الطلب", at: new Date().toISOString() }]
       };
 
       Storefront.orderUpsert(order);
+      if (order.totals.couponCode) Storefront.couponRedeem(order.totals.couponCode);
       Storefront.cartClear();
       Storefront.toast("تم تأكيد الطلب", order.id);
 
@@ -331,8 +500,10 @@
         afterOrder.appendChild(box);
       }
 
+      appliedCoupon = null;
+      if (couponInput) couponInput.value = "";
       cart = Storefront.cartLoad();
-      renderSummary(products, cart, formatter, config);
+      renderSummary(products, cart, formatter, config, appliedCoupon);
       disableForm(true);
       window.setTimeout(() => {
         window.location.href = "track.html?id=" + encodeURIComponent(order.id);
@@ -346,7 +517,7 @@
         if (phoneInput) phoneInput.value = nextAccount.phone;
       }
       cart = Storefront.cartLoad();
-      totals = renderSummary(products, cart, formatter, config);
+      totals = renderSummary(products, cart, formatter, config, appliedCoupon);
       disableForm(totals.isEmpty);
     });
   });

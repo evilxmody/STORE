@@ -1,91 +1,284 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="متابعة الطلب والشحن." />
-    <title>متابعة الطلب</title>
-    <link rel="stylesheet" href="css/store.css" />
-    <link rel="icon" href="assets/images/evil-logo.png" type="image/png" />
-    <script src="js/store-data.js" defer></script>
-    <script src="js/store-core.js" defer></script>
-    <script src="js/track.js" defer></script>
-  </head>
-  <body>
-    <header class="app-header">
-      <div class="container header-row">
-        <a class="brand" href="index.html" aria-label="الرجوع للمتجر">
-          <span class="brand-mark" aria-hidden="true"></span>
-          <span class="brand-text">
-            <span class="brand-name" data-store-name>متجري</span>
-            <span class="brand-tagline" data-store-tagline></span>
-          </span>
-        </a>
+<link rel="stylesheet" href="css/pages/track.css">
+  <link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/core/base.css">
+<main class="track-page">
 
-        <div class="header-actions">
-          <button class="icon-btn" type="button" id="themeToggle" aria-label="تبديل الوضع" title="الوضع">
-            <span class="icon" aria-hidden="true" data-icon="theme"></span>
-          </button>
-          <button class="icon-btn" type="button" id="accountOpen" aria-label="تسجيل العميل" title="الحساب">
-            <span class="icon" aria-hidden="true" data-icon="user"></span>
-          </button>
-          <a class="icon-btn" href="index.html" aria-label="العودة للتسوق" title="التسوق">
-            <span class="icon" aria-hidden="true" data-icon="search"></span>
-          </a>
-        </div>
-      </div>
-    </header>
+    <section class="track-hero">
 
-    <main class="container page">
-      <div class="crumbs">
-        <a class="link-btn" href="index.html">
-          <span class="icon" aria-hidden="true" data-icon="back"></span>
-          <span>المتجر</span>
-        </a>
-        <span class="muted tiny">متابعة الطلب</span>
-      </div>
+        <div class="container">
 
-      <section class="two-col">
-        <div class="panel">
-          <h1 class="page-title" style="margin-bottom: 12px">متابعة الطلب</h1>
-          <form id="trackForm" class="form-grid" novalidate>
-            <label class="field">
-              <span class="field-label">رقم الأوردر</span>
-              <input id="trackOrderInput" type="text" autocomplete="off" placeholder="ORD-..." />
-            </label>
-            <label class="field">
-              <span class="field-label">رقم الموبايل</span>
-              <input id="trackPhoneInput" type="tel" inputmode="tel" autocomplete="tel" placeholder="+2010..." />
-            </label>
-            <button class="btn btn-primary btn-wide" type="submit">عرض الطلب</button>
-          </form>
+            <span class="hero-badge">
 
-          <div id="trackResult" class="track-result"></div>
+                <i class="fa-solid fa-box"></i>
+
+                Track Order
+
+            </span>
+
+            <h1>
+
+                تابع طلبك بسهولة
+
+            </h1>
+
+            <p>
+
+                يمكنك متابعة حالة طلباتك باستخدام رقم الهاتف المستخدم عند الطلب.
+
+            </p>
+
         </div>
 
-        <aside class="panel">
-          <h2 class="page-title" style="margin-bottom: 12px">طلباتي المحفوظة</h2>
-          <div id="savedOrders" class="orders-list"></div>
-        </aside>
-      </section>
-    </main>
+    </section>
 
-    <footer class="site-footer">
-      <div class="container footer-grid">
-        <div>
-          <strong class="footer-brand">MOODY STORE</strong>
-          <p class="muted">تابع طلبك، راجع السياسات، أو تواصل معنا في أي وقت.</p>
+    <section class="container">
+
+        <div class="track-search-card">
+
+            <h2>
+
+                البحث عن الطلب
+
+            </h2>
+
+            <form id="trackForm" class="track-search">
+
+                <input
+                    id="trackKeyword"
+                    type="tel"
+                    placeholder="Enter your phone number"
+                    autocomplete="tel"
+                    inputmode="tel"
+                >
+
+                <button
+                    class="btn btn-primary"
+                    type="submit">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    متابعة الطلب
+
+                </button>
+
+            </form>
+
         </div>
-        <nav class="footer-links" aria-label="روابط المتجر">
-          <a href="contact.html">Contact Us</a>
-          <a href="terms.html">Terms & Conditions</a>
-          <a href="privacy.html">Privacy Policy</a>
-          <a href="shipping-returns.html">Shipping & Returns</a>
-        </nav>
-      </div>
-      <div class="container footer-bottom">© 2026 MOODY STORE. All rights reserved.</div>
-    </footer>
 
-    <div class="toast-host" id="toastHost" aria-live="polite" aria-relevant="additions text"></div>
-  </body>
-</html>
+    </section>
+
+    <section
+        id="trackOrdersList"
+        class="container track-orders-list hidden">
+
+    </section>
+
+    <section
+        id="trackResult"
+        class="container track-result hidden">
+
+        <div class="track-grid">
+
+            <div class="track-card">
+
+                <h3>
+
+                    بيانات الطلب
+
+                </h3>
+
+                <div class="info-list">
+
+                    <div>
+
+                        <span>رقم الطلب</span>
+
+                        <strong id="orderNumber">--</strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>الحالة</span>
+
+                        <strong id="orderStatus">Preparing</strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>التاريخ</span>
+
+                        <strong id="orderDate">--</strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>طريقة الدفع</span>
+
+                        <strong id="paymentMethod">--</strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>الإجمالي</span>
+
+                        <strong id="orderTotal">0 EGP</strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="track-card">
+
+                <h3>
+
+                    تقدم الطلب
+
+                </h3>
+
+                <div class="progress-line">
+
+                    <div
+                        class="progress-fill"
+                        id="progressFill">
+
+                    </div>
+
+                </div>
+
+                <div class="timeline">
+
+                    <div class="timeline-item done">
+
+                        ✔ تم استلام الطلب
+
+                    </div>
+
+                    <div class="timeline-item active">
+
+                        📦 جاري التجهيز
+
+                    </div>
+
+                    <div class="timeline-item">
+
+                        🚚 تم الشحن
+
+                    </div>
+
+                    <div class="timeline-item">
+
+                        🏠 تم التسليم
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="track-card">
+
+            <h3>
+
+                المنتجات
+
+            </h3>
+
+            <div id="orderItems">
+
+            </div>
+
+        </div>
+
+        <div class="track-grid">
+
+            <div class="track-card">
+
+                <h3>
+
+                    بيانات العميل
+
+                </h3>
+
+                <div class="info-list">
+
+                    <div>
+
+                        <span>الاسم</span>
+
+                        <strong id="customerName">--</strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>الهاتف</span>
+
+                        <strong id="customerPhone">--</strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>المحافظة</span>
+
+                        <strong id="customerCity">--</strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>العنوان</span>
+
+                        <strong id="customerAddress">--</strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="track-card">
+
+                <h3>
+
+                    إجراءات
+
+                </h3>
+
+                <div class="track-actions">
+
+                
+
+                    <a
+                        href="index.html"
+                        class="btn btn-primary">
+
+                        العودة للرئيسية
+
+                    </a>
+
+                    <a
+                        href="/shop.html"
+                        class="btn btn-outline">
+
+                        متابعة التسوق
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>

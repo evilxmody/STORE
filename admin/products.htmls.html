@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOODY STORE | Admin Products</title>
+    <link rel="icon" href="assets/images/mody.png" type="image/png">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="css/admin-mobile.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/pages/product-cards.css">
+    <link rel="stylesheet" href="../css/pages/product-gallery.css">
+    <link rel="stylesheet" href="css/layout/cards.css">
+    <link rel="stylesheet" href="../css/components/modal.css">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+
+    <div class="admin-layout">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+
+                <img src="../assets/images/mody.png" alt="MOODY">
+
+                <div>
+
+                    <h2>MOODY</h2>
+                    <span>Admin Panel</span>
+
+                </div>
+
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="index.html" class="nav-item">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    Dashboard
+
+                </a>
+
+                <a href="products.html" class="nav-item active">
+
+                    <i class="fa-solid fa-box"></i>
+
+                    Products
+
+                </a>
+
+                <a href="orders.html" class="nav-item">
+
+                    <i class="fa-solid fa-bag-shopping"></i>
+
+                    Orders
+
+                </a>
+
+                <a href="customers.html" class="nav-item">
+
+                    <i class="fa-solid fa-users"></i>
+
+                    Customers
+
+                </a>
+
+                <a href="reviews.html" class="nav-item">
+
+                    <i class="fa-solid fa-star"></i>
+
+                    Reviews
+
+                </a>
+
+                <a href="coupons.html" class="nav-item">
+
+                    <i class="fa-solid fa-ticket"></i>
+
+                    Coupons
+
+                </a>
+
+                <a href="appearance.html" class="nav-item">
+
+                    <i class="fa-solid fa-palette"></i>
+
+                    Appearance
+
+                </a>
+
+                <a href="settings.html" class="nav-item">
+
+                    <i class="fa-solid fa-gear"></i>
+
+                    Settings
+
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <main class="main-content">
+
+            <!-- Topbar -->
+            <header class="topbar">
+
+                <!-- محتوى الـ Topbar -->
+
+            </header>
+
+
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>All Products</h2>
+
+                    <p>Manage your store inventory</p>
+
+                </div>
+
+
+            </div>
+
+            <div class="table-card">
+
+                <div class="pagination">
+
+                    <p id="productsFooterCount">Showing 1–10 of 152 Products</p>
+
+                    <div class="pages" id="productsPagination">
+
+                        <button><i class="fa-solid fa-angle-left"></i></button>
+
+                        <button class="active">1</button>
+
+                        <button>2</button>
+
+                        <button>3</button>
+
+                        <button>...</button>
+
+                        <button>16</button>
+
+                        <button><i class="fa-solid fa-angle-right"></i></button>
+
+                    </div>
+
+                </div>
+                <!-- Toolbar -->
+
+                <div class="toolbar-left">
+
+                    <div class="search-box">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input id="searchInput" type="text" placeholder="Search products...">
+
+                    </div>
+
+                    <select id="categoryFilter" class="filter-select">
+
+                        <option value="">All Categories</option>
+
+                        <option>Hoodies</option>
+
+                        <option>T-Shirts</option>
+
+                        <option>Pants</option>
+
+                    </select>
+
+                    <select id="statusFilter" class="filter-select">
+
+                        <option value="">All Status</option>
+
+                        <option>Active</option>
+
+                        <option>Draft</option>
+
+                        <option>Out Of Stock</option>
+
+                    </select>
+
+                </div>
+
+                <div class="toolbar-right">
+
+                    <button id="exportProducts" class="btn-outline export-btn">
+                        <i class="fa-solid fa-file-export"></i>
+                        Export
+                    </button>
+
+                    <button id="addProductBtn" class="add-product">
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        Add Product
+
+                    </button>
+
+                </div>
+
+                <!-- Products Table -->
+
+                <div class="table-card">
+
+                    <table class="admin-table">
+
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsBody"></tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- Add Product Modal -->
+
+                <div class="modal-overlay" id="productModal">
+
+
+
+                    <div class="modal">
+
+                        <aside class="live-preview-panel">
+
+                            <h3 class="live-preview-title">Live Preview</h3>
+
+                            <div class="live-preview-card-slot" id="productPreviewSlot"></div>
+
+                        </aside>
+
+                        <form id="productForm">
+
+                            <div class="modal-header">
+
+
+                                <div class="stepper">
+
+                                    <div class="step-item active" id="indicator1">
+
+                                        <div class="step-number">1</div>
+
+                                        <span>Basic Info</span>
+
+                                    </div>
+
+                                    <div class="step-line"></div>
+
+                                    <div class="step-item" id="indicator2">
+
+                                        <div class="step-number">2</div>
+
+                                        <span>Details</span>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="form-step active" id="step1">
+
+                                <div class="form-grid">
+
+                                    <div class="form-group">
+
+                                        <label>Product Name</label>
+
+                                        <input id="productName" type="text" placeholder="Premium Hoodie" required>
+
+                                    </div>
+
+                                    <div class="form-group">
+
+                                        <label>Category</label>
+
+                                        <select id="productCategory">
+
+                                            <option>Hoodies</option>
+                                            <option>T-Shirts</option>
+                                            <option>Pants</option>
+                                            <option>Shoes</option>
+                                            <option>Accessories</option>
+
+                                        </select>
+
+                                    </div>
+
+                                    <div class="form-group">
+
+                                        <label>Price</label>
+
+                                        <input id="productPrice" type="number" required>
+
+                                    </div>
+
+                                    <div class="form-group">
+
+                                        <label>Old Price</label>
+
+                                        <input id="productOldPrice" type="number">
+
+                                    </div>
+
+                                    <div class="form-group">
+
+                                        <label>Stock</label>
+
+                                        <input id="productStock" type="number" required>
+
+                                    </div>
+
+                                    <div class="form-group">
+
+                                        <label>Description</label>
+
+                                        <textarea id="productDescription" rows="4"></textarea>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="step-actions">
+
+                                    <button type="button" id="nextStep" class="btn btn-primary">
+
+                                        Next →
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                            <div class="form-step" id="step2">
+
+                                <div class="form-grid">
+
+                                    <!-- Badge -->
+                                    <div class="form-group">
+
+                                        <label>Badge</label>
+
+                                        <select id="productBadge">
+
+                                            <option value="">None</option>
+                                            <option value="NEW">NEW</option>
+                                            <option value="SALE">SALE</option>
+                                            <option value="HOT">HOT</option>
+
+                                        </select>
+
+                                    </div>
+
+                                    <!-- Featured -->
+                                    <div class="form-group">
+
+                                        <label>Featured Product</label>
+
+                                        <label class="switch">
+
+                                            <input id="productFeatured" type="checkbox">
+
+                                            <span></span>
+
+                                        </label>
+
+                                    </div>
+
+                                </div>
+                                <!-- Sizes -->
+
+                                <div class="form-group">
+
+                                    <label>Available Sizes</label>
+
+                                    <div class="size-selector">
+
+                                        <label><input class="size-checkbox" type="checkbox"
+                                                value="S"><span>S</span></label>
+
+                                        <label><input class="size-checkbox" type="checkbox"
+                                                value="M"><span>M</span></label>
+
+                                        <label><input class="size-checkbox" type="checkbox"
+                                                value="L"><span>L</span></label>
+
+                                        <label><input class="size-checkbox" type="checkbox"
+                                                value="XL"><span>XL</span></label>
+
+                                        <label><input class="size-checkbox" type="checkbox"
+                                                value="XXL"><span>XXL</span></label>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- Color Variants -->
+
+                                <div class="form-group">
+
+                                    <label>Color Variants</label>
+                                    <p class="field-hint">Each color has its own gallery, cover image, stock and SKU.
+                                        Leave a color's images empty to fall back to the default product images below.
+                                    </p>
+
+                                    <div class="variant-color-list" id="colorVariantsList"></div>
+
+                                    <button type="button" id="addColorVariantBtn"
+                                        class="btn btn-outline btn-add-variant">
+                                        <i class="fa-solid fa-plus"></i> Add Color Variant
+                                    </button>
+
+                                </div>
+
+                                <!-- Image -->
+
+                                <div class="form-group">
+
+                                    <label>Default Images</label>
+                                    <p class="field-hint">Used as the gallery for any color variant that doesn't have
+                                        its own images (and for products with no colors at all).</p>
+
+                                    <input id="productImage" type="file" accept="image/*" multiple>
+
+                                    <div class="image-drop-hint" id="productImageDropZone">Drag & drop images here,
+                                        or use Choose Files above. First image is the cover.</div>
+
+                                    <div class="product-image-gallery" id="productImageGallery"></div>
+
+                                </div>
+
+                                <div class="step-actions">
+
+                                    <button type="button" id="prevStep" class="btn btn-outline">
+
+                                        ← Back
+
+                                    </button>
+
+                                    <button type="submit" class="btn btn-primary">
+
+                                        Save Product
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+<script src="../js/store-data.js" defer></script>
+<script src="../js/store-core.js" defer></script>
+<script src="js/products.js" defer></script>
+<script src="js/sidebar.js" defer></script>
+<script src="js/dashboard.js" defer></script>
+<script src="js/admin.js" defer></script>
+
+</html>

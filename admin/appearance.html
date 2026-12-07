@@ -1,0 +1,918 @@
+<main class="appearance-page">
+<link rel="stylesheet" href="/admin/css/appearance.css">
+<link rel="stylesheet" href="/admin/css/admin.css">
+<link rel="stylesheet" href="/admin/css/admin-mobile.css">
+<link rel="stylesheet" href="/admin/css/store.css">
+<script src="../js/store-data.js" defer></script>
+<script src="../js/store-core.js" defer></script>
+<script src="js/sidebar.js" defer></script>
+<script src="js/appearance.js" defer></script>
+<!-- ================================= -->
+<!-- PAGE HEADER -->
+<!-- ================================= -->
+
+<section class="page-header">
+
+    <div class="page-header-left">
+
+        <div class="page-breadcrumb">
+
+            <a href="admin.html">Dashboard</a>
+
+            <i class="fa-solid fa-angle-right"></i>
+
+            <span>Appearance</span>
+
+        </div>
+
+        <h1>Appearance</h1>
+
+        <p>Customize your store branding, colors and theme.</p>
+
+    </div>
+
+    <div class="page-header-right">
+
+        <button class="btn btn-outline" id="appearanceResetBtn">
+
+            <i class="fa-solid fa-rotate-left"></i>
+
+            Reset
+
+        </button>
+
+        <button class="btn btn-success appearance-save-btn">
+
+            <i class="fa-solid fa-floppy-disk"></i>
+
+            Save Changes
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ================================= -->
+<!-- OVERVIEW -->
+<!-- ================================= -->
+
+<section class="orders-overview">
+
+    <article class="overview-card">
+
+        <div class="overview-icon">
+
+            <i class="fa-solid fa-palette"></i>
+
+        </div>
+
+        <div class="overview-content">
+
+            <span>Current Theme</span>
+
+            <h2 id="statCurrentTheme">Luxury Dark</h2>
+
+            <small>Default</small>
+
+        </div>
+
+    </article>
+
+    <article class="overview-card">
+
+        <div class="overview-icon">
+
+            <i class="fa-solid fa-droplet"></i>
+
+        </div>
+
+        <div class="overview-content">
+
+            <span>Main Color</span>
+
+            <h2 id="statMainColor">#8B1E3F</h2>
+
+            <small>Burgundy</small>
+
+        </div>
+
+    </article>
+
+    <article class="overview-card">
+
+        <div class="overview-icon">
+
+            <i class="fa-solid fa-font"></i>
+
+        </div>
+
+        <div class="overview-content">
+
+            <span>Font</span>
+
+            <h2 id="statFont">Inter</h2>
+
+            <small>Modern UI</small>
+
+        </div>
+
+    </article>
+
+    <article class="overview-card">
+
+        <div class="overview-icon">
+
+            <i class="fa-solid fa-circle-half-stroke"></i>
+
+        </div>
+
+        <div class="overview-content">
+
+            <span>Mode</span>
+
+            <h2 id="statMode">Dark</h2>
+
+            <small>Enabled</small>
+
+        </div>
+
+    </article>
+
+</section>
+
+<!-- LIVE PREVIEW -->
+
+<section class="appearance-preview">
+
+    <div class="preview-header">
+
+        <h2>
+
+            Live Preview
+
+        </h2>
+
+    </div>
+
+    <div class="preview-browser">
+
+        <div class="browser-top">
+
+            <span></span>
+
+            <span></span>
+
+            <span></span>
+
+        </div>
+
+        <div class="browser-body" id="previewBrowserBody">
+
+            <header class="fake-navbar">
+
+                <div class="fake-logo" id="previewLogo">
+
+                    MOODY
+
+                </div>
+
+                <nav>
+
+                    <span>Home</span>
+
+                    <span>Shop</span>
+
+                    <span>Collections</span>
+
+                    <span>Contact</span>
+
+                </nav>
+
+            </header>
+
+            <section class="fake-hero" id="previewHero">
+
+                <h1>
+
+                    Luxury Fashion
+
+                </h1>
+
+                <p>
+
+                    Live preview updates here.
+
+                </p>
+
+                <button>
+
+                    Shop Now
+
+                </button>
+
+            </section>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- APPEARANCE SETTINGS -->
+
+<section class="appearance-grid">
+
+    <!-- LEFT -->
+
+    <div class="appearance-main">
+
+        <!-- COLORS -->
+
+        <div class="drawer-card">
+
+            <div class="section-header">
+
+                <i class="fa-solid fa-palette"></i>
+
+                <h3>Brand Colors</h3>
+
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>Primary Color</label>
+
+                    <input type="color" id="colorPrimaryInput" value="#8B1E3F">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Secondary Color</label>
+
+                    <input type="color" id="colorSecondaryInput" value="#111111">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Background</label>
+
+                    <input type="color" id="colorBackgroundInput" value="#0B0B0D">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Text Color</label>
+
+                    <input type="color" id="colorTextInput" value="#FFFFFF">
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- TYPOGRAPHY -->
+
+        <div class="drawer-card">
+
+            <div class="section-header">
+
+                <i class="fa-solid fa-font"></i>
+
+                <h3>Typography</h3>
+
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>Font Family</label>
+
+                    <select id="fontFamilySelect">
+
+                        <option>Inter</option>
+                        <option>Poppins</option>
+                        <option>Montserrat</option>
+                        <option>Outfit</option>
+                        <option>Manrope</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Base Font Size</label>
+
+                    <input type="range" id="fontSizeInput"
+                           min="12"
+                           max="22"
+                           value="16">
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- BUTTONS -->
+
+        <div class="drawer-card">
+
+            <div class="section-header">
+
+                <i class="fa-solid fa-square"></i>
+
+                <h3>Buttons</h3>
+
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>Border Radius</label>
+
+                    <input type="range" id="radiusInput"
+                           min="0"
+                           max="40"
+                           value="18">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Shadow Strength</label>
+
+                    <input type="range" id="shadowInput"
+                           min="0"
+                           max="100"
+                           value="50">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <aside class="appearance-sidebar">
+
+        <div class="drawer-card">
+
+            <h3>Theme Mode</h3>
+
+            <label class="switch">
+
+                <input type="checkbox" id="darkModeToggle" checked>
+
+                <span class="slider"></span>
+
+            </label>
+
+            <small>Enable Dark Mode</small>
+
+        </div>
+
+        <div class="drawer-card">
+
+            <h3>Layout Width</h3>
+
+            <select id="layoutWidthSelect">
+
+                <option value="full">Full Width</option>
+                <option value="boxed">Boxed</option>
+
+            </select>
+
+        </div>
+
+        <div class="drawer-card">
+
+            <h3>Animation Level</h3>
+
+            <select id="animationLevelSelect">
+
+                <option>Ultra Smooth</option>
+                <option>Normal</option>
+                <option>Minimal</option>
+                <option>Off</option>
+
+            </select>
+
+        </div>
+
+        <div class="drawer-card">
+
+            <h3>Preview Device</h3>
+
+            <div class="table-actions">
+
+                <button class="icon-btn">
+
+                    <i class="fa-solid fa-desktop"></i>
+
+                </button>
+
+                <button class="icon-btn">
+
+                    <i class="fa-solid fa-tablet-screen-button"></i>
+
+                </button>
+
+                <button class="icon-btn">
+
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+</section>
+
+<!-- BRANDING -->
+
+
+<section class="appearance-assets">
+
+    <!-- LEFT -->
+
+    <div class="appearance-main">
+
+        <!-- Store Identity -->
+
+        <div class="drawer-card">
+
+            <div class="section-header">
+
+                <i class="fa-solid fa-store"></i>
+
+                <h3>Store Identity</h3>
+
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+
+                    <label>Store Name</label>
+
+                    <input
+                    type="text"
+                    id="storeNameInput"
+                    value="MOODY STORE">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Tagline</label>
+
+                    <input
+                    type="text"
+                    id="storeTaglineInput"
+                    value="Luxury Fashion Experience">
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Logo -->
+
+        <div class="drawer-card">
+
+            <div class="section-header">
+
+                <i class="fa-solid fa-image"></i>
+
+                <h3>Logo</h3>
+
+            </div>
+
+            <div class="upload-box" id="logoUploadBox">
+
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+
+                <h4>Upload Logo</h4>
+
+                <p id="logoUploadStatus">PNG / SVG Recommended</p>
+
+                <button class="btn btn-primary" type="button" id="logoChooseBtn">
+
+                    Choose File
+
+                </button>
+
+                <input type="file" id="logoFileInput" accept="image/*" hidden>
+
+            </div>
+
+        </div>
+
+        <!-- Favicon -->
+
+        <div class="drawer-card">
+
+            <div class="section-header">
+
+                <i class="fa-solid fa-earth-americas"></i>
+
+                <h3>Favicon</h3>
+
+            </div>
+
+            <div class="upload-box" id="faviconUploadBox">
+
+                <i class="fa-solid fa-globe"></i>
+
+                <h4>Upload Favicon</h4>
+
+                <p id="faviconUploadStatus">32 × 32 PNG</p>
+
+                <button class="btn btn-primary" type="button" id="faviconChooseBtn">
+
+                    Choose File
+
+                </button>
+
+                <input type="file" id="faviconFileInput" accept="image/png,image/x-icon" hidden>
+
+            </div>
+
+        </div>
+
+        <!-- Hero Banner -->
+
+        <div class="drawer-card">
+
+            <div class="section-header">
+
+                <i class="fa-solid fa-panorama"></i>
+
+                <h3>Hero Banner</h3>
+
+            </div>
+
+            <div class="upload-box large" id="heroBannerUploadBox">
+
+                <i class="fa-solid fa-images"></i>
+
+                <h4>Drag & Drop Banner</h4>
+
+                <p id="heroBannerUploadStatus">1920 × 1080</p>
+
+                <input type="file" id="heroBannerFileInput" accept="image/*" hidden>
+
+            </div>
+
+        </div>
+
+        <!-- Hero Video -->
+
+        <div class="drawer-card">
+
+            <div class="section-header">
+
+                <i class="fa-solid fa-film"></i>
+
+                <h3>Hero Video</h3>
+
+            </div>
+
+            <div class="upload-box" id="heroVideoUploadBox">
+
+                <i class="fa-solid fa-video"></i>
+
+                <h4>Upload MP4</h4>
+
+                <p id="heroVideoUploadStatus">Background Intro Video</p>
+
+                <input type="file" id="heroVideoFileInput" accept="video/mp4" hidden>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <aside class="appearance-sidebar">
+
+        <!-- Theme Presets -->
+
+        <div class="drawer-card">
+
+            <h3>Theme Presets</h3>
+
+            <div class="theme-list">
+
+                <button class="theme-card active" id="themePresetBurgundy" data-preset="burgundy" data-primary="#8B1E3F" data-bg="#0B0B0D" data-text="#FFFFFF" data-mode="dark">
+
+                    <span class="theme-color burgundy"></span>
+
+                    Luxury Dark
+
+                </button>
+
+                <button class="theme-card" id="themePresetBlack" data-preset="black" data-primary="#1A1A1A" data-bg="#000000" data-text="#FFFFFF" data-mode="dark">
+
+                    <span class="theme-color black"></span>
+
+                    Minimal Black
+
+                </button>
+
+                <button class="theme-card" id="themePresetWhite" data-preset="white" data-primary="#3F7D1C" data-bg="#FFFFFF" data-text="#111111" data-mode="light">
+
+                    <span class="theme-color white"></span>
+
+                    Clean Light
+
+                </button>
+
+                <button class="theme-card" id="themePresetGlass" data-preset="glass" data-primary="#6D2332" data-bg="#141416" data-text="#F2EEEE" data-mode="dark">
+
+                    <span class="theme-color glass"></span>
+
+                    Glass UI
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Homepage -->
+
+        <div class="drawer-card">
+
+            <h3>Homepage Sections</h3>
+
+            <label class="switch">
+
+                <input type="checkbox" id="toggleHeroSection" checked>
+
+                <span class="slider"></span>
+
+            </label>
+
+            <small>Hero Section</small>
+
+            <hr>
+
+            <label class="switch">
+
+                <input type="checkbox" id="toggleCollectionsSection" checked>
+
+                <span class="slider"></span>
+
+            </label>
+
+            <small>Collections</small>
+
+            <hr>
+
+            <label class="switch">
+
+                <input type="checkbox" id="toggleReviewsSection" checked>
+
+                <span class="slider"></span>
+
+            </label>
+
+            <small>Reviews</small>
+
+            <hr>
+
+            <label class="switch">
+
+                <input type="checkbox" id="toggleNewsletterSection" checked>
+
+                <span class="slider"></span>
+
+            </label>
+
+            <small>Newsletter</small>
+
+        </div>
+
+        <!-- Quick Actions -->
+
+        <div class="drawer-card">
+
+            <h3>Quick Actions</h3>
+
+            <button class="btn btn-success w-100 appearance-save-btn" id="publishThemeBtn">
+
+                Publish Theme
+
+            </button>
+
+            <br><br>
+
+            <button class="btn btn-outline w-100" id="duplicateThemeBtn" disabled title="Not available yet">
+
+                Duplicate Theme
+
+            </button>
+
+            <br><br>
+
+            <button class="btn btn-danger w-100">
+
+                Reset Appearance
+
+            </button>
+
+        </div>
+
+    </aside>
+
+</section>
+
+<!-- THEME BACKUP -->
+
+
+<section class="appearance-bottom-grid">
+
+    <!-- LEFT -->
+
+    <div class="drawer-card">
+
+        <div class="section-header">
+
+            <i class="fa-solid fa-code-compare"></i>
+
+            <h3>Theme Compare</h3>
+
+        </div>
+
+        <div class="compare-preview">
+
+            <div class="compare-card">
+
+                <span>Before</span>
+
+                <img src="assets/images/theme-before.webp" alt="">
+
+            </div>
+
+            <div class="compare-card">
+
+                <span>After</span>
+
+                <img src="assets/images/theme-after.webp" alt="">
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="drawer-card">
+
+        <div class="section-header">
+
+            <i class="fa-solid fa-clock-rotate-left"></i>
+
+            <h3>Version History</h3>
+
+        </div>
+
+        <div class="history-list">
+
+            <div class="history-item">
+
+                <strong>Today</strong>
+
+                <span>Primary Color Changed</span>
+
+            </div>
+
+            <div class="history-item">
+
+                <strong>Yesterday</strong>
+
+                <span>Logo Updated</span>
+
+            </div>
+
+            <div class="history-item">
+
+                <strong>10 Jul</strong>
+
+                <span>Hero Banner Changed</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- IMPORT / EXPORT -->
+
+
+<section class="appearance-actions">
+
+    <button class="btn btn-outline" id="importThemeBtn">
+
+        <i class="fa-solid fa-file-import"></i>
+
+        Import Theme
+
+    </button>
+
+    <input type="file" id="importThemeFile" accept="application/json" hidden>
+
+    <button class="btn btn-outline" id="exportThemeBtn">
+
+        <i class="fa-solid fa-file-export"></i>
+
+        Export Theme
+
+    </button>
+
+    <button class="btn btn-primary" id="savePresetBtn" disabled title="Not available yet">
+
+        <i class="fa-solid fa-bookmark"></i>
+
+        Save as Preset
+
+    </button>
+
+    <button class="btn btn-success appearance-save-btn">
+
+        <i class="fa-solid fa-floppy-disk"></i>
+
+        Save Changes
+
+    </button>
+
+</section>
+
+
+<!-- TOAST -->
+
+
+<div class="toast-container" hidden>
+
+    <div class="toast success">
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <div>
+
+            <strong>Appearance Saved</strong>
+
+            <span>Your changes have been applied successfully.</span>
+
+        </div>
+
+    </div>
+
+</div>
+
+</main>
+
+<script>
+
+const appearanceForm=document.querySelector(".appearance-page");
+
+
+
+document.querySelectorAll(".appearance-sidebar .icon-btn").forEach(btn=>{
+
+btn.onclick=()=>{
+
+document.querySelectorAll(".appearance-sidebar .icon-btn").forEach(b=>b.classList.remove("active"));
+
+btn.classList.add("active");
+
+};
+
+});
+
+</script>

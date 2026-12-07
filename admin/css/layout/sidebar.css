@@ -1,0 +1,144 @@
+/* ===========================
+   SIDEBAR
+=========================== */
+
+.sidebar{
+    width:280px;
+    height:100vh;
+    position:sticky;
+    top:0;
+
+    display:flex;
+    flex-direction:column;
+
+    background:#111113;
+
+    border-right:1px solid rgba(255,255,255,.08);
+
+    padding:24px;
+
+    overflow:auto;
+
+    transition:.35s;
+}
+
+.sidebar::-webkit-scrollbar{
+    width:5px;
+}
+
+.sidebar::-webkit-scrollbar-thumb{
+    background:#5A1E2D;
+    border-radius:20px;
+}
+
+/* Logo */
+
+.sidebar-logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    margin-bottom:40px;
+}
+
+.sidebar-logo img{
+    width:42px;
+}
+
+.sidebar-logo h2{
+    color:#fff;
+    font-size:22px;
+    font-weight:700;
+}
+
+/* Menu */
+
+.sidebar-nav{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.nav-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    height:54px;
+
+    padding:0 18px;
+
+    border-radius:14px;
+
+    color:#CFCFCF;
+
+    text-decoration:none;
+
+    transition:.3s;
+
+    position:relative;
+
+}
+
+.nav-item i{
+
+    width:20px;
+
+    text-align:center;
+
+    font-size:18px;
+
+}
+
+.nav-item:hover{
+
+    background:#18181B;
+
+    color:#fff;
+
+    transform:translateX(8px);
+
+}
+
+.nav-item.active{
+
+    background:#5A1E2D;
+
+    color:white;
+
+}
+
+.nav-item.active::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    top:10px;
+
+    bottom:10px;
+
+    width:4px;
+
+    border-radius:20px;
+
+    background:#fff;
+
+}
+
+/* Footer */
+
+.sidebar-footer{
+
+    margin-top:auto;
+
+    padding-top:20px;
+
+    border-top:1px solid rgba(255,255,255,.08);
+
+}

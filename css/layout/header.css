@@ -1,13 +1,14 @@
+
 /* ==========================================================
    HEADER
 ========================================================== */
 
 .app-header{
 
-    position:sticky;
+    position:fixed;
 
     top:0;
-
+    
     left:0;
 
     width:100%;
@@ -84,6 +85,20 @@
 
 }
 
+.brand-logo{
+
+    width:46px;
+
+    height:46px;
+
+    object-fit:contain;
+
+    border-radius:50%;
+
+    flex-shrink:0;
+
+}
+
 .brand-text{
 
     display:flex;
@@ -104,9 +119,9 @@
 
 .brand-tagline{
 
-    font-size:var(--fs-xs);
+    font-size:x-small
 
-    color:var(--color-text-light);
+    color: #D1C9C9
 
 }
 
@@ -268,11 +283,253 @@
 }
 
 /* ==========================================================
-   MOBILE MENU BUTTON
+   PC  MENU BUTTON 😋
 ========================================================== */
-
 .menu-toggle{
 
+    width:48px;
+    height:48px;
+
+    border:none;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+.menu-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.45);
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.3s;
+
+    z-index:998;
+
+}
+
+.side-menu{
+
+    position:fixed;
+
+    top:0;
+
+    left:-320px;
+
+    width:320px;
+
+    height:100vh;
+
+    transition:.3s;
+
+    z-index:999;
+
+    overflow:auto;
+
+}
+
+.side-menu.active{
+
+    left:0;
+
+}
+
+.menu-overlay.active{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+/* ==========================================================
+   MOBILE NAV DRAWER
+========================================================== */
+
+.mnav-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:var(--overlay-dark);
+
+    backdrop-filter:blur(6px);
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:all var(--transition);
+
+    z-index:1400;
+
+}
+
+.mnav-overlay.active{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+.mnav-panel{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:320px;
+
+    max-width:85%;
+
+    height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    background:var(--color-surface);
+
+    border-right:1px solid var(--color-border);
+
+    box-shadow:var(--shadow-xl);
+
+    transform:translateX(-100%);
+
+    transition:transform var(--transition-slow);
+
+    z-index:1401;
+
+}
+
+.mnav-panel.active{
+
+    transform:translateX(0);
+
+}
+
+.mnav-links{
+
+    display:flex;
+
+    flex-direction:column;
+
+    padding:var(--space-4);
+
+    gap:var(--space-1);
+
+}
+
+.mnav-links a{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:var(--space-3);
+
+    padding:var(--space-3) var(--space-3);
+
+    border-radius:var(--radius-md);
+
+    font-weight:var(--fw-medium);
+
+    color:var(--color-text);
+
+}
+
+.mnav-links a:hover{
+
+    background:var(--color-surface-2);
+
+}
+
+.mnav-foot{
+
+    margin-top:auto;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:var(--space-2);
+
+    padding:var(--space-4);
+
+    border-top:1px solid var(--color-border);
+
+}
+
+.mnav-foot a{
+
+    font-size:var(--fs-sm);
+
+    color:var(--color-text-light);
+
+}
+
+.mnav-foot a:hover{
+
+    color:var(--color-primary);
+
+}
+@media (max-width:768px){
+
+.mobile-header{
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    width:100%;
+}
+
+.mobile-left,
+.mobile-right{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.mobile-left{
+    justify-content:flex-start;
+}
+
+.mobile-center{
+    justify-self:center;
+}
+
+.mobile-right{
+    justify-content:flex-end;
+}
+
+.mobile-center .brand-text{
     display:none;
+}
+
+.mobile-center .brand{
+    gap:0;
+}
+
+.mobile-center .brand-logo{
+    width:42px;
+    height:42px;
+}
 
 }

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Editor | MOODY</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/editor.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="editor-page">
+
+    <header class="editor-header">
+
+        <button id="backBtn" class="btn-outline">
+            <i class="fa fa-arrow-left"></i>
+            Back
+        </button>
+
+        <h1>Product Editor</h1>
+
+        <button id="saveBtn" class="btn-primary">
+            Save Product
+        </button>
+
+    </header>
+
+
+    <div class="editor-layout">
+
+        <!-- LEFT -->
+
+        <aside class="preview-panel">
+
+            <div class="preview-card">
+
+                <div class="preview-image" id="productSlider" tabindex="0">
+
+                    <div class="slider-track" id="sliderTrack"></div>
+
+                    <button type="button" class="slide-arrow slide-arrow--prev" id="slidePrev" aria-label="Previous image">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+                    <button type="button" class="slide-arrow slide-arrow--next" id="slideNext" aria-label="Next image">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+                </div>
+
+                <div class="thumb-strip" id="thumbs" hidden></div>
+
+                <div class="preview-body">
+
+                    <span id="previewCategory">
+                        Category
+                    </span>
+
+                    <h2 id="previewName">
+                        Product Name
+                    </h2>
+
+                    <div class="preview-colors" id="previewColors" hidden></div>
+
+                    <div class="preview-price">
+
+                        <span id="previewCompare"></span>
+
+                        <strong id="previewPrice">
+                            EGP 0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- RIGHT -->
+
+        <main class="editor-content">
+
+            <!-- Product -->
+
+            <section class="editor-card">
+
+                <h2>Product Information</h2>
+
+                <div class="grid-2">
+
+                    <div>
+
+                        <label>Name</label>
+
+                        <input id="productName" type="text">
+
+                    </div>
+
+                    <div>
+
+                        <label>Category</label>
+
+                        <select id="productCategory"></select>
+
+                    </div>
+
+                    <div>
+
+                        <label>Price</label>
+
+                        <input id="productPrice" type="number">
+
+                    </div>
+
+                    <div>
+
+                        <label>Compare Price</label>
+
+                        <input id="productComparePrice" type="number">
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Inventory -->
+
+            <section class="editor-card">
+
+                <h2>Inventory</h2>
+
+                <div class="grid-2">
+
+                    <div>
+
+                        <label>SKU</label>
+
+                        <input id="productSku" type="text">
+
+                    </div>
+
+                    <div>
+
+                        <label>Stock</label>
+
+                        <input id="productStock" type="number">
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Images -->
+
+            <section class="editor-card">
+
+                <h2>Images</h2>
+
+              <div class="cover-section">
+
+    <input
+        type="file"
+        id="coverInput"
+        accept="image/*"
+        hidden
+    >
+
+    <div class="cover-box" id="coverBox">
+
+        <img id="coverPreview" hidden>
+
+        <div class="cover-placeholder">
+
+            <i class="fa-solid fa-image"></i>
+
+            <h3>Upload Cover</h3>
+
+            <p>Drag & Drop or Click</p>
+
+        </div>
+
+    </div>
+
+    <div class="cover-actions">
+
+        <button
+            type="button"
+            id="changeCover"
+            class="btn-outline">
+
+            Change
+
+        </button>
+
+        <button
+            type="button"
+            id="removeCover"
+            class="btn-outline">
+
+            Remove
+
+        </button>
+
+    </div>
+
+</div>
+
+               <div class="gallery-section">
+
+    <div class="gallery-header">
+
+        <h3>Gallery Images</h3>
+
+        <button
+            type="button"
+            id="addGalleryBtn"
+            class="btn-primary">
+
+            + Add Images
+
+        </button>
+
+    </div>
+
+    <input
+        type="file"
+        id="galleryInput"
+        accept="image/*"
+        multiple
+        hidden>
+
+    <div
+        id="galleryGrid"
+        class="gallery-grid">
+
+    </div>
+
+</div>
+
+
+            </section>
+
+
+            <!-- Variants -->
+
+            <section class="editor-card">
+
+                <div class="section-title">
+
+                    <h2>Variants</h2>
+
+                    <button id="addVariantBtn" class="btn-primary">
+
+                        + Add Variant
+
+                    </button>
+
+                </div>
+
+                <div id="variantsContainer"></div>
+
+            </section>
+
+
+            <!-- Description -->
+
+            <section class="editor-card">
+
+                <h2>Description</h2>
+
+                <textarea id="productDescription"></textarea>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script src="../js/store-data.js"></script>
+<script src="../js/store-core.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/auth-gate.js"></script>
+</body>
+
+</html>

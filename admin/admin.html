@@ -1,0 +1,493 @@
+﻿<!
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MOODY STORE | Admin Dashboard</title>
+
+    <meta property="og:title" content="MOODY STORE">
+    <meta property="og:description" content="Premium Fashion Essentials">
+    <meta property="og:type" content="website">
+
+    <link rel="icon" href="assets/images/mody.png" type="image/png">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/store.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/admin-mobile.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components/components.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- JS -->
+    <script src="../js/store-data.js" defer></script>
+    <script src="../js/store-core.js" defer></script>
+    <script src="js/dashboard.js" defer></script>
+    <script src="js/sidebar.js" defer></script>
+    <script src="js/admin.js" defer></script>
+    <script src="js/auth-gate.js"></script>
+
+</head>
+
+<body>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <div class="admin-layout">
+
+        <!-- ================= Sidebar ================= -->
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+
+                <img src="../assets/images/mody.png" alt="MOODY">
+
+                <div>
+
+                    <h2>MOODY</h2>
+                    <span>Admin Panel</span>
+
+                </div>
+
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="index.html" class="nav-item active">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    Dashboard
+
+                </a>
+
+                <a href="products.html" class="nav-item">
+
+                    <i class="fa-solid fa-box"></i>
+
+                    Products
+
+                </a>
+
+                <a href="orders.html" class="nav-item">
+
+                    <i class="fa-solid fa-bag-shopping"></i>
+
+                    Orders
+
+                </a>
+
+                <a href="customers.html" class="nav-item">
+
+                    <i class="fa-solid fa-users"></i>
+
+                    Customers
+
+                </a>
+
+                <a href="reviews.html" class="nav-item">
+
+                    <i class="fa-solid fa-star"></i>
+
+                    Reviews
+
+                </a>
+
+                <a href="coupons.html" class="nav-item">
+
+                    <i class="fa-solid fa-ticket"></i>
+
+                    Coupons
+
+                </a>
+
+                <a href="appearance.html" class="nav-item">
+
+                    <i class="fa-solid fa-palette"></i>
+
+                    Appearance
+
+                </a>
+
+                <a href="settings.html" class="nav-item">
+
+                    <i class="fa-solid fa-gear"></i>
+
+                    Settings
+
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <!-- ================= Main ================= -->
+
+        <main class="main-content">
+
+            <!-- ========= Topbar ========= -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <h1>Dashboard</h1>
+
+                    <p>Welcome back, Admin.</p>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <button class="icon-btn">
+
+                        <i class="fa-solid fa-bell"></i>
+
+                    </button>
+
+                    <button class="icon-btn" id="themeToggle">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+
+                    <div class="admin-profile">
+
+                        <img src="../assets/images/mody.png" alt="Admin">
+
+                        <div>
+
+                            <h4>Mohamed</h4>
+
+                            <span>Administrator</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- ========= Dashboard ========= -->
+
+            <div class="dashboard-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+
+                            <span>Total Revenue</span>
+
+                            <h2 id="statRevenue">84,320 EGP</h2>
+
+                        </div>
+
+                        <div class="stat-icon">
+
+                            <i class="fa-solid fa-sack-dollar"></i>
+
+                        </div>
+
+                    </div>
+
+                    <p class="stat-change up" id="statRevenueChange">
+
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+
+                        +18% This Month
+
+                    </p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+
+                            <span>Total Orders</span>
+
+                            <h2 id="statOrders">324</h2>
+
+                        </div>
+
+                        <div class="stat-icon">
+
+                            <i class="fa-solid fa-bag-shopping"></i>
+
+                        </div>
+
+                    </div>
+
+                    <p class="stat-change up" id="statOrdersChange">
+
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+
+                        +9%
+
+                    </p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+
+                            <span>Products</span>
+
+                            <h2 id="statProducts">152</h2>
+
+                        </div>
+
+                        <div class="stat-icon">
+
+                            <i class="fa-solid fa-box"></i>
+
+                        </div>
+
+                    </div>
+
+                    <p class="stat-change" id="statProductsChange">
+
+                        4 Out of Stock
+
+                    </p>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-top">
+
+                        <div>
+
+                            <span>Customers</span>
+
+                            <h2 id="statCustomers">1,287</h2>
+
+                        </div>
+
+                        <div class="stat-icon">
+
+                            <i class="fa-solid fa-users"></i>
+
+                        </div>
+
+                    </div>
+
+                    <p class="stat-change up" id="statCustomersChange">
+
+                        +22 New
+
+                    </p>
+
+                </div>
+
+            </div>
+            <section class="dashboard-panels">
+                <section class="dashboard-bottom">
+
+                    <!-- Quick Actions -->
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <h3>Quick Actions</h3>
+
+                        </div>
+
+                        <div class="quick-grid">
+
+                            <button class="quick-btn" onclick="location.href='products.html'">
+
+                                <i class="fa-solid fa-plus"></i>
+
+                                <span>Add Product</span>
+
+                            </button>
+
+                            <button class="quick-btn" onclick="location.href='coupons.html'">
+
+                                <i class="fa-solid fa-ticket"></i>
+
+                                <span>New Coupon</span>
+
+                            </button>
+
+
+                            <button class="quick-btn" onclick="location.href='orders.html'">
+
+                                <i class="fa-solid fa-truck-fast"></i>
+
+                                <span>Orders</span>
+
+                            </button>
+
+                            <button class="quick-btn" onclick="location.href='appearance.html'">
+
+                                <i class="fa-solid fa-palette"></i>
+
+                                <span>Appearance</span>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Low Stock -->
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <h3>Low Stock</h3>
+
+                        </div>
+
+                        <div class="stock-list" id="lowStockList">
+
+                            <div class="stock-item">
+
+                                <span>Premium Hoodie</span>
+
+                                <span class="stock-badge danger">2 Left</span>
+
+                            </div>
+
+                            <div class="stock-item">
+
+                                <span>Black Pants</span>
+
+                                <span class="stock-badge warning">5 Left</span>
+
+                            </div>
+
+                            <div class="stock-item">
+
+                                <span>Oversized Tee</span>
+
+                                <span class="stock-badge danger">1 Left</span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Revenue -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <h3>Revenue Overview</h3>
+
+                        <button class="btn-sm">
+                            This Month
+                        </button>
+
+                    </div>
+
+                    <div class="chart-placeholder" id="revenueChart">
+
+                        <i class="fa-solid fa-chart-column"></i>
+
+                        <p>Revenue Chart</p>
+
+                    </div>
+
+                </div>
+
+                <!-- Latest Orders -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <h3>Latest Orders</h3>
+
+                        <a href="orders.html">View All</a>
+
+                    </div>
+
+                    <div class="orders-list" id="latestOrdersList">
+
+                        <div class="order-item">
+
+                            <img src="../assets/images/mody.png">
+
+                            <div>
+
+                                <h4>#ORD-1025</h4>
+
+                                <span>Premium Hoodie</span>
+
+                            </div>
+
+                            <strong>650 EGP</strong>
+
+                        </div>
+
+                        <div class="order-item">
+
+                            <img src="../assets/images/mody.png">
+
+                            <div>
+
+                                <h4>#ORD-1024</h4>
+
+                                <span>Basic T-Shirt</span>
+
+                            </div>
+
+                            <strong>420 EGP</strong>
+
+                        </div>
+
+                        <div class="order-item">
+
+                            <img src="../assets/images/mody.png">
+
+                            <div>
+
+                                <h4>#ORD-1023</h4>
+
+                                <span>Black Pants</span>
+
+                            </div>
+
+                            <strong>580 EGP</strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

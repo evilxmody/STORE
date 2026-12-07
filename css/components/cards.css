@@ -256,33 +256,27 @@
 /* ==========================================================
    PRICE
 ========================================================== */
-
 .product-price{
-
     display:flex;
-
     align-items:center;
-
-    gap:12px;
-
-    margin-bottom:18px;
-
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
 }
 
-.price{
-
-    font-size:1.3rem;
-
-    font-weight:800;
-
+.price-current{
+    color:#fff;
+    font-size:2rem;
+    font-weight:700;
 }
 
-.old-price{
-
+.price-old{
+    color:#8B8B93;
+    font-size:1.7rem;
     text-decoration:line-through;
-
-    color:var(--color-text-muted);
-
+    text-decoration-color:#8B8B93;
+    text-decoration-thickness:2px;
+    opacity:.75;
 }
 
 /* ==========================================================

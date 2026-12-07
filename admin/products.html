@@ -1,0 +1,231 @@
+<head>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/pages/product-cards.css">
+    <link rel="stylesheet" href="css/pages/product-gallery.css">
+    <link rel="stylesheet" href="css/layout/sidebar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/layout/cards.css">
+    <button class="menu-toggle" id="menuToggle">
+
+        <i class="fa-solid fa-bars"></i>
+
+    </button>
+</head>
+
+<body>
+
+
+    <div class="admin-layout">
+
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+
+                <img src="../assets/images/emody.png" alt="MOODY">
+
+                <div>
+
+                    <h2>MOODY</h2>
+                    <span>Admin Panel</span>
+
+                </div>
+
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <a href="index.html" class="nav-item">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    Dashboard
+
+                </a>
+
+                <a href="products.html" class="nav-item active">
+
+                    <i class="fa-solid fa-box"></i>
+
+                    Products
+
+                </a>
+
+                <a href="orders.html" class="nav-item">
+
+                    <i class="fa-solid fa-bag-shopping"></i>
+
+                    Orders
+
+                </a>
+
+                <a href="customers.html" class="nav-item">
+
+                    <i class="fa-solid fa-users"></i>
+
+                    Customers
+
+                </a>
+
+                <a href="reviews.html" class="nav-item">
+
+                    <i class="fa-solid fa-star"></i>
+
+                    Reviews
+
+                </a>
+
+                <a href="coupons.html" class="nav-item">
+
+                    <i class="fa-solid fa-ticket"></i>
+
+                    Coupons
+
+                </a>
+
+                <a href="appearance.html" class="nav-item">
+
+                    <i class="fa-solid fa-palette"></i>
+
+                    Appearance
+
+                </a>
+
+                <a href="settings.html" class="nav-item">
+
+                    <i class="fa-solid fa-gear"></i>
+
+                    Settings
+
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <main class="main-content">
+
+          
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>All Products</h2>
+
+                    <p>Manage your store inventory</p>
+
+                </div>
+
+
+            </div>
+
+            <div class="table-card">
+
+                <div class="pagination">
+
+                    <p id="productsFooterCount">Showing 1–10 of 152 Products</p>
+
+                    <div class="pages" id="productsPagination">
+
+                        <button><i class="fa-solid fa-angle-left"></i></button>
+
+                        <button class="active">1</button>
+
+                        <button>2</button>
+
+                        <button>3</button>
+
+                        <button>...</button>
+
+                        <button>16</button>
+
+                        <button><i class="fa-solid fa-angle-right"></i></button>
+
+                    </div>
+
+                </div>
+                <!-- Toolbar -->
+
+                <div class="toolbar-left">
+
+                    <div class="search-box">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input id="searchInput" type="text" placeholder="Search products...">
+
+                    </div>
+
+                    <select id="categoryFilter" class="filter-select">
+
+                        <option value="">All Categories</option>
+
+                        <option>Hoodies</option>
+
+                        <option>T-Shirts</option>
+
+                        <option>Pants</option>
+
+                    </select>
+
+                    <select id="statusFilter" class="filter-select">
+
+                        <option value="">All Status</option>
+
+                        <option>Active</option>
+
+                        <option>Draft</option>
+
+                        <option>Out Of Stock</option>
+
+                    </select>
+
+                </div>
+
+                <div class="toolbar-right">
+
+                    <button id="exportProducts" class="btn-outline export-btn">
+                        <i class="fa-solid fa-file-export"></i>
+                        Export
+                    </button>
+                    <button id="addProductBtn" type="button">
+                        + Add Product
+                </button>
+
+
+                </div>
+
+                <!-- Products Table -->
+
+                <div class="table-card">
+
+                    <table class="admin-table">
+
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsBody"></tbody>
+
+                    </table>
+
+                </div>
+
+
+</body>
+<script src="../js/store-data.js" defer></script>
+<script src="../js/store-core.js" defer></script>
+<script src="js/products.js" defer></script>
+<script src="js/sidebar.js" defer></script>
+<script src="js/dashboard.js" defer></script>
+<script src="js/admin.js" defer></script>
+<script src="js/auth-gate.js"></script>
+</html>

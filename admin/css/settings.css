@@ -1,0 +1,494 @@
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css");
+/* -----------------------------------------------------
+   1. TOKENS
+   ----------------------------------------------------- */
+.settings-page{
+  --bg:#080809;
+  --surface:#0F1012;
+  --surface-2:#141519;
+  --border:#25262C;
+
+  --primary:#8B1E3F;
+  --primary-hover:#A7284D;
+  --primary-soft:rgba(139,30,63,.16);
+
+  --text:#FFFFFF;
+  --text-secondary:#A6A6AF;
+  --muted:#6B6C74;
+
+  --success:#3DD598;
+  --danger:#E5484D;
+  --danger-hover:#CF3F44;
+  --danger-soft:rgba(229,72,77,.16);
+
+  --shadow:0 20px 60px rgba(0,0,0,.45);
+  --radius:18px;
+  --radius-sm:12px;
+
+  --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font);
+  font-size:15px;
+  line-height:1.5;
+  padding:28px;
+}
+
+.settings-page *{ box-sizing:border-box; }
+
+/* -----------------------------------------------------
+   2. PAGE HEADER
+   ----------------------------------------------------- */
+.settings-page .page-header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.settings-page .page-header h1{
+  font-size:clamp(26px,3vw,36px);
+  font-weight:700;
+  margin:0 0 6px;
+  letter-spacing:-0.02em;
+}
+
+.settings-page .page-header-left p{
+  font-size:14px;
+  color:var(--text-secondary);
+  margin:0;
+  max-width:480px;
+}
+
+.settings-page .page-header-right{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+/* -----------------------------------------------------
+   3. BUTTONS
+   ----------------------------------------------------- */
+.settings-page .btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  height:44px;
+  padding:0 20px;
+  border-radius:var(--radius-sm);
+  border:1px solid transparent;
+  font-family:var(--font);
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  transition:all .25s ease;
+  white-space:nowrap;
+}
+
+.settings-page .btn-outline{
+  background:transparent;
+  border-color:var(--border);
+  color:var(--text);
+}
+
+.settings-page .btn-outline:hover{
+  background:var(--surface-2);
+  border-color:rgba(255,255,255,.16);
+  transform:translateY(-1px);
+}
+
+.settings-page .btn-primary{
+  background:linear-gradient(135deg,var(--primary) 0%,var(--primary-hover) 100%);
+  color:#fff;
+  box-shadow:0 8px 24px var(--primary-soft);
+}
+
+.settings-page .btn-primary:hover{
+  background:linear-gradient(135deg,var(--primary-hover) 0%,var(--primary) 100%);
+  transform:translateY(-2px);
+  box-shadow:0 12px 30px var(--primary-soft);
+}
+
+.settings-page .btn-danger{
+  background:var(--danger);
+  color:#fff;
+}
+
+.settings-page .btn-danger:hover{
+  background:var(--danger-hover);
+  transform:translateY(-2px);
+}
+
+.settings-page .btn.w-100{ width:100%; }
+
+/* -----------------------------------------------------
+   4. LAYOUT GRID
+   ----------------------------------------------------- */
+.settings-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 340px;
+  gap:24px;
+  align-items:start;
+}
+
+.settings-main{
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+  min-width:0;
+}
+
+
+.settings-grid .settings-sidebar{
+  display:flex;
+  flex-direction:column;
+  gap:24px;
+  position:sticky;
+  top:28px;
+}
+
+
+.settings-page > .settings-sidebar{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+}
+
+.settings-grid .settings-sidebar .drawer-card,
+.settings-page > .settings-sidebar .drawer-card{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.settings-sidebar .btn{ width:100%; }
+
+/* -----------------------------------------------------
+   5. DRAWER CARD (generic)
+   ----------------------------------------------------- */
+.settings-page .drawer-card{
+  background:linear-gradient(180deg,var(--surface-2) 0%,var(--surface) 100%);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:24px;
+  transition:transform .25s ease,border-color .25s ease;
+}
+
+.settings-main .drawer-card:hover{
+  transform:translateY(-2px);
+  border-color:rgba(255,255,255,.12);
+}
+
+
+.settings-page .drawer-card > .section-header{
+  margin-bottom:22px;
+}
+
+.section-header h2{
+  font-size:20px;
+  font-weight:600;
+  margin:0;
+}
+
+.section-header h3{
+  font-size:16px;
+  font-weight:600;
+  margin:0;
+}
+
+.section-header p{
+  font-size:13px;
+  color:var(--text-secondary);
+  margin:6px 0 0;
+}
+
+/* -----------------------------------------------------
+   6. FORMS
+   ----------------------------------------------------- */
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+
+.form-group{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  min-width:0;
+}
+
+.form-group.full-width{
+  grid-column:1 / -1;
+}
+
+.form-group label{
+  font-size:13px;
+  font-weight:500;
+  color:var(--text-secondary);
+}
+
+.settings-page input[type="text"],
+.settings-page input[type="email"],
+.settings-page input[type="url"],
+.settings-page input[type="number"],
+.settings-page input[type="password"],
+.settings-page select,
+.settings-page textarea{
+  width:100%;
+  padding:12px 16px;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-radius:var(--radius-sm);
+  color:var(--text);
+  font-family:var(--font);
+  font-size:14px;
+  outline:none;
+  transition:border-color .25s ease;
+  appearance:none;
+  -webkit-appearance:none;
+}
+
+.settings-page input:not([type="checkbox"]):not([type="range"]){ height:46px; }
+
+.settings-page textarea{
+  min-height:110px;
+  height:auto;
+  padding-top:12px;
+  resize:vertical;
+  line-height:1.6;
+}
+
+.settings-page select{
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'><path d='M1 1L6 6L11 1' stroke='%23A6A6AF' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat:no-repeat;
+  background-position:right 16px center;
+  padding-right:40px;
+  cursor:pointer;
+}
+
+.settings-page input:focus,
+.settings-page select:focus,
+.settings-page textarea:focus{
+  border-color:var(--primary);
+}
+
+.settings-page input::placeholder,
+.settings-page textarea::placeholder{
+  color:var(--muted);
+}
+
+/* -----------------------------------------------------
+   7. SWITCH LIST (toggle rows)
+   ----------------------------------------------------- */
+.settings-switch-list{
+  display:flex;
+  flex-direction:column;
+}
+
+.setting-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:18px 0;
+  border-bottom:1px solid var(--border);
+  transition:background .2s ease;
+}
+
+.setting-item:last-child{
+  border-bottom:none;
+  padding-bottom:0;
+}
+
+.setting-item:first-child{
+  padding-top:0;
+}
+
+.setting-item:hover{
+  background:rgba(255,255,255,.02);
+}
+
+.setting-item strong{
+  display:block;
+  font-size:15px;
+  font-weight:600;
+  color:var(--text);
+  margin-bottom:4px;
+}
+
+.setting-item span{
+  font-size:13px;
+  line-height:1.6;
+  color:var(--text-secondary);
+}
+
+/* iOS style switch */
+.switch{
+  position:relative;
+  display:inline-block;
+  width:46px;
+  height:26px;
+  flex-shrink:0;
+}
+
+.switch input{
+  opacity:0;
+  width:0;
+  height:0;
+}
+
+.switch .slider{
+  position:absolute;
+  inset:0;
+  background:var(--muted);
+  opacity:.35;
+  border-radius:999px;
+  cursor:pointer;
+  transition:.3s ease;
+}
+
+.switch .slider::before{
+  content:"";
+  position:absolute;
+  width:20px;
+  height:20px;
+  left:3px;
+  top:3px;
+  background:#fff;
+  border-radius:50%;
+  transition:.3s ease;
+  box-shadow:0 2px 6px rgba(0,0,0,.3);
+}
+
+.switch input:checked + .slider{
+  background:linear-gradient(135deg,var(--primary) 0%,var(--primary-hover) 100%);
+  opacity:1;
+}
+
+.switch input:checked + .slider::before{
+  transform:translateX(20px);
+}
+
+/* -----------------------------------------------------
+   8. SYSTEM INFO (sidebar)
+   ----------------------------------------------------- */
+.system-info{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.system-info div{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--border);
+}
+
+.system-info div:last-child{
+  border-bottom:none;
+  padding-bottom:0;
+}
+
+.system-info span{
+  font-size:13px;
+  color:var(--text-secondary);
+}
+
+.system-info strong{
+  font-size:14px;
+  font-weight:600;
+}
+
+.status-online{
+  color:var(--success) !important;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+/* -----------------------------------------------------
+   9. TABLE ACTIONS (row of buttons inside a card)
+   ----------------------------------------------------- */
+.settings-page .table-actions{
+  display:flex;
+  gap:12px;
+  margin-top:22px;
+  flex-wrap:wrap;
+}
+
+/* -----------------------------------------------------
+   10. DANGER ZONE
+   ----------------------------------------------------- */
+.danger-card{
+  border:1px solid var(--danger-soft) !important;
+}
+
+.danger-card .section-header h2{
+  color:var(--danger);
+}
+
+/* -----------------------------------------------------
+   11. RESPONSIVE
+   ----------------------------------------------------- */
+@media (max-width:1200px){
+  .settings-grid{
+    grid-template-columns:1fr;
+  }
+
+  .settings-grid .settings-sidebar{
+    position:static;
+  }
+}
+
+@media (max-width:768px){
+  .settings-page{ padding:18px; gap:18px; }
+
+  .settings-grid,
+  .settings-main{ gap:18px; }
+
+  .settings-grid .settings-sidebar{ gap:18px; }
+
+  .settings-page > .settings-sidebar{
+    grid-template-columns:1fr;
+    gap:18px;
+  }
+
+  .settings-page .drawer-card{ padding:20px; }
+
+  .form-grid{ grid-template-columns:1fr; }
+
+  .setting-item{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:12px;
+  }
+
+  .settings-page .page-header{ flex-direction:column; }
+
+  .settings-page .page-header-right{ width:100%; }
+
+  .settings-page .page-header-right .btn{ flex:1; }
+}
+
+@media (max-width:480px){
+  .settings-page .drawer-card{ padding:16px; }
+
+  .setting-item{ padding:14px 0; }
+
+  .system-info div{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:6px;
+  }
+}

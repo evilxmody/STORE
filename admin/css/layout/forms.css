@@ -1,0 +1,68 @@
+/* ===========================
+   FORMS
+=========================== */
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    margin-bottom:18px;
+}
+
+.form-label{
+    color:#EAEAEA;
+    font-size:14px;
+    font-weight:600;
+}
+
+.form-control,
+.form-select,
+.form-textarea{
+
+    width:100%;
+
+    background:#18181B;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    color:#fff;
+
+    border-radius:14px;
+
+    transition:.25s;
+
+    outline:none;
+
+}
+
+.form-control,
+.form-select{
+    height:50px;
+    padding:0 16px;
+}
+
+.form-textarea{
+    min-height:140px;
+    resize:vertical;
+    padding:16px;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-textarea:focus{
+    border-color:#5A1E2D;
+    box-shadow:0 0 0 4px rgba(90,30,45,.15);
+}
+
+.form-row{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+}
+
+.form-checkbox{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#DDD;
+}

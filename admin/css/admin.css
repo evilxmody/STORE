@@ -1,0 +1,530 @@
+/* ===========================
+   MOODY STORE ADMIN
+=========================== */
+
+:root{
+
+    --bg:#0A0A0B;
+    --surface:#141416;
+    --surface-2:#1B1B1F;
+
+    --primary:#6D2332;
+    --primary-hover:#8A3042;
+
+    --text:#FFFFFF;
+    --text-muted:#9D9D9D;
+
+    --border:#2A2A2D;
+
+    --success:#22C55E;
+    --warning:#F59E0B;
+    --danger:#EF4444;
+
+    --radius:18px;
+
+    --shadow:
+    0 10px 30px rgba(0,0,0,.35);
+
+}
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    background:var(--bg);
+    color:var(--text);
+
+    font-family:
+    Inter,
+    Cairo,
+    sans-serif;
+
+}
+
+a{
+
+    color:inherit;
+    text-decoration:none;
+
+}
+
+button{
+
+    border:none;
+    outline:none;
+    cursor:pointer;
+
+}
+
+input,
+select,
+textarea{
+
+    outline:none;
+    border:none;
+
+}
+
+img{
+
+    max-width:100%;
+    display:block;
+
+}
+/* ===========================
+   EXPORT / IMPORT BUTTONS
+=========================== */
+
+.export-btn,
+.import-btn,
+.pagination button{
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+
+    min-width:120px;
+    height:46px;
+
+    padding:0 18px;
+
+    background:var(--primary);
+
+    color:#fff;
+
+    border:none;
+
+    border-radius:14px;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+    cursor:pointer;
+
+}
+
+.export-btn:hover,
+.import-btn:hover,
+.pagination button:hover{
+
+    transform:translateY(-2px);
+
+    background:var(--primary-hover);
+
+    box-shadow:0 10px 25px rgba(122,38,61,.25);
+
+}
+
+.pagination{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-top:24px;
+
+}
+
+.pagination button{
+
+    min-width:44px;
+
+    padding:0 16px;
+
+}
+
+.pagination button.active{
+
+    background:var(--primary);
+
+    color:#fff;
+
+}
+
+.pagination button:disabled{
+
+    opacity:.45;
+
+    cursor:not-allowed;
+
+    transform:none;
+
+}
+/* ===========================
+   EXPORT + IMPORT + PAGINATION
+=========================== */
+
+.export-btn,
+.import-btn,
+#exportBtn,
+#importBtn,
+.pagination button,
+#nextStep,
+#prevStep{
+
+    background: var(--primary) !important;
+    color: #fff !important;
+
+    border: none !important;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 12px 20px;
+
+    border-radius: 12px;
+
+    font-weight: 600;
+
+    transition: .25s;
+
+}
+
+.export-btn:hover,
+.import-btn:hover,
+#exportBtn:hover,
+#importBtn:hover,
+.pagination button:hover,
+#nextStep:hover,
+#prevStep:hover{
+
+    background: var(--primary-hover) !important;
+
+    transform: translateY(-2px);
+
+}
+
+.export-btn i,
+.import-btn i,
+#exportBtn i,
+#importBtn i,
+.pagination button i,
+#nextStep i,
+#prevStep i{
+
+    color: inherit !important;
+
+}
+
+/* ===========================
+   LAYOUT (SIDEBAR + MAIN CONTENT)
+   The header/nav looked "squished" because these
+   base rules were missing — .sidebar had no flex
+   context to sit beside .main-content.
+=========================== */
+
+.admin-layout{
+
+    display:flex;
+
+    min-height:100vh;
+
+    background:var(--bg);
+
+}
+
+.main-content{
+
+    flex:1;
+
+    min-width:0;
+
+    padding:32px;
+
+}
+
+@media(max-width:768px){
+
+    .main-content{
+
+        padding:20px;
+
+    }
+
+}
+
+/* ===========================
+   ADMIN LOGIN GATE
+   Replaces the old primitive modal. Injected by
+   js/auth-gate.js, styled here with the same
+   theme variables as the rest of the admin.
+=========================== */
+
+html.admin-locked,
+html.admin-locked body{
+
+    overflow:hidden;
+
+}
+
+html.admin-locked .admin-layout{
+
+    filter:blur(6px);
+
+    pointer-events:none;
+
+    user-select:none;
+
+}
+
+.admin-auth-gate{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:9999;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:24px;
+
+    background:rgba(10,10,11,.92);
+
+    backdrop-filter:blur(10px);
+
+    animation:adminAuthFadeIn .35s ease;
+
+}
+
+.admin-auth-gate.is-leaving{
+
+    animation:adminAuthFadeOut .25s ease forwards;
+
+}
+
+@keyframes adminAuthFadeIn{
+
+    from{ opacity:0; }
+
+    to{ opacity:1; }
+
+}
+
+@keyframes adminAuthFadeOut{
+
+    to{ opacity:0; visibility:hidden; }
+
+}
+
+.admin-auth-card{
+
+    width:100%;
+
+    max-width:380px;
+
+    background:var(--surface);
+
+    border:1px solid var(--border);
+
+    border-radius:var(--radius);
+
+    box-shadow:var(--shadow);
+
+    padding:40px 32px;
+
+    text-align:center;
+
+}
+
+.admin-auth-logo{
+
+    width:56px;
+
+    height:56px;
+
+    object-fit:contain;
+
+    margin:0 auto 18px;
+
+}
+
+.admin-auth-card h2{
+
+    font-size:22px;
+
+    font-weight:700;
+
+    margin-bottom:8px;
+
+}
+
+.admin-auth-card h2 span{
+
+    color:var(--text-muted);
+
+    font-weight:500;
+
+}
+
+.admin-auth-card p{
+
+    color:var(--text-muted);
+
+    font-size:14px;
+
+    margin-bottom:26px;
+
+}
+
+.admin-auth-form{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:14px;
+
+}
+
+.admin-auth-field{
+
+    position:relative;
+
+    display:flex;
+
+    align-items:center;
+
+    background:var(--surface-2);
+
+    border:1px solid var(--border);
+
+    border-radius:14px;
+
+    padding:0 14px;
+
+    height:52px;
+
+}
+
+.admin-auth-field i{
+
+    font-size:15px;
+
+    color:var(--text-muted);
+
+    flex-shrink:0;
+
+}
+
+.admin-auth-field input{
+
+    flex:1;
+
+    height:100%;
+
+    padding:0 12px;
+
+    background:transparent;
+
+    color:var(--text);
+
+    font-size:15px;
+
+    font-family:inherit;
+
+}
+
+.admin-auth-toggle{
+
+    background:transparent;
+
+    color:var(--text-muted);
+
+    font-size:15px;
+
+    padding:4px;
+
+    flex-shrink:0;
+
+}
+
+.admin-auth-toggle:hover{
+
+    color:var(--text);
+
+}
+
+.admin-auth-error{
+
+    color:var(--danger);
+
+    font-size:13px;
+
+    text-align:right;
+
+}
+
+.admin-auth-error[hidden]{
+
+    display:none;
+
+}
+
+.admin-auth-submit{
+
+    height:50px;
+
+    background:var(--primary);
+
+    color:#fff;
+
+    border-radius:14px;
+
+    font-weight:600;
+
+    font-size:15px;
+
+    transition:.25s;
+
+}
+
+.admin-auth-submit:hover{
+
+    background:var(--primary-hover);
+
+    transform:translateY(-2px);
+
+}
+
+.admin-auth-card.shake{
+
+    animation:adminAuthShake .35s ease;
+
+}
+
+@keyframes adminAuthShake{
+
+    0%,100%{ transform:translateX(0); }
+    20%{ transform:translateX(-8px); }
+    40%{ transform:translateX(8px); }
+    60%{ transform:translateX(-6px); }
+    80%{ transform:translateX(6px); }
+
+}

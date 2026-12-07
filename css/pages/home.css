@@ -62,3 +62,60 @@
         grid-template-columns:1fr;
     }
 }
+
+
+.card-media{
+    position:relative;
+}
+
+.wish-btn{
+    position:absolute;
+    top:10px;
+    inset-inline-end:10px;
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    padding:0;
+    background:var(--color-surface);
+    border:1px solid var(--color-border);
+    color:var(--color-text-muted);
+    cursor:pointer;
+    transition:var(--transition);
+    z-index:2;
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+}
+
+.wish-btn svg{
+    width:17px;
+    height:17px;
+    display:block;
+}
+
+.wish-btn svg path{
+    transition:var(--transition);
+}
+
+.wish-btn:hover{
+    color:var(--color-primary);
+    border-color:var(--color-primary);
+    transform:translateY(-1px);
+}
+
+.wish-btn.active{
+    background:var(--color-primary);
+    border-color:var(--color-primary);
+    color:var(--color-white,#fff);
+}
+
+.wish-btn.active svg path{
+    fill:currentColor;
+}
+footer,
+.site-footer{
+    position: relative;
+    z-index: 10;
+    clear: both;
+    margin-top: 80px;
+}

@@ -1,0 +1,107 @@
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+
+.shop-content .product-card.is-filtered-out {
+  display: none !important;
+}
+
+
+.shop-sidebar > .filter-group:has(> .availability-toggle) {
+  padding-bottom: 4px;
+}
+
+
+@media (min-width: 901px) {
+  .shop-layout {
+    display: block;
+    position: relative;
+  }
+
+  .shop-sidebar-slot {
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0;
+    bottom: 0;
+    width: 260px;
+  }
+
+  .shop-content {
+    margin-inline-start: calc(260px + 32px);
+  }
+}
+
+
+.shop-page {
+  isolation: isolate;
+  position: relative;
+}
+
+
+.filter-sheet-overlay {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+
+.filter-sheet-overlay.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ----------------------------------
+   GRID VIEW SWITCH 
+---------------------------------- */
+#productsGrid {
+  transition: opacity .16s ease;
+}
+
+#productsGrid.is-switching {
+  opacity: 0;
+}
+
+
+.product-card.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .55s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms),
+              transform .55s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms);
+}
+
+.product-card.reveal-on-scroll.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ----------------------------------
+   SIDEBAR 
+---------------------------------- */
+.shop-sidebar > .filter-group.sidebar-reveal {
+  animation: shopFadeUp .5s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter-sheet-overlay,
+  #productsGrid,
+  .product-card.reveal-on-scroll {
+    transition: none !important;
+  }
+
+  .product-card.reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+  }
+
+  .shop-sidebar > .filter-group.sidebar-reveal {
+    animation: none !important;
+  }
+}

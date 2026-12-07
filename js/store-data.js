@@ -35,6 +35,10 @@ window.STORE_PRODUCTS = [
       "شيك",
       "رجولي"
     ],
+    "colors": [
+      { "name": "فضي", "hex": "#C7CBD1" },
+      { "name": "ذهبي", "hex": "#C9A227" }
+    ],
     "specs": []
   },
   {
@@ -58,6 +62,12 @@ window.STORE_PRODUCTS = [
       "تغليف مرتب",
       "مناسب لكل المناسبات",
       "خامات ممتازة"
+    ],
+    "sizes": ["M", "L", "XL", "XXL"],
+    "colors": [
+      { "name": "أسود", "hex": "#111111" },
+      { "name": "أبيض", "hex": "#F4F4F4" },
+      { "name": "كحلي", "hex": "#1D2A44" }
     ],
     "specs": [
       {
@@ -91,6 +101,11 @@ window.STORE_PRODUCTS = [
       "مناسب لكل المناسبات",
       "خامات ممتازة"
     ],
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "colors": [
+      { "name": "أزرق", "hex": "#3B5A82" },
+      { "name": "أبيض", "hex": "#F4F4F4" }
+    ],
     "specs": [
       {
         "label": "الخامة",
@@ -121,6 +136,11 @@ window.STORE_PRODUCTS = [
       "الخامة: جينز",
       "المقاس: 32/34/36/38"
     ],
+    "sizes": ["32", "34", "36", "38"],
+    "colors": [
+      { "name": "رصاصي غامق", "hex": "#4A4A4A" },
+      { "name": "أسود", "hex": "#1A1A1A" }
+    ],
     "specs": []
   },
   {
@@ -140,6 +160,10 @@ window.STORE_PRODUCTS = [
       "تغليف مرتب",
       "مناسب لكل المناسبات",
       "خامات ممتازة"
+    ],
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "colors": [
+      { "name": "أسود", "hex": "#111111" }
     ],
     "specs": [
       {
@@ -227,6 +251,10 @@ window.STORE_PRODUCTS = [
     "highlights": [
       "شكل شيك",
       "مناسب للهدايا"
+    ],
+    "colors": [
+      { "name": "أسود", "hex": "#161616" },
+      { "name": "بني", "hex": "#5A3A22" }
     ],
     "specs": []
   },

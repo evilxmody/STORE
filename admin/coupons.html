@@ -1,0 +1,759 @@
+<main class="coupons-page">
+<link rel="stylesheet" href="/admin/css/coupons.css">
+<link rel="stylesheet" href="/admin/css/admin.css">
+<link rel="stylesheet" href="/admin/css/admin-mobile.css">
+<link rel="stylesheet" href="/admin/css/store.css">
+<script src="js/store-data.js" defer></script>
+<script src="js/store-core.js" defer></script>
+<script src="js/sidebar.js" defer></script>
+<script src="js/coupons.js" defer></script>
+
+
+<!-- PAGE HEADER -->
+
+
+<section class="page-header">
+
+<div class="page-header-left">
+
+<div class="page-breadcrumb">
+
+<a href="admin.html">Dashboard</a>
+
+<i class="fa-solid fa-angle-right"></i>
+
+<span>Coupons</span>
+
+</div>
+
+<h1>Coupons Management</h1>
+
+<p>Create, edit and manage discount coupons.</p>
+
+</div>
+
+<div class="page-header-right">
+
+<button class="btn btn-outline">
+
+<i class="fa-solid fa-print"></i>
+
+Print
+
+</button>
+
+<button class="btn btn-success">
+
+<i class="fa-solid fa-file-excel"></i>
+
+Export
+
+</button>
+
+<button class="btn btn-primary" id="newCouponBtn">
+
+<i class="fa-solid fa-plus"></i>
+
+New Coupon
+
+</button>
+
+</div>
+
+</section>
+
+
+<!-- OVERVIEW -->
+
+
+<section class="orders-overview">
+
+<article class="overview-card">
+
+<div class="overview-icon">
+
+<i class="fa-solid fa-ticket"></i>
+
+</div>
+
+<div class="overview-content">
+
+<span>Total Coupons</span>
+
+<h2 id="statTotalCoupons">38</h2>
+
+<small>All Coupons</small>
+
+</div>
+
+</article>
+
+<article class="overview-card">
+
+<div class="overview-icon">
+
+<i class="fa-solid fa-circle-check"></i>
+
+</div>
+
+<div class="overview-content">
+
+<span>Active</span>
+
+<h2 id="statActiveCoupons">24</h2>
+
+<small>Currently Running</small>
+
+</div>
+
+</article>
+
+<article class="overview-card">
+
+<div class="overview-icon">
+
+<i class="fa-solid fa-clock"></i>
+
+</div>
+
+<div class="overview-content">
+
+<span>Expired</span>
+
+<h2 id="statExpiredCoupons">9</h2>
+
+<small>Need Renewal</small>
+
+</div>
+
+</article>
+
+<article class="overview-card">
+
+<div class="overview-icon">
+
+<i class="fa-solid fa-percent"></i>
+
+</div>
+
+<div class="overview-content">
+
+<span>Total Usage</span>
+
+<h2 id="statTotalUsage">863</h2>
+
+<small>Successful Uses</small>
+
+</div>
+
+</article>
+
+</section>
+
+
+<!-- TOOLBAR -->
+
+
+<section class="orders-toolbar">
+
+<div class="toolbar-left">
+
+<div class="toolbar-search">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+<input
+type="search"
+id="couponSearchInput"
+placeholder="Search Coupon...">
+
+</div>
+
+</div>
+
+<div class="toolbar-right">
+
+<div class="toolbar-select">
+
+<i class="fa-solid fa-filter"></i>
+
+<select id="couponStatusFilter">
+
+<option value="">All Coupons</option>
+
+<option value="active">Active</option>
+
+<option value="expired">Expired</option>
+
+<option value="disabled">Disabled</option>
+
+</select>
+
+</div>
+
+<div class="toolbar-select">
+
+<i class="fa-solid fa-arrow-down-wide-short"></i>
+
+<select id="couponSortSelect">
+
+<option value="newest">Newest</option>
+
+<option value="oldest">Oldest</option>
+
+<option value="highestUsage">Highest Usage</option>
+
+<option value="highestDiscount">Highest Discount</option>
+
+</select>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="coupons-table-card">
+
+    <table class="coupons-table">
+
+        <thead>
+
+            <tr>
+
+                <th><input type="checkbox"></th>
+
+                <th>Coupon</th>
+
+                <th>Discount</th>
+
+                <th>Usage</th>
+
+                <th>Limit</th>
+
+                <th>Start</th>
+
+                <th>Expires</th>
+
+                <th>Status</th>
+
+                <th>Actions</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="couponsTableBody">
+
+        </tbody>
+
+    </table>
+
+</section>
+
+<!-- Pagination -->
+
+<div class="orders-footer">
+
+    <div class="orders-count" id="couponsFooterCount">
+
+        Showing
+
+        <strong>1 - 10</strong>
+
+        of
+
+        <strong>38</strong>
+
+        Coupons
+
+    </div>
+
+    <div class="pagination">
+
+        <button class="page-btn">
+
+            <i class="fa-solid fa-angle-left"></i>
+
+        </button>
+
+        <button class="page-btn active">1</button>
+
+        <button class="page-btn">2</button>
+
+        <button class="page-btn">3</button>
+
+        <button class="page-btn">
+
+            <i class="fa-solid fa-angle-right"></i>
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- COUPON DRAWER -->
+<div class="coupon-drawer" id="couponDrawer">
+
+    <div class="drawer-overlay"></div>
+
+    <aside class="drawer-panel">
+
+        <header class="drawer-header">
+
+            <div class="drawer-title">
+
+                <button class="icon-btn" id="closeCouponDrawer">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                </button>
+
+                <div>
+
+                    <h2>Coupon Details</h2>
+
+                    <span>Create • Edit • Duplicate</span>
+
+                </div>
+
+            </div>
+
+            <div class="drawer-actions">
+
+                <button class="btn btn-danger" id="couponDeleteBtn">
+
+                    <i class="fa-solid fa-trash"></i>
+
+                    Delete
+
+                </button>
+
+                <button class="btn btn-success" id="couponSaveBtn">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    Save Coupon
+
+                </button>
+
+            </div>
+
+        </header>
+
+        <div class="drawer-body">
+
+            <!-- LEFT -->
+
+            <div class="drawer-main">
+
+                <!-- Basic -->
+
+                <section class="drawer-card">
+
+                    <div class="section-header">
+
+                        <i class="fa-solid fa-ticket"></i>
+
+                        <h3>Basic Information</h3>
+
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label>Coupon Code</label>
+
+                            <input
+                            type="text"
+                            id="couponCodeInput"
+                            value="WELCOME10">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>Coupon Name</label>
+
+                            <input
+                            type="text"
+                            id="couponNameInput"
+                            value="Welcome Discount">
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Discount -->
+
+                <section class="drawer-card">
+
+                    <div class="section-header">
+
+                        <i class="fa-solid fa-percent"></i>
+
+                        <h3>Discount</h3>
+
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label>Discount Type</label>
+
+                            <select id="couponTypeSelect">
+
+                                <option value="percent">Percentage</option>
+
+                                <option value="fixed">Fixed Amount</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>Value</label>
+
+                            <input
+                            type="number"
+                            id="couponValueInput"
+                            value="10">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>Maximum Discount</label>
+
+                            <input
+                            type="number"
+                            id="couponMaxDiscountInput"
+                            value="300">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>Minimum Order</label>
+
+                            <input
+                            type="number"
+                            id="couponMinOrderInput"
+                            value="500">
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Usage -->
+
+                <section class="drawer-card">
+
+                    <div class="section-header">
+
+                        <i class="fa-solid fa-chart-column"></i>
+
+                        <h3>Usage</h3>
+
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label>Usage Limit</label>
+
+                            <input
+                            type="number"
+                            id="couponUsageLimitInput"
+                            value="100">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>Used</label>
+
+                            <input
+                            type="number"
+                            id="couponUsedCountInput"
+                            value="82"
+                            readonly>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Date -->
+
+                <section class="drawer-card">
+
+                    <div class="section-header">
+
+                        <i class="fa-solid fa-calendar"></i>
+
+                        <h3>Validity</h3>
+
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label>Start Date</label>
+
+                            <input type="date" id="couponStartDateInput">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>End Date</label>
+
+                            <input type="date" id="couponEndDateInput">
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- RIGHT -->
+
+            <aside class="drawer-sidebar">
+
+                <section class="drawer-card">
+
+                    <h3>Status</h3>
+
+                    <select id="couponActiveSelect">
+
+                        <option value="true">Active</option>
+
+                        <option value="false">Disabled</option>
+
+                    </select>
+
+                </section>
+
+                <section class="drawer-card">
+
+                    <h3>Applies To</h3>
+
+                    <select>
+
+                        <option>All Products</option>
+
+                        <option>Specific Category</option>
+
+                        <option>Specific Products</option>
+
+                    </select>
+
+                </section>
+
+                <section class="drawer-card">
+
+                    <h3>Statistics</h3>
+
+                    <div class="summary-list">
+
+                        <div>
+
+                            <span>Usage</span>
+
+                            <strong>82%</strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>Revenue</span>
+
+                            <strong>48,500 EGP</strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>Orders</span>
+
+                            <strong>82</strong>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <section class="drawer-card">
+
+                    <h3>Notes</h3>
+
+                    <textarea rows="6"></textarea>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+    </aside>
+
+</div>
+
+<!-- EMPTY STATE -->
+
+
+<section class="coupons-empty" id="couponsEmptyState" hidden>
+
+    <i class="fa-solid fa-ticket-simple"></i>
+
+    <h2>No Coupons Found</h2>
+
+    <p>Create your first discount coupon.</p>
+
+    <button class="btn btn-primary" id="newCouponBtnEmpty">
+
+        <i class="fa-solid fa-plus"></i>
+
+        New Coupon
+
+    </button>
+
+</section>
+
+
+<!-- SKELETON -->
+
+
+<section class="coupons-skeleton" hidden>
+
+    <div class="skeleton-header"></div>
+
+    <div class="skeleton-row"></div>
+
+    <div class="skeleton-row"></div>
+
+    <div class="skeleton-row"></div>
+
+</section>
+
+
+<!-- TOAST -->
+
+
+<div class="toast-container" hidden>
+
+    <div class="toast success">
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <div>
+
+            <strong>Success</strong>
+
+            <span>Coupon saved successfully.</span>
+
+        </div>
+
+    </div>
+
+</div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+<script>
+
+/* ================= Drawer ================= */
+
+const couponDrawer=document.getElementById("couponDrawer");
+
+
+
+document.querySelector("#couponDrawer .drawer-overlay").onclick=()=>{
+
+couponDrawer.classList.remove("active");
+
+};
+
+document.getElementById("closeCouponDrawer").onclick=()=>{
+
+couponDrawer.classList.remove("active");
+
+};
+
+/* ================= Print ================= */
+
+document.querySelectorAll(".btn").forEach(btn=>{
+
+if(btn.textContent.includes("Print")){
+
+btn.onclick=()=>window.print();
+
+}
+
+});
+
+/* ================= Export Excel ================= */
+
+document.querySelector(".btn-success").onclick=()=>{
+
+const rows=[];
+
+document.querySelectorAll(".coupons-table tbody tr").forEach(row=>{
+
+const td=row.querySelectorAll("td");
+
+rows.push({
+
+Coupon:td[1]?.innerText.trim(),
+
+Discount:td[2]?.innerText.trim(),
+
+Usage:td[3]?.innerText.trim(),
+
+Limit:td[4]?.innerText.trim(),
+
+Start:td[5]?.innerText.trim(),
+
+End:td[6]?.innerText.trim(),
+
+Status:td[7]?.innerText.trim()
+
+});
+
+});
+
+const ws=XLSX.utils.json_to_sheet(rows);
+
+const wb=XLSX.utils.book_new();
+
+XLSX.utils.book_append_sheet(wb,ws,"Coupons");
+
+XLSX.writeFile(
+
+wb,
+
+`MOODY_STORE_Coupons_${new Date().toISOString().slice(0,10)}.xlsx`
+
+);
+
+};
+
+
+</script>

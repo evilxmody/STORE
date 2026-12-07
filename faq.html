@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="تواصل مع MOODY STORE للاستفسارات، الطلبات، الشحن، والاستبدال." />
+  <meta property="og:title" content="FAQ S | MOODY STORE" />
+  <meta property="og:description" content="فريق MOODY STORE جاهز يساعدك في الطلبات والاستفسارات." />
+  <title>FA` | MOODY STORE</title>
+  <link rel="stylesheet" href="css/store.css" />
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="icon" href="assets/images/mody.png" type="image/png" />
+  <script src="js/store-data.js" defer></script>
+  <script src="js/store-core.js" defer></script>
+  <script src="js/static-page.js" defer></script>
+</head>
+
+<body>
+  <header class="app-header">
+    <div class="container header-row">
+      <a class="brand" href="index.html" aria-label="الرجوع للمتجر">
+        <img src="assets/images/mody.png" alt="MOODY STORE" class="brand-logo">
+        <span class="brand-text">
+          <span class="brand-name" data-store-name>MOODY STORE</span>
+          <span class="brand-tagline" data-store-tagline></span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <button class="icon-btn" type="button" id="themeToggle" aria-label="تبديل الوضع" title="الوضع">
+          <span class="icon" aria-hidden="true" data-icon="theme"></span>
+        </button>
+        <button class="icon-btn" type="button" id="accountOpen" aria-label="تسجيل العميل" title="الحساب">
+          <span class="icon" aria-hidden="true" data-icon="Ser"></span>
+        </button>
+        <a class="icon-btn" href="track.html" aria-label="متابعة الطلبات" title="طلباتي">
+          <span class="icon" aria-hidden="true" data-icon="orders"></span>
+        </a>
+        <a class="icon-btn" href="index.html" aria-label="العودة للتسوق" title="التسوق">
+          <span class="icon" aria-hidden="true" data-icon="search"></span>
+        </a>
+        <button class="icon-btn menu-toggle" type="button" id="mobileNavOpen" aria-label="القائمة" title="القائمة">
+          <span class="icon" aria-hidden="true" data-icon="menu"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page">
+    <section class="policy-hero">
+      <p class="muted tiny">MOODY STORE SUPPORT</p>
+      <h1>FAQ </h1>
+      <p>أي سؤال عن الطلب، المقاس، الشحن، أو الاستبدال؟ ابعتلنا وهنرد عليك بأوضح إجابة.</p>
+    </section>
+
+    <section class="two-col">
+      <div class="panel">
+        <h2 class="section-title">ابعت رسالة</h2>
+        <form id="FAQForm" class="form-grid FAQ-form" novalidate>
+          <div class="split">
+            <label class="field">
+              <span class="field-label">الاسم</span>
+              <input type="text" autocomplete="name" required />
+            </label>
+            <label class="field">
+              <span class="field-label">الإيميل</span>
+              <input type="email" autocomplete="email" required />
+            </label>
+          </div>
+          <div class="split">
+            <label class="field">
+              <span class="field-label">رقم الموبايل</span>
+              <input type="tel" inputmode="tel" autocomplete="tel" />
+            </label>
+            <label class="field">
+              <span class="field-label">الموضوع</span>
+              <input type="text" required />
+            </label>
+          </div>
+          <label class="field">
+            <span class="field-label">الرسالة</span>
+            <textarea rows="5" required></textarea>
+          </label>
+          <button class="btn btn-primary btn-wide" type="submit">إرسال الرسالة</button>
+        </form>
+      </div>
+
+      <aside class="panel FAQ-info">
+        <h2 class="section-title">معلومات المتجر</h2>
+        <div class="info-list">
+          <div><span class="muted tiny">العنوان </span><strong> القاهرة، مصر</strong></div>
+          <div><span class="muted tiny">الإيميل</span><strong>evilxmody0@gmail.com</strong></div>
+          <div><span class="muted tiny">الموبايل</span><strong>01096817968</strong></div>
+          <div><span class="muted tiny">واتساب</span><strong><a <a href="https://wa.me/201096817968" target="_blank"
+                rel="noopener noreferrer" class="whatsapp-btn">
+                <i class="fa-brands fa-whatsapp"></i>
+                تواصل معنا </a>
+              </a></strong></div>
+          <div><span class="muted tiny">التواصل الاجتماعي</span><strong><a class="linkin1-btn"
+                href="https://linkin1.com/evilxmody0" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-link"></i>
+                SOCIAL MEDIA
+              </a></strong></div>
+          <div><span class="muted tiny">المواعيد</span><strong>يوميًا من 12 ظهرًا إلى 10 مساءً</strong></div>
+        </div>
+        <hr class="hr" />
+        <a class="btn btn-ghost btn-wide" href="shipping-returns.html">الشحن والاسترجاع</a>
+        <a class="btn btn-primary btn-wide" href="track.html">تتبع الطلب</a>
+      </aside>
+    </section>
+
+    <section class="panel faq-shortcut">
+      <h2 class="section-title">أسئلة سريعة</h2>
+      <div class="policy-grid">
+        <article><strong>الطلب بياخد قد إيه؟</strong>
+          <p>عادة من 2 إلى 5 أيام عمل حسب المحافظة.</p>
+        </article>
+        <article><strong>ينفع أبدل المقاس؟</strong>
+          <p>أيوه خلال 14 يوم لو المنتج بحالته الأصلية.</p>
+        </article>
+        <article><strong>الدفع متاح إزاي؟</strong>
+          <p>الدفع عند الاستلام، Instapay، وVodafone Cash.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Brand -->
+    <div class="footer-brand">
+      <h2>MOODY STORE</h2>
+
+      <p>
+        تفاصيل أوضح، تجربة أفضل، وتسوق يليق بذوقك.
+      </p>
+
+      <div class="footer-socials">
+
+        <a href="https://instagram.com/evilxmody" target="_blank" aria-label="Instagram">
+          <img src="assets/icon/social/insta.png" alt="Instagram">
+        </a>
+
+        <a href="https://facebook.com/evilxmody" target="_blank" aria-label="Facebook">
+          <img src="assets/icon/social/facebook.png" alt="Facebook">
+        </a>
+
+        <a href="https://tiktok.com/@evilxmody0" target="_blank" aria-label="TikTok">
+          <img src="assets/icon/social/tik.png" alt="TikTok">
+        </a>
+
+        <a href="https://wa.me/201096817968" target="_blank" aria-label="WhatsApp">
+          <img src="assets/icon/social/wa.png" alt="WhatsApp">
+        
+          <a href="https://github.com/evilxmody" target="_blank" aria-label="github">
+          <img src="assets/icon/social/2.png" alt="github">
+        </a>
+
+      </div>
+    </div>
+
+    <!-- Company -->
+    <div class="footer-links">
+      <h4>Company</h4>
+
+      <a href="contact.html">
+        <img src="assets/icon/footer/support.png" alt="">
+        Contact Us
+      </a>
+
+      <a href="about.html">
+        <img src="assets/icon/footer/about.png" alt="">
+        About Us
+      </a>
+
+      <a href="track.html">
+        <img src="assets/icon/footer/track.png" alt="">
+        Track Order
+      </a>
+
+      <a href="shipping-returns.html">
+        <img src="assets/icon/footer/ret.png" alt="">
+        Shipping & Returns
+      </a>
+
+      <a href="privacy.html">
+        <img src="assets/icon/footer/privacy.png" alt="">
+        Privacy Policy
+      </a>
+
+      <a href="terms.html">
+        <img src="assets/icon/footer/terms.png" alt="">
+        Terms & Conditions
+      </a>
+    </div>
+
+    <!-- Support -->
+    <div class="footer-links">
+      <h4>Support</h4>
+
+      <a href="contact.html">
+        <img src="assets/icon/footer/sup.png" alt="">
+        Contact Us
+      </a>
+
+      <a href="privacy.html">
+        <img src="assets/icon/footer/privacy.png" alt="">
+        Privacy
+      </a>
+
+      <a href="terms.html">
+        <img src="assets/icon/footer/term.png" alt="">
+        Terms
+      </a>
+
+      <a href="faq.html">
+        <img src="assets/icon/footer/faq.png" alt="">
+        FAQ
+      </a>
+    </div>
+
+    <!-- Payment -->
+    <div class="footer-payment">
+
+      <h4>Payment Methods</h4>
+
+     <div class="payment-icons">
+
+    <a href="#">
+        <img src="assets/icon/payments/visa.png" alt="Visa">
+    </a>
+
+    <a href="#">
+        <img src="assets/icon/payments/master.png" alt="Mastercard">
+    </a>
+
+    <a href="#">
+        <img src="assets/icon/payments/instapay.png" alt="InstaPay">
+    </a>
+
+    <a href="#">
+        <img src="assets/icon/payments/vodafone-cash.svg" alt="Vodafone Cash">
+    </a>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+
+    <span>Designed by EVIL</span>
+
+    <span>© 2026 MOODY STORE</span>
+
+  </div>
+</footer>
+  <div class="toast-host" id="toastHost" aria-live="polite" aria-relevant="additions text"></div>
+</body>
+
+</html>

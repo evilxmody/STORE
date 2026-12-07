@@ -1,0 +1,69 @@
+/* ===========================
+   ACCOUNT MODAL
+=========================== */
+
+.account-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:24px;
+
+    background:var(--overlay-dark);
+
+    backdrop-filter:blur(8px);
+
+    z-index:99999;
+
+}
+
+.account-overlay[hidden]{
+
+    display:none;
+
+}
+
+.account-box{
+
+    width:min(460px,100%);
+
+    background:var(--color-surface);
+
+    border:1px solid var(--color-border);
+
+    border-radius:24px;
+
+    padding:28px;
+
+    box-shadow:var(--shadow-xl);
+
+    animation:accountPop .35s ease;
+
+}
+
+@keyframes accountPop{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px) scale(.95);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:none;
+
+    }
+
+}

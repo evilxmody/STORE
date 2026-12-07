@@ -1,0 +1,1567 @@
+<main class="orders-page">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="stylesheet" href="css/orders.css">
+<link rel="stylesheet" href="../css/main.css">
+<link rel="stylesheet" href="css/admin-mobile.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="js/sidebar.js" defer></script>
+
+
+    <!-- PAGE HEADER -->
+
+
+    <section class="page-header">
+
+        <div class="page-header-left">
+
+            <div class="page-breadcrumb">
+
+                <a href="admin.html">Dashboard</a>
+
+                <i class="fa-solid fa-angle-right"></i>
+
+                <span>Orders</span>
+
+            </div>
+
+            <h1>Orders Management</h1>
+
+            <p>
+                Manage customer orders, invoices and shipping.
+            </p>
+
+        </div>
+
+        <div class="page-header-right">
+
+            <button class="btn btn-outline" id="refreshOrders">
+
+                <i class="fa-solid fa-rotate"></i>
+
+                Refresh
+
+            </button>
+
+            <button class="btn btn-outline" id="printOrdersBtn">
+
+                <i class="fa-solid fa-print"></i>
+
+                Print
+
+            </button>
+
+            <button class="btn btn-success" id="exportOrdersBtn">
+
+                <i class="fa-solid fa-file-excel"></i>
+
+                Export Excel
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+
+
+    <section class="orders-overview">
+
+        <article class="overview-card">
+
+            <div class="overview-icon">
+
+                <i class="fa-solid fa-bag-shopping"></i>
+
+            </div>
+
+            <div class="overview-content">
+
+                <span>Total Orders</span>
+
+                <h2>152</h2>
+
+                <small>+18 this week</small>
+
+            </div>
+
+        </article>
+
+
+
+        <article class="overview-card">
+
+            <div class="overview-icon">
+
+                <i class="fa-solid fa-hourglass-half"></i>
+
+            </div>
+
+            <div class="overview-content">
+
+                <span>Pending</span>
+
+                <h2>17</h2>
+
+                <small>Need confirmation</small>
+
+            </div>
+
+        </article>
+
+
+
+        <article class="overview-card">
+
+            <div class="overview-icon">
+
+                <i class="fa-solid fa-truck"></i>
+
+            </div>
+
+            <div class="overview-content">
+
+                <span>Shipping</span>
+
+                <h2>31</h2>
+
+                <small>On the way</small>
+
+            </div>
+
+        </article>
+
+
+
+        <article class="overview-card">
+
+            <div class="overview-icon">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+            </div>
+
+            <div class="overview-content">
+
+                <span>Delivered</span>
+
+                <h2>104</h2>
+
+                <small>Completed</small>
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+
+
+    <!-- TOOLBAR -->
+
+
+    <section class="orders-toolbar">
+
+        <div class="toolbar-left">
+
+            <div class="toolbar-search">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="search"
+                    id="ordersSearchInput"
+                    placeholder="Search Order, Customer, Phone...">
+
+            </div>
+
+        </div>
+
+
+
+        <div class="toolbar-right">
+
+            <div class="toolbar-select">
+
+                <i class="fa-solid fa-filter"></i>
+
+                <select id="statusFilter">
+
+                    <option>All Status</option>
+
+                    <option>Pending</option>
+
+                    <option>Confirmed</option>
+
+                    <option>Preparing</option>
+
+                    <option>Shipping</option>
+
+                    <option>Delivered</option>
+
+                    <option>Cancelled</option>
+
+                </select>
+
+            </div>
+
+
+
+            <div class="toolbar-select">
+
+                <i class="fa-solid fa-wallet"></i>
+
+                <select id="paymentFilter">
+
+                    <option>All Payments</option>
+
+                    <option>Cash</option>
+
+                    <option>Vodafone Cash</option>
+
+                    <option>InstaPay</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- BULK ACTIONS -->
+
+
+    <section class="orders-bulk-bar">
+
+        <div class="bulk-left">
+
+            <label class="bulk-checkbox">
+
+                <input type="checkbox" id="selectAllOrders">
+
+                <span>Select All</span>
+
+            </label>
+
+            <span class="selected-count" id="selectedCount">
+
+                0 Selected
+
+            </span>
+
+        </div>
+
+
+
+        <div class="bulk-right">
+
+            <button class="btn btn-outline" id="printSelectedBtn">
+
+                <i class="fa-solid fa-print"></i>
+
+                Print Selected
+
+            </button>
+
+            <button class="btn btn-success" id="exportSelectedBtn">
+
+                <i class="fa-solid fa-file-excel"></i>
+
+                Export Selected
+
+            </button>
+
+            <button class="btn btn-danger" id="deleteSelectedBtn">
+
+                <i class="fa-solid fa-trash"></i>
+
+                Delete Selected
+
+            </button>
+
+        </div>
+
+    </section>
+<section class="orders-table-card">
+
+    <table class="orders-table">
+
+        <thead>
+
+            <tr>
+
+                <th><input type="checkbox" class="row-checkbox-all"></th>
+                <th>Order</th>
+                <th>Customer</th>
+                <th>Products</th>
+                <th>Payment</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Actions</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <!-- ORDER -->
+
+            <tr data-status="Pending" data-payment="Vodafone Cash">
+
+                <td>
+
+                    <input type="checkbox" class="row-checkbox">
+
+                </td>
+
+                <td>
+
+                    <div class="order-cell">
+
+                        <strong>#MS1025</strong>
+
+                        <small>ID: 100251</small>
+
+                    </div>
+
+                </td>
+
+                <td>
+
+                    <div class="customer-cell">
+
+                        <div class="customer-avatar">
+
+                            MS
+
+                        </div>
+
+                        <div>
+
+                            <strong>Mohamad Said</strong>
+
+                            <small>01124145209</small>
+
+                        </div>
+
+                    </div>
+
+                </td>
+
+                <td>
+
+                    2 Products
+
+                </td>
+
+                <td>
+
+                    <span class="payment-tag vodafone">
+
+                        Vodafone Cash
+
+                    </span>
+
+                </td>
+
+                <td>
+
+                    <strong>
+
+                        1760 EGP
+
+                    </strong>
+
+                </td>
+
+                <td>
+
+                    <span class="status-tag pending">
+
+                        Pending
+
+                    </span>
+
+                </td>
+
+                <td>
+
+                    Today
+
+                </td>
+
+                <td>
+
+                    <div class="table-actions">
+
+                        <button class="icon-btn open-order" title="View order">
+
+                            <i class="fa-solid fa-eye"></i>
+
+                        </button>
+
+                        <button class="icon-btn edit-order" title="Edit order">
+
+                            <i class="fa-solid fa-pen"></i>
+
+                        </button>
+
+                        <button class="icon-btn print-row" title="Print order">
+
+                            <i class="fa-solid fa-print"></i>
+
+                        </button>
+
+                        <button class="icon-btn export-row" title="Export order">
+
+                            <i class="fa-solid fa-file-excel"></i>
+
+                        </button>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            <!-- ORDER -->
+
+            <tr data-status="Shipping" data-payment="Cash">
+
+                <td><input type="checkbox" class="row-checkbox"></td>
+
+                <td>
+
+                    <div class="order-cell">
+
+                        <strong>#MS1026</strong>
+
+                        <small>ID:100252</small>
+
+                    </div>
+
+                </td>
+
+                <td>
+
+                    <div class="customer-cell">
+
+                        <div class="customer-avatar">
+
+                            AH
+
+                        </div>
+
+                        <div>
+
+                            <strong>Ahmed Ali</strong>
+
+                            <small>01012345678</small>
+
+                        </div>
+
+                    </div>
+
+                </td>
+
+                <td>
+
+                    1 Product
+
+                </td>
+
+                <td>
+
+                    <span class="payment-tag cash">
+
+                        Cash
+
+                    </span>
+
+                </td>
+
+                <td>
+
+                    <strong>
+
+                        980 EGP
+
+                    </strong>
+
+                </td>
+
+                <td>
+
+                    <span class="status-tag shipping">
+
+                        Shipping
+
+                    </span>
+
+                </td>
+
+                <td>
+
+                    Yesterday
+
+                </td>
+
+                <td>
+
+                    <div class="table-actions">
+
+                        <button class="icon-btn open-order" title="View order">
+
+                            <i class="fa-solid fa-eye"></i>
+
+                        </button>
+
+                        <button class="icon-btn edit-order" title="Edit order">
+
+                            <i class="fa-solid fa-pen"></i>
+
+                        </button>
+
+                        <button class="icon-btn print-row" title="Print order">
+
+                            <i class="fa-solid fa-print"></i>
+
+                        </button>
+
+                        <button class="icon-btn export-row" title="Export order">
+
+                            <i class="fa-solid fa-file-excel"></i>
+
+                        </button>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</section>
+
+<!-- Pagination -->
+
+<div class="orders-footer">
+
+    <div class="orders-count">
+
+        Showing
+
+        <strong>1-10</strong>
+
+        of
+
+        <strong>152</strong>
+
+        Orders
+
+    </div>
+
+    <div class="pagination">
+
+        <button class="page-btn">
+
+            <i class="fa-solid fa-angle-left"></i>
+
+        </button>
+
+        <button class="page-btn active">
+
+            1
+
+        </button>
+
+        <button class="page-btn">
+
+            2
+
+        </button>
+
+        <button class="page-btn">
+
+            3
+
+        </button>
+
+        <button class="page-btn">
+
+            4
+
+        </button>
+
+        <button class="page-btn">
+
+            5
+
+        </button>
+
+        <button class="page-btn">
+
+            <i class="fa-solid fa-angle-right"></i>
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ORDER DETAILS DRAWER
+<div class="order-drawer" id="orderDrawer">
+
+    <div class="drawer-overlay"></div>
+
+    <aside class="drawer-panel">
+
+        <!-- Header -->
+
+        <header class="drawer-header">
+
+            <div class="drawer-title">
+
+                <button class="icon-btn" id="closeOrderDrawer">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                </button>
+
+                <div>
+
+                    <h2>Order #MS1025</h2>
+
+                    <span>Created Today • 11:25 AM</span>
+
+                </div>
+
+            </div>
+
+            <div class="drawer-actions">
+
+                <span class="status-tag pending">
+
+                    Pending
+
+                </span>
+
+                <button class="btn btn-outline" id="printInvoiceBtn">
+
+                    <i class="fa-solid fa-print"></i>
+
+                    Print Invoice
+
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- Body -->
+
+        <div class="drawer-body">
+
+            <!-- LEFT -->
+
+            <div class="drawer-main">
+
+                <!-- Customer -->
+
+                <section class="drawer-card">
+
+                    <div class="section-header">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        <h3>Customer Information</h3>
+
+                    </div>
+
+                    <div class="customer-profile">
+
+                        <div class="customer-avatar large">
+
+                            MS
+
+                        </div>
+
+                        <div>
+
+                            <h4>Mohamad Said</h4>
+
+                            <p>01124145209</p>
+
+                            <small>Returning Customer</small>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Address -->
+
+                <section class="drawer-card">
+
+                    <div class="section-header">
+
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        <h3>Shipping Address</h3>
+
+                    </div>
+
+                    <div class="address-card">
+
+                        <strong>Alexandria</strong>
+
+                        <p>Smouha</p>
+
+                        <p>Street 25 - Building 10</p>
+
+                    </div>
+
+                </section>
+
+                <!-- Products -->
+
+                <section class="drawer-card">
+
+                    <div class="section-header">
+
+                        <i class="fa-solid fa-bag-shopping"></i>
+
+                        <h3>Ordered Products</h3>
+
+                    </div>
+
+                    <div class="ordered-products">
+
+                        <article class="ordered-product">
+
+                            <img src="assets/products/product-1.webp" alt="" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27100%27 height=%27100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%23232326%27/%3E%3Ccircle cx=%2738%27 cy=%2738%27 r=%2710%27 fill=%27%23948e8e%27/%3E%3Cpath d=%27M15 80 L40 50 L58 68 L72 50 L90 80 Z%27 fill=%27%23948e8e%27/%3E%3C/svg%3E'">
+
+                            <div class="product-info">
+
+                                <h4>Premium Hoodie</h4>
+
+                                <span>Black • XL</span>
+
+                                <small>SKU : MD1025</small>
+
+                            </div>
+
+                            <div class="product-qty">
+
+                                ×2
+
+                            </div>
+
+                            <div class="product-price">
+
+                                980 EGP
+
+                            </div>
+
+                        </article>
+
+                        <article class="ordered-product">
+
+                            <img src="assets/products/product-2.webp" alt="" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27100%27 height=%27100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%23232326%27/%3E%3Ccircle cx=%2738%27 cy=%2738%27 r=%2710%27 fill=%27%23948e8e%27/%3E%3Cpath d=%27M15 80 L40 50 L58 68 L72 50 L90 80 Z%27 fill=%27%23948e8e%27/%3E%3C/svg%3E'">
+
+                            <div class="product-info">
+
+                                <h4>Classic T-Shirt</h4>
+
+                                <span>White • L</span>
+
+                                <small>SKU : MD2221</small>
+
+                            </div>
+
+                            <div class="product-qty">
+
+                                ×1
+
+                            </div>
+
+                            <div class="product-price">
+
+                                780 EGP
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+                <!-- Timeline -->
+
+                <section class="drawer-card">
+
+                    <div class="section-header">
+
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+
+                        <h3>Timeline</h3>
+
+                    </div>
+
+                    <div class="timeline">
+
+                        <div class="timeline-item completed">
+
+                            <div class="timeline-dot"></div>
+
+                            <div>
+
+                                <h4>Order Created</h4>
+
+                                <small>Today • 11:25 AM</small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="timeline-item completed">
+
+                            <div class="timeline-dot"></div>
+
+                            <div>
+
+                                <h4>Payment Received</h4>
+
+                                <small>11:30 AM</small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="timeline-item active">
+
+                            <div class="timeline-dot"></div>
+
+                            <div>
+
+                                <h4>Preparing</h4>
+
+                                <small>Current Step</small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="timeline-item">
+
+                            <div class="timeline-dot"></div>
+
+                            <div>
+
+                                <h4>Shipping</h4>
+
+                            </div>
+
+                        </div>
+
+                        <div class="timeline-item">
+
+                            <div class="timeline-dot"></div>
+
+                            <div>
+
+                                <h4>Delivered</h4>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- RIGHT -->
+
+            <aside class="drawer-sidebar">
+
+                <section class="drawer-card">
+
+                    <h3>Order Summary</h3>
+
+                    <div class="summary-list">
+
+                        <div>
+
+                            <span>Subtotal</span>
+
+                            <strong>1700 EGP</strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>Shipping</span>
+
+                            <strong>60 EGP</strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>Discount</span>
+
+                            <strong>0 EGP</strong>
+
+                        </div>
+
+                        <hr>
+
+                        <div class="total">
+
+                            <span>Total</span>
+
+                            <strong>1760 EGP</strong>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <section class="drawer-card">
+
+                    <h3>Payment</h3>
+
+                    <div class="payment-details">
+
+                        <div>
+
+                            <span>Method</span>
+
+                            <strong>Vodafone Cash</strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>Status</span>
+
+                            <strong class="paid">Paid</strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>Transaction</span>
+
+                            <strong>#VC458796</strong>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <section class="drawer-card">
+
+                    <h3>Internal Notes</h3>
+
+                    <textarea rows="6" placeholder="Write notes..."></textarea>
+                </section>
+
+            </aside>
+
+        </div>
+
+    </aside>
+
+</div>
+
+                    INVOICE TEMPLATE
+
+<div class="invoice-wrapper" id="invoiceTemplate">
+
+    <div class="invoice-header">
+
+        <div class="invoice-brand">
+
+            <img src="assets/images/mody.png" alt="MOODY STORE">
+
+            <div>
+
+                <h2>MOODY STORE</h2>
+
+                <p>Premium Fashion Store</p>
+
+            </div>
+
+        </div>
+
+        <div class="invoice-info">
+
+            <h3>INVOICE</h3>
+
+            <span>#MS1025</span>
+
+            <small>11 Jul 2026</small>
+
+        </div>
+
+    </div>
+
+    <table class="invoice-table">
+
+        <thead>
+
+            <tr>
+
+                <th>Product</th>
+
+                <th>Qty</th>
+
+                <th>Price</th>
+
+                <th>Total</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <tr>
+
+                <td>Premium Hoodie</td>
+
+                <td>2</td>
+
+                <td>490 EGP</td>
+
+                <td>980 EGP</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Classic T-Shirt</td>
+
+                <td>1</td>
+
+                <td>780 EGP</td>
+
+                <td>780 EGP</td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <div class="invoice-summary">
+
+        <div>
+
+            <span>Subtotal</span>
+
+            <strong>1700 EGP</strong>
+
+        </div>
+
+        <div>
+
+            <span>Shipping</span>
+
+            <strong>60 EGP</strong>
+
+        </div>
+
+        <div class="invoice-total">
+
+            <span>Total</span>
+
+            <strong>1760 EGP</strong>
+
+        </div>
+
+    </div>
+
+</div>
+
+                    EMPTY STATE
+
+
+<div class="orders-empty" hidden>
+
+    <i class="fa-solid fa-box-open"></i>
+
+    <h2>No Orders Found</h2>
+
+    <p>
+
+        Orders will appear here automatically.
+
+    </p>
+
+</div>
+
+
+                    SKELETON
+
+
+<div class="orders-skeleton" hidden>
+
+    <div class="skeleton-header"></div>
+
+    <div class="skeleton-row"></div>
+
+    <div class="skeleton-row"></div>
+
+    <div class="skeleton-row"></div>
+
+</div>
+
+                    TOAST
+
+
+<div class="toast-container" hidden>
+
+    <div class="toast success">
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <div>
+
+            <strong>Success</strong>
+
+            <span>
+
+                Order Updated Successfully
+
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+<script>
+
+
+                        HELPERS
+
+
+function rowToData(row){
+
+const td=row.querySelectorAll("td");
+
+return{
+
+Order:td[1]?.innerText.trim(),
+
+Customer:td[2]?.innerText.trim(),
+
+Products:td[3]?.innerText.trim(),
+
+Payment:td[4]?.innerText.trim(),
+
+Total:td[5]?.innerText.trim(),
+
+Status:td[6]?.innerText.trim(),
+
+Date:td[7]?.innerText.trim()
+
+};
+
+}
+
+function exportRowsToExcel(rows,filenamePrefix){
+
+if(!rows.length){
+
+showToast("warning","Nothing to export","Select at least one order first.");
+
+return;
+
+}
+
+const data=rows.map(rowToData);
+
+const ws=XLSX.utils.json_to_sheet(data);
+
+const wb=XLSX.utils.book_new();
+
+XLSX.utils.book_append_sheet(wb,ws,"Orders");
+
+XLSX.writeFile(
+
+wb,
+
+`${filenamePrefix}_${new Date().toISOString().slice(0,10)}.xlsx`
+
+);
+
+showToast("success","Exported",`${rows.length} order(s) exported to Excel.`);
+
+}
+
+function showToast(type,title,message){
+
+const container=document.querySelector(".toast-container");
+
+if(!container)return;
+
+const toast=document.createElement("div");
+
+toast.className=`toast ${type}`;
+
+const icon=type==="success"?"fa-circle-check":type==="error"?"fa-circle-xmark":"fa-triangle-exclamation";
+
+toast.innerHTML=`
+
+<i class="fa-solid ${icon}"></i>
+
+<div>
+
+<strong>${title}</strong>
+
+<span>${message}</span>
+
+</div>
+
+`;
+
+container.removeAttribute("hidden");
+
+container.appendChild(toast);
+
+setTimeout(()=>{
+
+toast.style.opacity="0";
+
+toast.style.transform="translateX(45px)";
+
+toast.style.transition=".35s";
+
+setTimeout(()=>{
+
+toast.remove();
+
+if(!container.querySelector(".toast"))container.setAttribute("hidden","");
+
+},350);
+
+},3000);
+
+}
+
+/* ==========================================================
+                        ORDER DRAWER
+========================================================== */
+
+const drawer=document.getElementById("orderDrawer");
+
+function openDrawer(){
+
+drawer.classList.add("active");
+
+}
+
+function closeDrawer(){
+
+drawer.classList.remove("active");
+
+}
+
+document.querySelectorAll(".open-order, .edit-order").forEach(btn=>{
+
+btn.addEventListener("click",openDrawer);
+
+});
+
+document.querySelector(".drawer-overlay").addEventListener("click",closeDrawer);
+
+document.getElementById("closeOrderDrawer").addEventListener("click",closeDrawer);
+
+document.addEventListener("keydown",e=>{
+
+if(e.key==="Escape"&&drawer.classList.contains("active"))closeDrawer();
+
+});
+
+/* ==========================================================
+                        PRINT
+========================================================== */
+
+document.getElementById("printOrdersBtn").addEventListener("click",()=>{
+
+window.print();
+
+});
+
+document.getElementById("printInvoiceBtn").addEventListener("click",()=>{
+
+window.print();
+
+});
+
+document.querySelectorAll(".print-row").forEach(btn=>{
+
+btn.addEventListener("click",e=>{
+
+e.stopPropagation();
+
+window.print();
+
+});
+
+});
+
+/* ==========================================================
+                        EXPORT 
+========================================================== */
+
+document.getElementById("exportOrdersBtn").addEventListener("click",()=>{
+
+const rows=[...document.querySelectorAll(".orders-table tbody tr")];
+
+exportRowsToExcel(rows,"MOODY_STORE_Orders");
+
+});
+
+document.querySelectorAll(".export-row").forEach(btn=>{
+
+btn.addEventListener("click",e=>{
+
+e.stopPropagation();
+
+const row=btn.closest("tr");
+
+exportRowsToExcel([row],"MOODY_STORE_Order");
+
+});
+
+});
+
+/* ==========================================================
+                SEARCH 
+========================================================== */
+
+const searchInput=document.getElementById("ordersSearchInput");
+
+const statusFilter=document.getElementById("statusFilter");
+
+const paymentFilter=document.getElementById("paymentFilter");
+
+const emptyState=document.querySelector(".orders-empty");
+
+function applyFilters(){
+
+const term=(searchInput?.value||"").trim().toLowerCase();
+
+const status=statusFilter?.value||"All Status";
+
+const payment=paymentFilter?.value||"All Payments";
+
+let visibleCount=0;
+
+document.querySelectorAll(".orders-table tbody tr").forEach(row=>{
+
+const text=row.innerText.toLowerCase();
+
+const matchesSearch=!term||text.includes(term);
+
+const matchesStatus=status==="All Status"||row.dataset.status===status;
+
+const matchesPayment=payment==="All Payments"||row.dataset.payment===payment;
+
+const visible=matchesSearch&&matchesStatus&&matchesPayment;
+
+row.style.display=visible?"":"none";
+
+if(visible)visibleCount++;
+
+});
+
+if(emptyState)emptyState.hidden=visibleCount!==0;
+
+}
+
+searchInput?.addEventListener("input",applyFilters);
+
+statusFilter?.addEventListener("change",applyFilters);
+
+paymentFilter?.addEventListener("change",applyFilters);
+
+/* ==========================================================
+                SELECT ALL / ROW SELECTION / BULK ACTIONS
+========================================================== */
+
+const selectAllOrders=document.getElementById("selectAllOrders");
+
+const headerCheckbox=document.querySelector(".row-checkbox-all");
+
+const selectedCountEl=document.getElementById("selectedCount");
+
+function getRowCheckboxes(){
+
+return[...document.querySelectorAll(".row-checkbox")];
+
+}
+
+function updateSelectedCount(){
+
+const checked=getRowCheckboxes().filter(cb=>cb.checked);
+
+if(selectedCountEl)selectedCountEl.textContent=`${checked.length} Selected`;
+
+checked.forEach(cb=>cb.closest("tr")?.classList.add("row-selected"));
+
+getRowCheckboxes().filter(cb=>!cb.checked).forEach(cb=>cb.closest("tr")?.classList.remove("row-selected"));
+
+const allChecked=getRowCheckboxes().length>0&&checked.length===getRowCheckboxes().length;
+
+if(selectAllOrders)selectAllOrders.checked=allChecked;
+
+if(headerCheckbox)headerCheckbox.checked=allChecked;
+
+}
+
+function toggleAllRows(checked){
+
+getRowCheckboxes().forEach(cb=>{
+
+if(cb.closest("tr").style.display!=="none")cb.checked=checked;
+
+});
+
+updateSelectedCount();
+
+}
+
+selectAllOrders?.addEventListener("change",()=>toggleAllRows(selectAllOrders.checked));
+
+headerCheckbox?.addEventListener("change",()=>toggleAllRows(headerCheckbox.checked));
+
+getRowCheckboxes().forEach(cb=>{
+
+cb.addEventListener("change",updateSelectedCount);
+
+cb.addEventListener("click",e=>e.stopPropagation());
+
+});
+
+function getSelectedRows(){
+
+return getRowCheckboxes().filter(cb=>cb.checked).map(cb=>cb.closest("tr"));
+
+}
+
+document.getElementById("printSelectedBtn").addEventListener("click",()=>{
+
+const rows=getSelectedRows();
+
+if(!rows.length){
+
+showToast("warning","No selection","Select at least one order to print.");
+
+return;
+
+}
+
+window.print();
+
+});
+
+document.getElementById("exportSelectedBtn").addEventListener("click",()=>{
+
+exportRowsToExcel(getSelectedRows(),"MOODY_STORE_Selected_Orders");
+
+});
+
+document.getElementById("deleteSelectedBtn").addEventListener("click",()=>{
+
+const rows=getSelectedRows();
+
+if(!rows.length){
+
+showToast("warning","No selection","Select at least one order to delete.");
+
+return;
+
+}
+
+if(!confirm(`Delete ${rows.length} selected order(s)? This cannot be undone.`))return;
+
+rows.forEach(row=>row.remove());
+
+updateSelectedCount();
+
+applyFilters();
+
+showToast("success","Deleted",`${rows.length} order(s) deleted.`);
+
+});
+
+/* ==========================================================
+                        PAGINATION (demo)
+========================================================== */
+
+document.querySelectorAll(".page-btn").forEach(btn=>{
+
+btn.addEventListener("click",()=>{
+
+if(btn.querySelector("i"))return;
+
+document.querySelectorAll(".page-btn").forEach(b=>b.classList.remove("active"));
+
+btn.classList.add("active");
+
+});
+
+});
+
+/* ==========================================================
+                        REFRESH
+========================================================== */
+
+document.getElementById("refreshOrders").addEventListener("click",function(){
+
+const icon=this.querySelector("i");
+
+icon?.classList.add("fa-spin");
+
+setTimeout(()=>{
+
+icon?.classList.remove("fa-spin");
+
+showToast("success","Refreshed","Orders list is up to date.");
+
+},600);
+
+});
+
+/* ==========================================================
+                        INIT
+========================================================== */
+
+updateSelectedCount();
+
+</script>

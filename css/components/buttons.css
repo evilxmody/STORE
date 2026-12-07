@@ -236,6 +236,31 @@
 
 }
 
+.icon-btn .icon,
+.icon-btn svg{
+
+    width:20px;
+
+    height:20px;
+
+    display:block;
+
+}
+
+.icon{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    width:20px;
+
+    height:20px;
+
+}
+
 .icon-btn:hover{
 
     background:var(--color-surface-2);

@@ -1,0 +1,162 @@
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOODY STORE — AI Assistant</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ai-chat.css">
+<script src="prompts.js" defer></script>
+<script src="context.js" defer></script>
+<script src="memory.js" defer></script>
+<script src="ai-search.js" defer></script>
+<script src="actions.js" defer></script>
+<script src="ai-ui.js" defer></script>
+<script src="ai-chat.js" defer></script>
+<script src="../js/store-data.js" defer></script>
+<script src="../js/store-core.js" defer></script>
+
+</head>
+<body>
+
+<div class="demo-page">
+    <div class="demo-topbar">
+        <span>MOODY STORE</span>
+        <span class="demo-note">هذه صفحة تجريبية لعرض الشات فقط</span>
+    </div>
+    <div class="demo-empty">
+        <i class="fa-solid fa-shirt"></i>
+        <p>محتوى المتجر يظهر هنا عادة</p>
+    </div>
+</div>
+
+<div class="store-ai-widget">
+
+    <input type="checkbox" id="ai-toggle" class="ai-toggle-check">
+    <input type="checkbox" id="ai-theme" class="ai-theme-check">
+
+    <label for="ai-toggle" class="ai-launcher">
+        <i class="fa-solid fa-sparkles ai-icon-open"></i>
+        <i class="fa-solid fa-xmark ai-icon-close"></i>
+    </label>
+
+    <div class="ai-window">
+
+        <header class="ai-header">
+            <div class="ai-header-info">
+                <div class="ai-avatar"><i class="fa-solid fa-robot"></i></div>
+                <div class="ai-header-text">
+                    <h3>مساعد MOODY</h3>
+                    <span class="ai-status"><i class="fa-solid fa-circle"></i> متصل الآن</span>
+                </div>
+            </div>
+            <div class="ai-header-actions">
+                <label for="ai-theme" class="ai-icon-btn" aria-label="تبديل المظهر">
+                    <i class="fa-solid fa-moon ai-theme-icon-dark"></i>
+                    <i class="fa-solid fa-sun ai-theme-icon-light"></i>
+                </label>
+                <label for="ai-toggle" class="ai-icon-btn" aria-label="إغلاق الشات">
+                    <i class="fa-solid fa-xmark"></i>
+                </label>
+            </div>
+        </header>
+
+        <div class="ai-body">
+
+            <div class="ai-msg bot">
+                <div class="ai-bubble">
+                    أهلاً بك في MOODY 👋<br>
+                    أقدر أساعدك تلاقي إطلالتك، أقترح منتجات، أو أرد على أي سؤال عن طلبك.
+                </div>
+                <span class="ai-time">10:02 ص</span>
+            </div>
+
+            <div class="ai-msg user">
+                <div class="ai-bubble">عايز إطلالة كاجوال للخروج بالليل</div>
+                <span class="ai-time">10:03 ص</span>
+            </div>
+
+            <div class="ai-msg bot">
+                <div class="ai-bubble">تمام، جهزتلك تنسيقة مناسبة من مجموعتنا الجديدة 👇</div>
+                <span class="ai-time">10:03 ص</span>
+            </div>
+
+            <div class="ai-msg bot">
+                <div class="ai-outfit-card">
+                    <div class="ai-outfit-items">
+                        <div class="ai-outfit-item">
+                            <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=200&h=200&fit=crop" alt="قميص بوكس فيت">
+                        </div>
+                        <div class="ai-outfit-item">
+                            <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=200&h=200&fit=crop" alt="بنطلون واسع">
+                        </div>
+                        <div class="ai-outfit-item">
+                            <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=200&h=200&fit=crop" alt="اكسسوار">
+                        </div>
+                    </div>
+                    <div class="ai-outfit-info">
+                        <h4>إطلالة كاجوال مسائية</h4>
+                        <span>3 قطع مختارة بالذكاء الاصطناعي</span>
+                    </div>
+                    <button type="button" class="ai-outfit-btn">عرض الإطلالة كاملة</button>
+                </div>
+            </div>
+
+            <div class="ai-msg bot">
+                <div class="ai-bubble">وده أكتر قميص عليه طلب الأسبوع ده، يناسب التنسيقة اللي فوق:</div>
+                <span class="ai-time">10:04 ص</span>
+            </div>
+
+            <div class="ai-msg bot">
+                <div class="ai-product-card">
+                    <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=160&h=160&fit=crop" alt="قميص بوكس فيت">
+                    <div class="ai-product-info">
+                        <h4>قميص بوكس فيت</h4>
+                        <div class="ai-product-rating">
+                            <i class="fa-solid fa-star"></i> 4.6
+                            <span>(88 تقييم)</span>
+                        </div>
+                        <div class="ai-product-price">
+                            <span class="ai-price-old">850.00$</span>
+                            <span class="ai-price-new">600.00$</span>
+                        </div>
+                    </div>
+                    <button type="button" class="ai-add-btn">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        أضف للسلة
+                    </button>
+                </div>
+            </div>
+
+            <div class="ai-msg bot typing">
+                <div class="ai-typing">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="ai-suggestions-row">
+            <button type="button" class="ai-chip">اقترح لي إطلالة</button>
+            <button type="button" class="ai-chip">الأكثر مبيعاً</button>
+            <button type="button" class="ai-chip">عروض اليوم</button>
+            <button type="button" class="ai-chip">تتبع طلبي</button>
+        </div>
+
+        <form class="ai-input-bar" onsubmit="return false;">
+            <button type="button" class="ai-icon-btn" aria-label="إرفاق صورة">
+                <i class="fa-solid fa-paperclip"></i>
+            </button>
+            <input type="text" placeholder="اسأل عن منتج أو اطلب تنسيق إطلالة...">
+            <button type="submit" class="ai-send-btn" aria-label="إرسال">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </form>
+
+    </div>
+
+</div>
+</body>
+
+</html>

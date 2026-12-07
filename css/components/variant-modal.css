@@ -1,0 +1,396 @@
+@import url("./cart-drawer.css");
+
+.variant-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal, 1200);
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: variant-modal-fade 0.25s ease;
+  will-change: opacity;
+}
+
+@keyframes variant-modal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.variant-modal {
+  position: relative;
+  width: min(920px, 100%);
+  max-height: min(86vh, 780px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--dw-bg);
+  color: var(--dw-text);
+  border-radius: 22px;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.4);
+  animation: variant-modal-rise 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+@keyframes variant-modal-rise {
+  from { transform: translateY(24px) scale(0.98); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.variant-modal-close {
+  position: absolute;
+  top: 16px;
+  inset-inline-end: 16px;
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--dw-bg) 65%, transparent);
+  color: var(--dw-text);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.variant-modal-close:hover {
+  background: var(--dw-border);
+  transform: rotate(90deg);
+}
+
+/* ------------------------------------------------------------
+   Part 1 — Desktop 55/45 split.
+------------------------------------------------------------ */
+
+.variant-modal-layout {
+  display: grid;
+  grid-template-columns: 55fr 45fr;
+  gap: 0;
+  align-items: stretch;
+}
+
+.variant-modal-media {
+  padding: 28px;
+  background: var(--dw-surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.variant-modal-media .card-media-frame {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.variant-modal-thumbs {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.variant-modal-thumb {
+  flex: 0 0 auto;
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  overflow: hidden;
+  padding: 0;
+  border: 2px solid transparent;
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.variant-modal-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.variant-modal-thumb:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.variant-modal-thumb.active {
+  opacity: 1;
+  border-color: var(--dw-primary);
+}
+
+/* ------------------------------------------------------------
+   Part 2 — Product info.
+------------------------------------------------------------ */
+
+.variant-modal-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.variant-modal-info-scroll {
+  flex: 1 1 auto;
+  padding: 32px 28px 8px;
+  overflow-y: auto;
+}
+
+.variant-modal-category {
+  display: block;
+  color: var(--dw-muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.variant-modal-name {
+  margin: 6px 0 8px;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  color: var(--dw-text);
+}
+
+.variant-modal-price {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--dw-primary);
+}
+
+.variant-modal-desc {
+  margin: 14px 0 0;
+  color: var(--dw-muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.variant-modal-divider {
+  height: 1px;
+  background: var(--dw-border);
+  margin: 20px 0;
+}
+
+.variant-section {
+  margin-bottom: 4px;
+}
+
+.variant-section-label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--dw-text);
+}
+
+.variant-section.has-error .variant-section-label {
+  color: var(--color-danger, #b3261e);
+}
+
+.variant-section.has-error .color-filters,
+.variant-section.has-error .size-filters {
+  outline: 1px dashed var(--color-danger, #b3261e);
+  outline-offset: 8px;
+  border-radius: 8px;
+}
+
+/* Large circular color swatches — same .color-chip elements the shop
+   filters use, restyled bigger + premium here, no new component. */
+.variant-modal .color-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.variant-modal .color-chip {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid var(--dw-border);
+  background: var(--chip-color, var(--dw-border));
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.variant-modal .color-chip:hover {
+  transform: translateY(-2px);
+}
+
+.variant-modal .color-chip.active {
+  border-color: var(--dw-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dw-primary) 20%, transparent);
+}
+
+/* Luxury size pills — same .size-chip elements, restyled bigger. */
+.variant-modal .size-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.variant-modal .size-chip {
+  min-width: 52px;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid var(--dw-border);
+  color: var(--dw-text);
+  font-weight: 600;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.variant-modal .size-chip:hover {
+  transform: translateY(-2px);
+}
+
+.variant-modal .size-chip.active {
+  background: var(--dw-primary);
+  border-color: var(--dw-primary);
+  color: #fff;
+}
+
+.variant-modal .stepper {
+  border-color: var(--dw-border);
+}
+
+/* ------------------------------------------------------------
+   Buttons — large, premium, fixed at the bottom of the info column.
+------------------------------------------------------------ */
+
+.variant-modal-actions {
+  flex-shrink: 0;
+  display: flex;
+  gap: 12px;
+  padding: 18px 28px 24px;
+  border-top: 1px solid var(--dw-border);
+  background: var(--dw-bg);
+}
+
+.variant-modal-actions .btn {
+  flex: 1 1 0;
+  height: 52px;
+  border-radius: 14px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+}
+
+.variant-modal-actions .btn-primary {
+  background: var(--dw-primary);
+  border-color: var(--dw-primary);
+}
+
+.variant-modal-actions .btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
+.variant-modal-actions .btn:active {
+  transform: translateY(0);
+}
+
+/* ==================================================================
+   Part 6 — TABLET: gallery on top, info below.
+   ================================================================== */
+
+@media (max-width: 900px) {
+  .variant-modal {
+    width: min(640px, 100%);
+    max-height: 90vh;
+  }
+
+  .variant-modal-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .variant-modal-media {
+    padding: 20px;
+  }
+
+  .variant-modal-info-scroll {
+    padding: 24px 22px 8px;
+  }
+
+  .variant-modal-actions {
+    padding: 16px 22px 20px;
+  }
+}
+
+/* ==================================================================
+   Part 6 — MOBILE: full-width bottom sheet, slides up, gallery
+   first, info below, buttons fixed at the bottom, no overflow.
+   ================================================================== */
+
+@media (max-width: 640px) {
+  .variant-modal-overlay {
+    padding: 0;
+    align-items: flex-end;
+    animation: variant-modal-fade 0.2s ease;
+  }
+
+  .variant-modal {
+    width: 100%;
+    max-height: 92dvh;
+    border-radius: 22px 22px 0 0;
+    animation: variant-modal-sheet-up 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes variant-modal-sheet-up {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+
+  .variant-modal-close {
+    top: 12px;
+  }
+
+  .variant-modal-media {
+    padding: 18px 16px 12px;
+  }
+
+  .variant-modal-media .card-media-frame {
+    max-width: 100%;
+  }
+
+  .variant-modal-thumb {
+    width: 52px;
+    height: 52px;
+  }
+
+  .variant-modal-info-scroll {
+    padding: 16px 18px 8px;
+  }
+
+  .variant-modal-name {
+    font-size: 1.2rem;
+  }
+
+  .variant-modal-divider {
+    margin: 16px 0;
+  }
+
+  .variant-modal-actions {
+    padding: 14px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+    flex-direction: row;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .variant-modal-overlay,
+  .variant-modal,
+  .variant-modal-close,
+  .variant-modal-thumb,
+  .variant-modal .color-chip,
+  .variant-modal .size-chip,
+  .variant-modal-actions .btn {
+    animation: none;
+    transition: none;
+  }
+}

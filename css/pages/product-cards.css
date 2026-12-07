@@ -1,0 +1,522 @@
+:root {
+  --pc-radius: 16px;
+  --pc-radius-sm: 999px;
+  --pc-bg: var(--surface, #ffffff);
+  --pc-border: var(--border, rgba(0, 0, 0, 0.08));
+  --pc-text: var(--text, #1a1a1a);
+  --pc-muted: var(--muted, #7a7a7a);
+  --pc-primary: var(--primary, #6d2332);
+  --pc-danger: var(--danger, #b3261e);
+  --pc-shadow-rest: 0 2px 10px rgba(0, 0, 0, 0.06);
+  --pc-shadow-hover: 0 22px 40px rgba(0, 0, 0, 0.16);
+  --pc-transition: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"],
+.dark,
+.dark-mode {
+  --pc-bg: #161616;
+  --pc-border: rgba(255, 255, 255, 0.09);
+  --pc-text: #f2f2f2;
+  --pc-muted: #a3a3a3;
+  --pc-primary: #b23a58;
+  --pc-danger: #e5534b;
+  --pc-shadow-rest: 0 2px 12px rgba(0, 0, 0, 0.4);
+  --pc-shadow-hover: 0 22px 44px rgba(0, 0, 0, 0.6);
+}
+
+.products-grid,
+.wishlist-grid,
+.mini-products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--pc-bg);
+  border: 1px solid var(--pc-border);
+  border-radius: var(--pc-radius);
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: var(--pc-shadow-rest);
+  transition: transform var(--pc-transition), box-shadow var(--pc-transition), border-color var(--pc-transition);
+}
+
+.product-card:hover,
+.product-card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: var(--pc-shadow-hover);
+  border-color: color-mix(in srgb, var(--pc-primary) 35%, var(--pc-border));
+}
+
+.product-card:focus-visible {
+  outline: 2px solid var(--pc-primary);
+  outline-offset: 2px;
+}
+
+.pc-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--pc-border);
+  flex-shrink: 0;
+}
+
+.pc-media-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pc-gallery {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.pc-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  opacity: 0;
+  transform: scale(1.001); 
+  transition: opacity 0.45s ease, transform 0.5s ease;
+}
+
+.product-card.pc-loaded .pc-img.pc-img--active {
+  opacity: 1;
+}
+
+.product-card:hover .pc-img.pc-img--active {
+  transform: scale(1.07);
+}
+
+.pc-gallery-dots {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.product-card:hover .pc-gallery-dots {
+  opacity: 1;
+}
+
+.pc-gallery-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.pc-gallery-dot.active {
+  width: 14px;
+  background: #fff;
+}
+
+.pc-gallery-arrows {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Each arrow is pinned with an explicit physical left/right value instead
+   of relying on flex order + justify-content: space-between. The page runs
+   dir="rtl" (see html[dir="rtl"] rules elsewhere in this file/site), and a
+   flex row's main-start/main-end edges flip under RTL, which was pushing
+   the "prev" control out of its expected spot / behind the "next" control.
+   Pinning both sides explicitly makes the layout direction-independent. */
+.pc-gallery-arrow {
+  pointer-events: auto;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: color-mix(in srgb, #000 45%, transparent);
+  color: #fff;
+  cursor: pointer;
+  opacity: 0;
+  z-index: 3;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.pc-gallery-arrow--prev {
+  left: 8px;
+}
+
+.pc-gallery-arrow--next {
+  right: 8px;
+}
+
+.product-card:hover .pc-gallery-arrow,
+.product-card:focus-within .pc-gallery-arrow {
+  opacity: 1;
+}
+
+.pc-gallery-arrow:hover {
+  background: color-mix(in srgb, #000 65%, transparent);
+}
+
+.pc-gallery-arrow svg {
+  display: block;
+}
+
+.pc-skeleton {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--pc-border) 60%, transparent) 30%,
+    color-mix(in srgb, var(--pc-border) 90%, transparent) 50%,
+    color-mix(in srgb, var(--pc-border) 60%, transparent) 70%
+  );
+  background-size: 200% 100%;
+  animation: pc-shimmer 1.4s ease-in-out infinite;
+  opacity: 1;
+  transition: opacity 0.35s ease;
+}
+
+.product-card.pc-loaded .pc-skeleton {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes pc-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.pc-badge {
+  position: absolute;
+  top: 10px;
+  inset-inline-start: 10px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: var(--pc-radius-sm);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.6;
+  background: var(--pc-text);
+  color: var(--pc-bg);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.pc-badge--sale {
+  background: var(--pc-danger);
+  color: #fff;
+}
+
+.pc-wish-btn {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--pc-bg) 88%, transparent);
+  color: var(--pc-text);
+  cursor: pointer;
+  backdrop-filter: blur(2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.pc-wish-btn:hover {
+  transform: scale(1.08);
+}
+
+.pc-wish-btn .pc-heart svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+
+.pc-wish-btn.is-saved {
+  color: var(--pc-danger);
+}
+
+.pc-wish-btn.is-saved .pc-heart svg {
+  fill: var(--pc-danger);
+  stroke: var(--pc-danger);
+}
+
+.pc-wish-btn.pc-pulse {
+  animation: pc-heart-pulse 0.32s ease;
+}
+
+@keyframes pc-heart-pulse {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.28);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.pc-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 14px 16px 16px;
+  gap: 6px;
+}
+
+.pc-category {
+  display: block;
+  height: 1.2em;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--pc-muted);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pc-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--pc-text);
+  min-height: calc(1.35em * 2);
+  max-height: calc(1.35em * 2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pc-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pc-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 1.3em;
+  font-size: 0.76rem;
+  color: var(--pc-muted);
+}
+
+.pc-stars {
+  color: #e0a527;
+  letter-spacing: 1px;
+}
+
+.pc-score {
+  font-weight: 700;
+  color: var(--pc-text);
+}
+
+.pc-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  height: 1.6em;
+  margin-top: 2px;
+}
+
+.pc-price {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--pc-primary);
+}
+
+.pc-price-old {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--pc-muted);
+  text-decoration: line-through;
+}
+
+.pc-actions {
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.pc-add-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  border-radius: 10px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+}
+
+.pc-add-btn.pc-pulse {
+  animation: pc-add-pulse 0.3s ease;
+}
+
+@keyframes pc-add-pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.96);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.pc-add-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.product-card--compact .pc-body {
+  padding: 10px 12px 12px;
+  gap: 4px;
+}
+
+.product-card--compact .pc-title {
+  font-size: 0.85rem;
+}
+
+.product-card--compact .pc-price {
+  font-size: 0.95rem;
+}
+
+.product-card--compact .pc-wish-btn {
+  width: 30px;
+  height: 30px;
+}
+
+@media (max-width: 1024px) {
+  .products-grid,
+  .wishlist-grid,
+  .mini-products {
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .products-grid,
+  .wishlist-grid,
+  .mini-products {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .pc-body {
+    padding: 10px 10px 12px;
+    gap: 5px;
+  }
+
+  .pc-title {
+    font-size: 0.85rem;
+  }
+
+  .pc-price {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .products-grid,
+  .wishlist-grid,
+  .mini-products {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .product-card {
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+  }
+
+  .product-card:hover {
+    transform: none;
+    box-shadow: var(--pc-shadow-rest);
+  }
+
+  .product-card:hover .pc-img.pc-img--active {
+    transform: none;
+  }
+
+  .product-card:active {
+    transform: scale(0.97);
+    box-shadow: var(--pc-shadow-hover);
+  }
+
+  .product-card:active .pc-img.pc-img--active {
+    transform: scale(1.03);
+    transition: transform 0.18s ease;
+  }
+
+  .pc-wish-btn,
+  .pc-add-btn {
+    transition: transform 0.15s ease, background 0.2s ease;
+  }
+
+  .pc-wish-btn:active {
+    transform: scale(0.88);
+  }
+
+  .pc-add-btn:active {
+    transform: scale(0.96);
+  }
+
+  .pc-gallery-dots {
+    opacity: 0.85;
+  }
+
+  .pc-gallery-arrow {
+    opacity: 0.85;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card,
+  .pc-img,
+  .pc-skeleton,
+  .pc-wish-btn,
+  .pc-add-btn,
+  .pc-gallery-arrow {
+    transition: none;
+    animation: none;
+  }
+}

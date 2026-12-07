@@ -1,866 +1,1642 @@
+"use strict";
+
+/**
+ * ==================================================
+ * MOODY STORE V2 — PRODUCT PAGE ENGINE
+ * ==================================================
+ * File: product.js
+ * Scope: product.html + product-page.css only.
+ * Depends on (already loaded before this script, in this order):
+ *   1) js/store-data.js   -> window.STORE_CONFIG, window.STORE_PRODUCTS
+ *   2) js/store-core.js   -> window.Storefront (cart, account, theme, toasts...)
+ *
+ * This file does NOT touch the DOM structure or CSS. It only reads the
+ * existing markup (ids/classes already present in product.html) and
+ * hydrates it with data + behaviour.
+ * ==================================================
+ */
+
 (() => {
+  /*==================================================
+    CONFIG
+  ==================================================*/
+
+  const config = Storefront.getConfig();
+  const products = Storefront.loadProducts();
+  const formatter = Storefront.moneyFormatter(config);
+
+  // Canonical site root (GitHub Pages project root) — used to build
+  // absolute URLs for canonical/OG/Twitter/JSON-LD tags.
+  const SITE_URL = "https://evilxmody.github.io/STORE/";
+
+  // Central mutable state for this page instance.
+  const state = {
+    product: null,
+    images: [],
+    galleryIndex: 0,
+    selectedSize: null,
+    selectedColor: null,
+    selectedColorEntry: null,
+    selectedSizeEntry: null,
+    activeTab: "description"
+  };
+
+  const RECENT_KEY = "storefront_recent_products_v1";
+  const RECENT_LIMIT = 8;
+
+  /*==================================================
+    HELPERS
+  ==================================================*/
+
+  /** Shorthand for document.getElementById. */
   function qs(id) {
     return document.getElementById(id);
   }
 
+  /** Shorthand for querySelector scoped to document. */
+  function qsa(selector, scope = document) {
+    return Array.from(scope.querySelectorAll(selector));
+  }
+
+  /** Reads a query-string parameter from the current URL. */
   function getParam(name) {
-    const url = new URL(window.location.href);
-    return url.searchParams.get(name);
+    return new URL(window.location.href).searchParams.get(name);
   }
 
-  function clamp(n, min, max) {
-    const x = Number(n);
-    if (!Number.isFinite(x)) return min;
-    return Math.max(min, Math.min(max, x));
+  /** Clamps a number between min/max, tolerant of bad input. */
+  function clamp(value, min, max) {
+    const n = Number(value);
+    if (!Number.isFinite(n)) return min;
+    return Math.max(min, Math.min(max, n));
   }
 
-  function createThumbs(thumbsEl, images, onPick) {
-    if (!thumbsEl) return { setActive: () => { } };
-    const maxThumbs = 10;
-    const list = images.slice(0, maxThumbs);
-
-    thumbsEl.innerHTML = "";
-    const btns = list.map((src, idx) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.setAttribute("aria-label", "صورة " + String(idx + 1));
-      const img = document.createElement("img");
-      img.alt = "";
-      img.loading = "lazy";
-      img.decoding = "async";
-      Storefront.setImage(img, src);
-      btn.appendChild(img);
-      btn.addEventListener("click", () => onPick(idx));
-      thumbsEl.appendChild(btn);
-      return btn;
-    });
-
-    function setActive(activeIdx) {
-      btns.forEach((b, i) => {
-        if (i === activeIdx) b.setAttribute("aria-current", "true");
-        else b.removeAttribute("aria-current");
-      });
-    }
-
-    return { setActive };
+  /** Debounce: delays invocation until calls stop for `wait` ms. */
+  function debounce(fn, wait) {
+    let timer = null;
+    return (...args) => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => fn(...args), wait);
+    };
   }
 
-  function createSlider(opts) {
-    const sliderEl = opts.sliderEl;
-    const trackEl = opts.trackEl;
-    const dotsEl = opts.dotsEl;
-    const prevBtn = opts.prevBtn;
-    const nextBtn = opts.nextBtn;
-    const images = Array.isArray(opts.images) ? opts.images : [];
-    const alt = opts.alt || "";
-    const onOpen = typeof opts.onOpen === "function" ? opts.onOpen : () => { };
-    const onChange = typeof opts.onChange === "function" ? opts.onChange : () => { };
-
-    if (!sliderEl || !trackEl) return { setIndex: () => { }, getIndex: () => 0 };
-
-    let index = 0;
-    let isDragging = false;
-    let startX = 0;
-    let baseX = 0;
-    let lastDx = 0;
-    let suppressClick = false;
-
-    function width() {
-      const rect = sliderEl.getBoundingClientRect();
-      return rect.width || 1;
-    }
-
-    function apply(nextIndex, animate = true) {
-      const max = Math.max(0, images.length - 1);
-      index = clamp(nextIndex, 0, max);
-      trackEl.classList.toggle("dragging", !animate);
-      trackEl.style.transform = `translate3d(${-index * width()}px, 0, 0)`;
-
-      if (prevBtn) prevBtn.disabled = index <= 0;
-      if (nextBtn) nextBtn.disabled = index >= max;
-
-      if (dotsEl) {
-        const dots = Array.from(dotsEl.querySelectorAll("button.dot"));
-        dots.forEach((d, i) => {
-          d.classList.toggle("active", i === index);
-          if (i === index) d.setAttribute("aria-current", "true");
-          else d.removeAttribute("aria-current");
-        });
-      }
-
-      onChange(index);
-    }
-
-    function buildSlides() {
-      trackEl.innerHTML = "";
-      images.forEach((src, i) => {
-        const slide = document.createElement("div");
-        slide.className = "slide";
-        const img = document.createElement("img");
-        img.alt = alt;
-        img.draggable = false;
-        img.loading = i === 0 ? "eager" : "lazy";
-        img.decoding = "async";
-        if (i === 0) img.fetchPriority = "high";
-        Storefront.setImage(img, src);
-        slide.appendChild(img);
-        trackEl.appendChild(slide);
+  /** Throttle: guarantees fn runs at most once per `wait` ms via rAF. */
+  function throttleRaf(fn) {
+    let ticking = false;
+    return (...args) => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        ticking = false;
+        fn(...args);
       });
-    }
-
-    function buildDots() {
-      if (!dotsEl) return;
-      dotsEl.innerHTML = "";
-      const show = images.length > 1 && images.length <= 10;
-      dotsEl.hidden = !show;
-      if (!show) return;
-      images.forEach((_, i) => {
-        const dot = document.createElement("button");
-        dot.type = "button";
-        dot.className = "dot";
-        dot.setAttribute("aria-label", "صورة " + String(i + 1));
-        dot.addEventListener("click", () => apply(i, true));
-        dotsEl.appendChild(dot);
-      });
-    }
-
-    buildSlides();
-    buildDots();
-
-    sliderEl.classList.toggle("is-single", images.length <= 1);
-
-    if (prevBtn) prevBtn.addEventListener("click", () => apply(index - 1, true));
-    if (nextBtn) nextBtn.addEventListener("click", () => apply(index + 1, true));
-
-    sliderEl.addEventListener("keydown", (e) => {
-      if (images.length <= 1) return;
-      if (e.key === "ArrowLeft") apply(index - 1, true);
-      if (e.key === "ArrowRight") apply(index + 1, true);
-    });
-
-    sliderEl.addEventListener("pointerdown", (e) => {
-      if (images.length <= 1) return;
-      if (e.pointerType === "mouse" && e.button !== 0) return;
-      if (e.target && e.target.closest("button")) return;
-
-      sliderEl.setPointerCapture(e.pointerId);
-      isDragging = true;
-      startX = e.clientX;
-      baseX = -index * width();
-      lastDx = 0;
-      trackEl.classList.add("dragging");
-      trackEl.style.transform = `translate3d(${baseX}px, 0, 0)`;
-    });
-
-    sliderEl.addEventListener("pointermove", (e) => {
-      if (!isDragging) return;
-      const dx = e.clientX - startX;
-      lastDx = dx;
-      trackEl.style.transform = `translate3d(${baseX + dx}px, 0, 0)`;
-    });
-
-    function endDrag() {
-      if (!isDragging) return;
-      isDragging = false;
-      trackEl.classList.remove("dragging");
-
-      const w = width();
-      const threshold = Math.max(40, w * 0.18);
-      const moved = Math.abs(lastDx) > 6;
-      if (moved) {
-        suppressClick = true;
-        window.setTimeout(() => {
-          suppressClick = false;
-        }, 0);
-      }
-
-      if (Math.abs(lastDx) > threshold) {
-        if (lastDx < 0) apply(index + 1, true);
-        else apply(index - 1, true);
-      } else {
-        apply(index, true);
-      }
-    }
-
-    sliderEl.addEventListener("pointerup", endDrag);
-    sliderEl.addEventListener("pointercancel", endDrag);
-
-    sliderEl.addEventListener("click", (e) => {
-      if (suppressClick) return;
-      const img = e.target && e.target.closest(".slide img");
-      if (!img) return;
-      onOpen(String(img.getAttribute("src") || images[index] || ""), alt);
-    });
-
-    window.addEventListener("resize", () => apply(index, false));
-
-    apply(0, false);
-    return { setIndex: (i) => apply(i, true), getIndex: () => index };
+    };
   }
 
-  function createPreviewZoom(opts) {
-    const sliderEl = opts.sliderEl;
-    const previewEl = opts.previewEl;
-    if (!sliderEl || !previewEl) return { hide: () => { } };
-
-    const lensEl = document.createElement("span");
-    lensEl.className = "zoom-lens";
-    lensEl.setAttribute("aria-hidden", "true");
-    sliderEl.appendChild(lensEl);
-
-    let activeImg = null;
-    let raf = 0;
-    let lastPoint = null;
-
-    function canPreview() {
-      return (
-        window.innerWidth > 860 &&
-        typeof window.matchMedia === "function" &&
-        window.matchMedia("(hover: hover) and (pointer: fine)").matches
-      );
-    }
-
-    function cssUrl(src) {
-      return 'url("' + String(src || "").replace(/["\\]/g, "\\$&") + '")';
-    }
-
-    function imageFitBox(img, frameRect) {
-      const naturalW = img.naturalWidth || frameRect.width || 1;
-      const naturalH = img.naturalHeight || frameRect.height || 1;
-      const frameRatio = frameRect.width / Math.max(1, frameRect.height);
-      const imageRatio = naturalW / Math.max(1, naturalH);
-      let width = frameRect.width;
-      let height = frameRect.height;
-      let left = 0;
-      let top = 0;
-
-      if (imageRatio > frameRatio) {
-        height = width / imageRatio;
-        top = (frameRect.height - height) / 2;
-      } else {
-        width = height * imageRatio;
-        left = (frameRect.width - width) / 2;
-      }
-
-      return { left, top, width, height, naturalW, naturalH };
-    }
-
-    function placePreview() {
-      const rect = sliderEl.getBoundingClientRect();
-      const gap = 14;
-      const width = Math.min(430, Math.max(300, window.innerWidth * 0.38));
-      const height = Math.min(window.innerHeight - 28, Math.max(320, width * 1.18));
-      let left = rect.left - gap - width;
-      if (left < 12) left = rect.right + gap;
-      if (left + width > window.innerWidth - 12) left = Math.max(12, window.innerWidth - width - 12);
-      const maxTop = Math.max(12, window.innerHeight - height - 12);
-      const top = clamp(rect.top, 12, maxTop);
-
-      previewEl.style.width = width + "px";
-      previewEl.style.height = height + "px";
-      previewEl.style.left = left + "px";
-      previewEl.style.top = top + "px";
-    }
-
-    function show(img) {
-      if (!img || !canPreview()) return;
-      activeImg = img;
-      previewEl.style.backgroundImage = cssUrl(img.currentSrc || img.getAttribute("src") || img.src);
-      previewEl.classList.add("is-open");
-      previewEl.setAttribute("aria-hidden", "false");
-      sliderEl.classList.add("zoom-active");
-    }
-
-    function hide() {
-      activeImg = null;
-      lastPoint = null;
-      if (raf) window.cancelAnimationFrame(raf);
-      raf = 0;
-      previewEl.classList.remove("is-open");
-      previewEl.setAttribute("aria-hidden", "true");
-      sliderEl.classList.remove("zoom-active");
-    }
-
-    function update(clientX, clientY) {
-      if (!activeImg || !canPreview()) {
-        hide();
-        return;
-      }
-
-      const rect = sliderEl.getBoundingClientRect();
-      const fit = imageFitBox(activeImg, rect);
-      const x = clamp(clientX - rect.left - fit.left, 0, fit.width);
-      const y = clamp(clientY - rect.top - fit.top, 0, fit.height);
-      const lensSize = Math.min(132, Math.max(92, Math.min(rect.width, rect.height) * 0.24));
-      const lensX = clamp(clientX - rect.left - lensSize / 2, 0, rect.width - lensSize);
-      const lensY = clamp(clientY - rect.top - lensSize / 2, 0, rect.height - lensSize);
-
-      lensEl.style.width = lensSize + "px";
-      lensEl.style.height = lensSize + "px";
-      lensEl.style.transform = `translate3d(${lensX}px, ${lensY}px, 0)`;
-
-      placePreview();
-      const previewRect = previewEl.getBoundingClientRect();
-      const naturalLimit = Math.max(2.35, Math.min(4.5, fit.naturalW / fit.width, fit.naturalH / fit.height));
-      const coverFactor = Math.max(previewRect.width / fit.width, previewRect.height / fit.height) * 1.35;
-      const zoomFactor = clamp(Math.max(2.35, coverFactor), 2.2, naturalLimit);
-      const bgW = fit.width * zoomFactor;
-      const bgH = fit.height * zoomFactor;
-      const bgX = previewRect.width / 2 - x * zoomFactor;
-      const bgY = previewRect.height / 2 - y * zoomFactor;
-
-      previewEl.style.backgroundSize = bgW + "px " + bgH + "px";
-      previewEl.style.backgroundPosition = bgX + "px " + bgY + "px";
-    }
-
-    function schedule(e) {
-      const img = e.target && e.target.closest(".slide img");
-      if (!img) {
-        hide();
-        return;
-      }
-      if (img !== activeImg) show(img);
-      lastPoint = { x: e.clientX, y: e.clientY };
-      if (raf) return;
-      raf = window.requestAnimationFrame(() => {
-        raf = 0;
-        if (!lastPoint) return;
-        update(lastPoint.x, lastPoint.y);
-      });
-    }
-
-    sliderEl.addEventListener("pointerenter", (e) => {
-      if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
-      schedule(e);
-    });
-    sliderEl.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
-      schedule(e);
-    });
-    sliderEl.addEventListener("pointerleave", hide);
-    sliderEl.addEventListener("pointerdown", (e) => {
-      if (e.pointerType === "touch") hide();
-    });
-    window.addEventListener("scroll", hide, { passive: true });
-    window.addEventListener("resize", hide);
-
-    return { hide };
+  /** Escapes text for safe innerHTML interpolation. */
+  function escapeHtml(str) {
+    return String(str ?? "").replace(/[&<>"']/g, (ch) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[ch]));
   }
 
-  function wireCartDrawer(products, config, formatter) {
-    const overlay = qs("drawerOverlay");
-    const drawer = qs("cartDrawer");
-    const openBtn = qs("cartOpen");
-    const closeBtn = qs("cartClose");
-    const clearBtn = qs("cartClear");
-    const itemsHost = qs("cartItems");
-    const cartTotalEl = qs("cartTotal");
-    const countEl = qs("cartCount");
-
-    function setOpen(isOpen) {
-      if (!overlay || !drawer) return;
-      overlay.hidden = !isOpen;
-      drawer.classList.toggle("open", isOpen);
-      drawer.setAttribute("aria-hidden", isOpen ? "false" : "true");
-      document.body.style.overflow = isOpen ? "hidden" : "";
-      if (isOpen) renderCart();
+  /** Safe toast wrapper — falls back silently if Storefront.toast is missing. */
+  function notify(title, subtitle) {
+    if (typeof Storefront?.toast === "function") {
+      Storefront.toast(title, subtitle);
     }
-
-    function renderCart() {
-      const cart = Storefront.cartLoad();
-      const count = Storefront.cartCount(cart);
-      if (countEl) countEl.textContent = String(count);
-
-      const subtotal = Storefront.cartSubtotal(products, cart);
-      if (cartTotalEl) cartTotalEl.textContent = formatter.format(subtotal);
-
-      if (!itemsHost) return;
-      itemsHost.innerHTML = "";
-
-      if (!cart.items.length) {
-        const empty = document.createElement("div");
-        empty.className = "empty-state";
-        const p1 = document.createElement("p");
-        p1.className = "empty-title";
-        p1.textContent = "السلة فاضية.";
-        const p2 = document.createElement("p");
-        p2.className = "empty-subtitle";
-        p2.textContent = "اختار منتج واضفه للسلة.";
-        empty.appendChild(p1);
-        empty.appendChild(p2);
-        itemsHost.appendChild(empty);
-        Storefront.hydrateIcons();
-        return;
-      }
-
-      cart.items.forEach((it) => {
-        const product = Storefront.getProductById(products, it.id);
-        if (!product) return;
-
-        const row = document.createElement("div");
-        row.className = "cart-item";
-
-        const thumb = document.createElement("a");
-        thumb.className = "thumb";
-        thumb.href = "product.html?id=" + encodeURIComponent(product.id);
-        const img = document.createElement("img");
-        img.alt = product.name;
-        img.loading = "lazy";
-        Storefront.setImage(img, product.images?.[0]);
-        thumb.appendChild(img);
-
-        const meta = document.createElement("div");
-        meta.className = "cart-meta";
-
-        const titleRow = document.createElement("div");
-        titleRow.className = "cart-title";
-        const link = document.createElement("a");
-        link.href = "product.html?id=" + encodeURIComponent(product.id);
-        link.textContent = product.name;
-
-        const price = document.createElement("span");
-        price.className = "muted tiny";
-        price.textContent = formatter.format(product.price || 0);
-
-        titleRow.appendChild(link);
-        titleRow.appendChild(price);
-
-        const qtyRow = document.createElement("div");
-        qtyRow.className = "qty-row";
-
-        const stepper = document.createElement("div");
-        stepper.className = "stepper";
-
-        const minus = document.createElement("button");
-        minus.type = "button";
-        minus.setAttribute("aria-label", "تقليل");
-        minus.innerHTML = '<span class="icon" data-icon="minus"></span>';
-
-        const input = document.createElement("input");
-        input.type = "number";
-        input.min = "1";
-        input.max = "99";
-        input.value = String(it.qty);
-        input.inputMode = "numeric";
-
-        const plus = document.createElement("button");
-        plus.type = "button";
-        plus.setAttribute("aria-label", "زيادة");
-        plus.innerHTML = '<span class="icon" data-icon="plus"></span>';
-
-        const remove = document.createElement("button");
-        remove.type = "button";
-        remove.className = "btn btn-ghost";
-        remove.title = "حذف";
-        remove.setAttribute("aria-label", "حذف");
-        remove.innerHTML = '<span class="icon" data-icon="trash"></span>';
-
-        function setQty(nextQty) {
-          Storefront.cartSetQty(product.id, nextQty);
-          renderCart();
-        }
-
-        minus.addEventListener("click", () => setQty(Number(input.value) - 1));
-        plus.addEventListener("click", () => setQty(Number(input.value) + 1));
-        input.addEventListener("change", () => setQty(Number(input.value)));
-        remove.addEventListener("click", () => setQty(0));
-
-        stepper.appendChild(minus);
-        stepper.appendChild(input);
-        stepper.appendChild(plus);
-
-        const lineTotal = document.createElement("strong");
-        lineTotal.textContent = formatter.format((product.price || 0) * it.qty);
-
-        qtyRow.appendChild(stepper);
-        qtyRow.appendChild(lineTotal);
-
-        meta.appendChild(titleRow);
-        meta.appendChild(qtyRow);
-        meta.appendChild(remove);
-
-        row.appendChild(thumb);
-        row.appendChild(meta);
-        itemsHost.appendChild(row);
-      });
-
-      Storefront.hydrateIcons();
-    }
-
-    if (openBtn) openBtn.addEventListener("click", () => setOpen(true));
-    if (closeBtn) closeBtn.addEventListener("click", () => setOpen(false));
-    if (overlay) overlay.addEventListener("click", () => setOpen(false));
-    if (clearBtn)
-      clearBtn.addEventListener("click", () => {
-        Storefront.cartClear();
-        renderCart();
-        Storefront.toast(config.name || "تم", "اتمسحت السلة");
-      });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") setOpen(false);
-    });
-
-    renderCart();
-    return { renderCart, setOpen };
   }
 
-  function createZoomOverlay(overlayEl, imgEl) {
-    let isOpen = false;
-    let scale = 1;
-    let tx = 0;
-    let ty = 0;
-    let drag = null;
-    let didDrag = false;
-    let suppressClick = false;
-    let applyFrame = 0;
+  /*==================================================
+    PRODUCT LOADER
+  ==================================================*/
 
-    const pointers = new Map();
-    let pinch = null;
-
-    function apply() {
-      if (!imgEl) return;
-      if (applyFrame) return;
-      applyFrame = window.requestAnimationFrame(() => {
-        applyFrame = 0;
-        imgEl.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
-      });
-    }
-
-    function reset(nextScale = 1) {
-      scale = nextScale;
-      tx = 0;
-      ty = 0;
-      apply();
-    }
-
-    function open(src, alt) {
-      if (!overlayEl || !imgEl) return;
-      imgEl.decoding = "async";
-      Storefront.setImage(imgEl, src);
-      imgEl.alt = alt || "";
-      overlayEl.hidden = false;
-      overlayEl.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-      pointers.clear();
-      pinch = null;
-      drag = null;
-      didDrag = false;
-      suppressClick = false;
-      isOpen = true;
-      reset(window.innerWidth > 860 ? 1.65 : 1.25);
-    }
-
-    function close() {
-      if (!overlayEl) return;
-      overlayEl.hidden = true;
-      overlayEl.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
-      pointers.clear();
-      pinch = null;
-      drag = null;
-      didDrag = false;
-      suppressClick = false;
-      isOpen = false;
-      if (applyFrame) window.cancelAnimationFrame(applyFrame);
-      applyFrame = 0;
-      reset();
-    }
-
-    function zoomTo(nextScale, clientX, clientY) {
-      if (!overlayEl) return;
-      const rect = overlayEl.getBoundingClientRect();
-      const u = clientX - rect.left - rect.width / 2;
-      const v = clientY - rect.top - rect.height / 2;
-      const old = scale;
-      const next = clamp(nextScale, 1, 6);
-      if (next === old) return;
-      const ratio = next / old;
-      tx = ratio * tx + (1 - ratio) * u;
-      ty = ratio * ty + (1 - ratio) * v;
-      scale = next;
-      apply();
-    }
-
-    function dist(a, b) {
-      const dx = a.x - b.x;
-      const dy = a.y - b.y;
-      return Math.hypot(dx, dy);
-    }
-
-    function center(a, b) {
-      return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
-    }
-
-    if (overlayEl) {
-      overlayEl.addEventListener("click", () => {
-        if (!isOpen) return;
-        if (suppressClick) return;
-        close();
-      });
-
-      overlayEl.addEventListener(
-        "wheel",
-        (e) => {
-          if (!isOpen) return;
-          e.preventDefault();
-          const factor = Math.exp(-e.deltaY * 0.0016);
-          zoomTo(scale * factor, e.clientX, e.clientY);
-        },
-        { passive: false }
-      );
-
-      overlayEl.addEventListener("pointerdown", (e) => {
-        if (!isOpen) return;
-        overlayEl.setPointerCapture(e.pointerId);
-        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-        didDrag = false;
-
-        if (pointers.size === 1) {
-          drag = { x: e.clientX, y: e.clientY, tx, ty };
-          pinch = null;
-        } else if (pointers.size === 2) {
-          const pts = [...pointers.values()];
-          pinch = { lastDist: dist(pts[0], pts[1]), lastCenter: center(pts[0], pts[1]) };
-          drag = null;
-        }
-      });
-
-      overlayEl.addEventListener("pointermove", (e) => {
-        if (!isOpen) return;
-        if (!pointers.has(e.pointerId)) return;
-        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-
-        if (pointers.size === 1 && drag) {
-          const dx = e.clientX - drag.x;
-          const dy = e.clientY - drag.y;
-          if (Math.abs(dx) + Math.abs(dy) > 6) didDrag = true;
-          if (scale <= 1.01) return;
-          tx = drag.tx + dx;
-          ty = drag.ty + dy;
-          apply();
-          return;
-        }
-
-        if (pointers.size === 2) {
-          const pts = [...pointers.values()];
-          const d = dist(pts[0], pts[1]);
-          const c = center(pts[0], pts[1]);
-          if (!pinch) {
-            pinch = { lastDist: d, lastCenter: c };
-            return;
-          }
-
-          const dxC = c.x - pinch.lastCenter.x;
-          const dyC = c.y - pinch.lastCenter.y;
-          if (Math.abs(dxC) + Math.abs(dyC) > 4) didDrag = true;
-
-          if (scale > 1.01) {
-            tx += dxC;
-            ty += dyC;
-          }
-
-          const factor = d / pinch.lastDist;
-          if (Number.isFinite(factor) && Math.abs(factor - 1) > 0.001) zoomTo(scale * factor, c.x, c.y);
-          else apply();
-
-          pinch.lastDist = d;
-          pinch.lastCenter = c;
-        }
-      });
-
-      function endPointer(e) {
-        if (!isOpen) return;
-        pointers.delete(e.pointerId);
-        if (pointers.size === 1) {
-          const remaining = [...pointers.values()][0];
-          drag = { x: remaining.x, y: remaining.y, tx, ty };
-          pinch = null;
-        } else {
-          drag = null;
-          pinch = pointers.size === 2 ? pinch : null;
-        }
-
-        if (didDrag) {
-          suppressClick = true;
-          window.setTimeout(() => {
-            suppressClick = false;
-          }, 0);
-        }
-        didDrag = false;
-      }
-
-      overlayEl.addEventListener("pointerup", endPointer);
-      overlayEl.addEventListener("pointercancel", endPointer);
-    }
-
-    document.addEventListener("keydown", (e) => {
-      if (!isOpen) return;
-      if (e.key === "Escape") close();
-    });
-
-    return { open, close };
+  /** Resolves the current product from the `id` query param. */
+  function loadCurrentProduct() {
+    const id = getParam("id");
+    if (!id) return null;
+    return Storefront.getProductById(products, id) || null;
   }
 
-  function renderProductData(product) {
+  /*==================================================
+    PRODUCT RENDER
+  ==================================================*/
+
+  function renderNotFound() {
     const titleEl = qs("productTitle");
+    const descEl = qs("productDesc");
     const priceEl = qs("productPrice");
     const compareEl = qs("productCompare");
-    const descEl = qs("productDesc");
-    const catEl = qs("productCategory");
     const skuEl = qs("productSku");
     const stockEl = qs("productStock");
-    const highlightsEl = qs("productHighlights");
-    const specsEl = qs("productSpecs");
 
-    if (!product) return;
+    if (titleEl) titleEl.textContent = "المنتج غير موجود";
+    if (descEl) descEl.textContent = "تأكد من الرابط أو ارجع لصفحة المتجر.";
+    if (priceEl) priceEl.textContent = "";
+    if (compareEl) compareEl.textContent = "";
+    if (skuEl) skuEl.textContent = "-";
+    if (stockEl) stockEl.textContent = "-";
 
-    if (titleEl) titleEl.textContent = product.name;
-    if (catEl) catEl.textContent = product.category || "";
-    if (descEl) descEl.textContent = product.description || "";
+    const addBtn = qs("addToCartBtn");
+    if (addBtn) addBtn.disabled = true;
 
-    if (skuEl) skuEl.textContent = product.sku || product.id;
+    document.title = "منتج غير موجود | " + (config.name || "MOODY STORE");
 
-    if (stockEl) {
-      stockEl.classList.remove("stock-in", "stock-out", "stock-unknown");
-      if (product.stock == null) {
-        stockEl.textContent = "متاح";
-        stockEl.classList.add("stock-unknown");
-      } else if (product.stock > 0) {
-        stockEl.textContent = "متاح (" + String(product.stock) + ")";
-        stockEl.classList.add("stock-in");
+    const robotsEl = qs("metaRobots");
+    if (robotsEl) robotsEl.setAttribute("content", "noindex, follow");
+  }
+
+  function renderBreadcrumb(product) {
+    const crumbEl = qs("breadcrumbCategory");
+    if (crumbEl) crumbEl.textContent = product.category || "";
+  }
+
+  function renderCategory(product) {
+    const el = qs("productCategory");
+    if (el) el.textContent = product.category || "";
+  }
+
+  function renderTitle(product) {
+    const el = qs("productTitle");
+    if (el) el.textContent = product.name || "";
+    document.title = (product.name || "منتج") + " | " + (config.name || "MOODY STORE");
+  }
+
+  function renderPrice(product) {
+    const priceEl = qs("productPrice");
+    const compareEl = qs("productCompare");
+    if (priceEl) priceEl.textContent = formatter.format(product.price || 0);
+
+    const hasCompare = product.compareAt != null && Number.isFinite(product.compareAt) && product.compareAt > product.price;
+    if (compareEl) compareEl.textContent = hasCompare ? formatter.format(product.compareAt) : "";
+  }
+
+  /** SKU is variant-aware: a color/size can carry its own sku, otherwise
+   *  falls back to the product's sku/id (shared resolver in store-core.js). */
+  function renderSku(product) {
+    const el = qs("productSku");
+    if (el) el.textContent = Storefront.resolveVariantSku(product, state.selectedColorEntry, state.selectedSizeEntry);
+  }
+
+  /** Stock is variant-aware too: whichever color/size is currently
+   *  selected can carry its own stock number; falls back to the
+   *  product's overall stock when neither variant defines one. Called
+   *  on load AND every time the color/size selection changes, so
+   *  Available / Out of Stock / Only X left is always in sync. */
+  function renderStock(product) {
+    const el = qs("productStock");
+    if (!el) return;
+    el.classList.remove("stock-in", "stock-out", "stock-unknown");
+
+    const stock = Storefront.resolveVariantStock(product, state.selectedColorEntry, state.selectedSizeEntry);
+
+    if (stock == null) {
+      el.textContent = "متاح";
+      el.classList.add("stock-unknown");
+      return;
+    }
+    if (stock > 0) {
+      el.textContent = stock <= 5 ? "متبقي " + stock + " فقط" : "متاح (" + stock + ")";
+      el.classList.add("stock-in");
+    } else {
+      el.textContent = "غير متاح حاليًا";
+      el.classList.add("stock-out");
+    }
+  }
+
+  /** Re-runs stock + sku + add-to-cart/qty bounds for the CURRENT
+   *  color/size selection. Single entry point called after every
+   *  color or size chip click so nothing gets out of sync. */
+  function refreshVariantAvailability(product) {
+    renderStock(product);
+    renderSku(product);
+    const stock = Storefront.resolveVariantStock(product, state.selectedColorEntry, state.selectedSizeEntry);
+    const addBtn = qs("addToCartBtn");
+    const qtyInput = qs("qtyInput");
+    const outOfStock = stock != null && stock <= 0;
+    if (addBtn) {
+      addBtn.disabled = outOfStock;
+      addBtn.textContent = outOfStock ? "غير متاح" : "أضف للسلة";
+    }
+    if (qtyInput) {
+      const max = stock == null ? 99 : Math.max(0, Math.min(99, stock));
+      qtyInput.disabled = max <= 0;
+      if (Number(qtyInput.value) > max) qtyInput.value = String(Math.max(max <= 0 ? 0 : 1, max));
+      if (max <= 0) qtyInput.value = "0";
+    }
+  }
+
+  function renderDescription(product) {
+    const el = qs("productDesc");
+    if (el) el.textContent = product.description || "";
+  }
+
+  /** Renders the currently active tab's rich content into #productLongDescription. */
+  function renderTabContent(product, tab) {
+    const host = qs("productLongDescription");
+    if (!host) return;
+
+    if (tab === "specifications") {
+      const specs = Array.isArray(product.specs) ? product.specs : [];
+      if (!specs.length) {
+        host.innerHTML = '<p class="text-light">لا توجد مواصفات إضافية لهذا المنتج.</p>';
+        return;
+      }
+      host.innerHTML =
+        '<div class="specs">' +
+        specs
+          .map(
+            (s) =>
+              '<div class="spec-row"><span>' +
+              escapeHtml(s.label) +
+              "</span><strong>" +
+              escapeHtml(s.value) +
+              "</strong></div>"
+          )
+          .join("") +
+        "</div>";
+      return;
+    }
+
+    if (tab === "shipping") {
+      host.innerHTML =
+        '<p>القاهرة والجيزة: 2-3 أيام عمل. باقي المحافظات: 3-5 أيام عمل.</p>' +
+        '<p>يمكن استبدال المقاس أو المنتج خلال 14 يوم من الاستلام بشرط أن يكون بحالته الأصلية.</p>' +
+        '<p>تفاصيل الشحن والاسترجاع كاملة متاحة في صفحة <a href="shipping-returns.html" class="link-btn">الشحن والاسترجاع</a>.</p>';
+      return;
+    }
+
+    // Default: description tab.
+    const highlights = Array.isArray(product.highlights) ? product.highlights : [];
+    const highlightsHtml = highlights.length
+      ? '<ul class="bullets">' + highlights.map((h) => "<li>" + escapeHtml(h) + "</li>").join("") + "</ul>"
+      : "";
+    host.innerHTML = "<p>" + escapeHtml(product.description || "لا يوجد وصف تفصيلي.") + "</p>" + highlightsHtml;
+  }
+
+  /** Bundles all static product field renders together. */
+  function renderProductDetails(product) {
+    renderBreadcrumb(product);
+    renderCategory(product);
+    renderTitle(product);
+    renderPrice(product);
+    renderSku(product);
+    renderStock(product);
+    renderDescription(product);
+    renderTabContent(product, state.activeTab);
+  }
+
+  /*==================================================
+    DYNAMIC SEO
+    (meta description / canonical / OG / Twitter / JSON-LD,
+     driven by the currently loaded product)
+  ==================================================*/
+
+  /** Resolves any product image path to an absolute URL for OG/Twitter/schema. */
+  function absoluteImageUrl(src) {
+    const path = Storefront.normalizeImagePath ? Storefront.normalizeImagePath(src) : src;
+    const clean = String(path || Storefront.FALLBACK_IMAGE || "").trim();
+    if (/^https?:\/\//i.test(clean)) return clean;
+    return SITE_URL + clean.replace(/^\/+/, "");
+  }
+
+  /** Builds a short, single-line description safe for meta/OG/Twitter tags. */
+  function buildMetaDescription(product) {
+    const firstLine = String(product.description || "").split(/\r?\n/)[0].trim();
+    const base = firstLine || ("تسوق " + (product.name || "المنتج") + " الآن من " + (config.name || "MOODY STORE"));
+    return base.length > 160 ? base.slice(0, 157).trim() + "…" : base;
+  }
+
+  /** Updates document.title, meta/OG/Twitter tags, canonical link, and JSON-LD for `product`. */
+  function updateSEO(product) {
+    const siteName = config.name || "MOODY STORE";
+    const title = (product.name || "منتج") + " | " + siteName;
+    const description = buildMetaDescription(product);
+    const images = (Array.isArray(product.images) && product.images.length ? product.images : [Storefront.FALLBACK_IMAGE])
+      .map(absoluteImageUrl);
+    const image = images[0];
+    const url = SITE_URL + "product.html?id=" + encodeURIComponent(product.id);
+
+    document.title = title;
+
+    qs("metaDescription")?.setAttribute("content", description);
+    qs("metaRobots")?.setAttribute("content", "index, follow");
+    qs("canonicalLink")?.setAttribute("href", url);
+
+    qs("ogTitle")?.setAttribute("content", title);
+    qs("ogDescription")?.setAttribute("content", description);
+    qs("ogUrl")?.setAttribute("content", url);
+    qs("ogImage")?.setAttribute("content", image);
+
+    qs("twitterTitle")?.setAttribute("content", title);
+    qs("twitterDescription")?.setAttribute("content", description);
+    qs("twitterImage")?.setAttribute("content", image);
+
+    const productSchemaEl = qs("productSchema");
+    if (productSchemaEl) {
+      productSchemaEl.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": product.name || "",
+        "description": description,
+        "image": images,
+        "sku": product.sku || product.id || "",
+        "brand": { "@type": "Brand", "name": siteName },
+        "url": url,
+        "offers": {
+          "@type": "Offer",
+          "url": url,
+          "priceCurrency": config.currency || "EGP",
+          "price": Number(product.price) || 0,
+          "availability": Number(product.stock) > 0
+            ? "https://schema.org/InStock"
+            : "https://schema.org/OutOfStock"
+        }
+      });
+    }
+
+    const breadcrumbSchemaEl = qs("breadcrumbSchema");
+    if (breadcrumbSchemaEl) {
+      breadcrumbSchemaEl.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL },
+          { "@type": "ListItem", "position": 2, "name": "Shop", "item": SITE_URL + "shop.html" },
+          { "@type": "ListItem", "position": 3, "name": product.name || "Product", "item": url }
+        ]
+      });
+    }
+  }
+
+  /*==================================================
+    GALLERY
+  ==================================================*/
+
+  const gallery = {
+    sliderEl: null,
+    trackEl: null,
+    dotsEl: null,
+    thumbsEl: null,
+    prevBtn: null,
+    nextBtn: null
+  };
+
+  /** Builds the slider track + dots + thumbnails for the given image list. */
+  function renderGallery(images, alt) {
+    gallery.sliderEl = qs("productSlider");
+    gallery.trackEl = qs("sliderTrack");
+    gallery.dotsEl = qs("sliderDots");
+    gallery.thumbsEl = qs("thumbs");
+    gallery.prevBtn = qs("slidePrev");
+    gallery.nextBtn = qs("slideNext");
+
+    if (!gallery.trackEl) return;
+
+    // The whole page is dir="rtl", which flips the visual order of flex
+    // children (image 0 would render on the right instead of the left).
+    // Our slide math (translateX(-index * 100%)) assumes LTR order, so we
+    // force this specific container to LTR — purely in JS, no CSS edits.
+    gallery.trackEl.style.direction = "ltr";
+
+    const frag = document.createDocumentFragment();
+    images.forEach((src, idx) => {
+      const img = document.createElement("img");
+      img.alt = alt || "";
+      img.draggable = false;
+      img.loading = idx === 0 ? "eager" : "lazy";
+      img.decoding = "async";
+      if (idx === 0) img.fetchPriority = "high";
+      Storefront.setImage(img, src);
+      frag.appendChild(img);
+    });
+    gallery.trackEl.innerHTML = "";
+    gallery.trackEl.appendChild(frag);
+
+    renderDots(images.length);
+    renderThumbs(images, alt);
+    bindThumbClicks();
+    goToSlide(0, false);
+  }
+
+  function renderDots(count) {
+    if (!gallery.dotsEl) return;
+    gallery.dotsEl.innerHTML = "";
+    if (count <= 1 || count > 10) {
+      gallery.dotsEl.hidden = true;
+      return;
+    }
+    gallery.dotsEl.hidden = false;
+    for (let i = 0; i < count; i += 1) {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "dot";
+      dot.style.cssText = "width:8px;height:8px;border-radius:50%;border:none;background:rgba(255,255,255,.35);cursor:pointer;transition:.25s;";
+      dot.setAttribute("aria-label", "صورة " + (i + 1));
+      dot.addEventListener("click", () => goToSlide(i, true));
+      gallery.dotsEl.appendChild(dot);
+    }
+  }
+
+  function renderThumbs(images, alt) {
+    if (!gallery.thumbsEl) return;
+    gallery.thumbsEl.innerHTML = "";
+    if (images.length <= 1) {
+      gallery.thumbsEl.hidden = true;
+      return;
+    }
+    gallery.thumbsEl.hidden = false;
+    images.forEach((src, idx) => {
+      const img = document.createElement("img");
+      img.alt = (alt || "") + " thumbnail " + (idx + 1);
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.dataset.index = String(idx); // used by the delegated click handler below
+      img.style.cursor = "pointer";
+      Storefront.setImage(img, src);
+      gallery.thumbsEl.appendChild(img);
+    });
+  }
+
+  /**
+   * Delegated click handler for thumbnails.
+   * A single listener on the container (attached once) is far more reliable
+   * than per-image listeners: it survives re-renders and can't silently
+   * fail to bind if renderThumbs runs before the container is fully ready.
+   */
+  function bindThumbClicks() {
+    if (!gallery.thumbsEl || gallery.thumbsEl.dataset.wired === "true") return;
+    gallery.thumbsEl.dataset.wired = "true";
+    gallery.thumbsEl.addEventListener("click", (e) => {
+      const img = e.target.closest("img[data-index]");
+      if (!img) return;
+      goToSlide(Number(img.dataset.index), true);
+    });
+  }
+
+  /** Moves the slider to a given index, syncing dots + thumbs. */
+  function goToSlide(index, animate) {
+    const max = Math.max(0, state.images.length - 1);
+    state.galleryIndex = clamp(index, 0, max);
+
+    if (gallery.trackEl) {
+      gallery.trackEl.style.transition = animate ? "transform .45s ease" : "none";
+      gallery.trackEl.style.transform = `translate3d(${-state.galleryIndex * 100}%, 0, 0)`;
+    }
+
+    if (gallery.prevBtn) gallery.prevBtn.disabled = state.galleryIndex <= 0;
+    if (gallery.nextBtn) gallery.nextBtn.disabled = state.galleryIndex >= max;
+
+    if (gallery.dotsEl) {
+      qsa("button.dot", gallery.dotsEl).forEach((dot, i) => {
+        dot.style.background = i === state.galleryIndex ? "var(--primary, #5A1E2D)" : "rgba(255,255,255,.35)";
+      });
+    }
+
+    if (gallery.thumbsEl) {
+      qsa("img", gallery.thumbsEl).forEach((thumb, i) => {
+        thumb.classList.toggle("active", i === state.galleryIndex);
+      });
+    }
+  }
+
+  /** Wires slider navigation: buttons, keyboard, swipe/drag. */
+  function bindGallery() {
+    if (!gallery.sliderEl) return;
+
+    gallery.prevBtn?.addEventListener("click", () => goToSlide(state.galleryIndex - 1, true));
+    gallery.nextBtn?.addEventListener("click", () => goToSlide(state.galleryIndex + 1, true));
+
+    // Keyboard navigation (left/right arrows) when the slider is focused/hovered.
+    gallery.sliderEl.tabIndex = 0;
+    gallery.sliderEl.addEventListener("keydown", (e) => {
+      if (state.images.length <= 1) return;
+      if (e.key === "ArrowLeft") goToSlide(state.galleryIndex + 1, true); // RTL: left = next
+      if (e.key === "ArrowRight") goToSlide(state.galleryIndex - 1, true); // RTL: right = prev
+    });
+
+    // Swipe / drag support via Pointer Events.
+    let dragging = false;
+    let startX = 0;
+    let deltaX = 0;
+
+    gallery.sliderEl.addEventListener(
+      "pointerdown",
+      (e) => {
+        if (state.images.length <= 1) return;
+        if (e.target?.closest?.("button")) return;
+        dragging = true;
+        startX = e.clientX;
+        deltaX = 0;
+        gallery.sliderEl.setPointerCapture(e.pointerId);
+        if (gallery.trackEl) gallery.trackEl.style.transition = "none";
+      },
+      { passive: true }
+    );
+
+    gallery.sliderEl.addEventListener(
+      "pointermove",
+      (e) => {
+        if (!dragging || !gallery.trackEl) return;
+        deltaX = e.clientX - startX;
+        const percent = (deltaX / gallery.sliderEl.clientWidth) * 100;
+        gallery.trackEl.style.transform = `translate3d(${-state.galleryIndex * 100 + percent}%, 0, 0)`;
+      },
+      { passive: true }
+    );
+
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false;
+      const width = gallery.sliderEl.clientWidth || 1;
+      const threshold = width * 0.15;
+      if (Math.abs(deltaX) > threshold) {
+        goToSlide(state.galleryIndex + (deltaX < 0 ? 1 : -1), true);
       } else {
-        stockEl.textContent = "غير متاح";
-        stockEl.classList.add("stock-out");
+        goToSlide(state.galleryIndex, true);
       }
     }
 
-    if (highlightsEl) {
-      const list = Array.isArray(product.highlights) ? product.highlights : [];
-      highlightsEl.hidden = list.length === 0;
-      highlightsEl.innerHTML = "";
-      list.forEach((h) => {
-        const li = document.createElement("li");
-        li.textContent = String(h);
-        highlightsEl.appendChild(li);
-      });
-    }
+    gallery.sliderEl.addEventListener("pointerup", endDrag);
+    gallery.sliderEl.addEventListener("pointercancel", endDrag);
 
-    if (specsEl) {
-      const list = Array.isArray(product.specs) ? product.specs : [];
-      specsEl.hidden = list.length === 0;
-      specsEl.innerHTML = "";
-      list.forEach((it) => {
-        const row = document.createElement("div");
-        row.className = "spec-row";
-        const label = document.createElement("span");
-        label.textContent = String(it?.label || "");
-        const value = document.createElement("strong");
-        value.textContent = String(it?.value || "");
-        row.appendChild(label);
-        row.appendChild(value);
-        specsEl.appendChild(row);
-      });
-    }
-
-    if (compareEl) compareEl.hidden = true;
-    if (priceEl) priceEl.textContent = "";
+    // Re-align slide position on viewport resize (throttled via rAF).
+    window.addEventListener("resize", throttleRaf(() => goToSlide(state.galleryIndex, false)));
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
-    const config = Storefront.getConfig();
-    const products = Storefront.loadProducts();
-    const formatter = Storefront.moneyFormatter(config);
+  /*==================================================
+    ZOOM
+  ==================================================*/
 
-    const themeToggle = qs("themeToggle");
-    if (themeToggle) {
-      themeToggle.addEventListener("click", () => {
-        const current = document.documentElement.getAttribute("data-theme") || "light";
-        Storefront.setTheme(current === "dark" ? "light" : "dark");
-      });
+  const zoom = {
+    overlayEl: null,
+    imageEl: null,
+    lensEl: null,
+    previewEl: null
+  };
+
+  /** Opens the fullscreen zoom overlay showing the currently active slide. */
+  function openZoom() {
+    zoom.overlayEl = zoom.overlayEl || qs("zoomOverlay");
+    zoom.imageEl = zoom.imageEl || qs("zoomImage");
+    if (!zoom.overlayEl || !zoom.imageEl) return;
+
+    const src = state.images[state.galleryIndex] || state.images[0];
+    Storefront.setImage(zoom.imageEl, src);
+    zoom.imageEl.alt = state.product?.name || "";
+    zoom.overlayEl.hidden = false;
+    zoom.overlayEl.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeZoom() {
+    if (!zoom.overlayEl) return;
+    zoom.overlayEl.hidden = true;
+    zoom.overlayEl.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  /** Creates a lightweight hover-magnifier lens over the gallery (desktop, fine pointer only). */
+  function bindHoverZoom() {
+    const canHover = typeof window.matchMedia === "function" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!canHover || !gallery.sliderEl) return;
+
+    zoom.previewEl = document.createElement("div");
+    zoom.previewEl.style.cssText =
+      "position:fixed;width:380px;height:440px;pointer-events:none;z-index:5000;" +
+      "border-radius:18px;background-repeat:no-repeat;background-color:#0f1012;" +
+      "box-shadow:0 25px 60px rgba(0,0,0,.4);opacity:0;transition:opacity .15s ease;";
+    document.body.appendChild(zoom.previewEl);
+
+    function place(clientX, clientY) {
+      const margin = 20;
+      let left = clientX + margin;
+      let top = clamp(clientY - 220, 12, window.innerHeight - 452);
+      if (left + 380 > window.innerWidth - 12) left = clientX - 380 - margin;
+      zoom.previewEl.style.left = left + "px";
+      zoom.previewEl.style.top = top + "px";
     }
 
-    const zoom = createZoomOverlay(qs("zoomOverlay"), qs("zoomImage"));
+    const updatePreview = throttleRaf((e) => {
+      const img = gallery.trackEl?.children?.[state.galleryIndex];
+      if (!img) return;
+      const rect = gallery.sliderEl.getBoundingClientRect();
+      const x = clamp(e.clientX - rect.left, 0, rect.width);
+      const y = clamp(e.clientY - rect.top, 0, rect.height);
+      const percentX = (x / rect.width) * 100;
+      const percentY = (y / rect.height) * 100;
 
-    const id = getParam("id");
-    const product = id ? Storefront.getProductById(products, id) : null;
+      zoom.previewEl.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
+      zoom.previewEl.style.backgroundSize = "220%";
+      zoom.previewEl.style.backgroundPosition = `${percentX}% ${percentY}%`;
+      place(e.clientX, e.clientY);
+    });
 
-    const priceEl = qs("productPrice");
-    const compareEl = qs("productCompare");
+    gallery.sliderEl.addEventListener("pointerenter", (e) => {
+      if (e.pointerType !== "mouse") return;
+      zoom.previewEl.style.opacity = "1";
+      updatePreview(e);
+    });
+    gallery.sliderEl.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      updatePreview(e);
+    });
+    gallery.sliderEl.addEventListener("pointerleave", () => {
+      zoom.previewEl.style.opacity = "0";
+    });
+  }
 
-    const qtyInput = qs("qtyInput");
-    const addBtn = qs("addToCartBtn");
+  function bindZoom() {
+    const zoomBtn = qs("zoomBtn");
+    const zoomClose = qs("zoomClose");
+    const overlay = qs("zoomOverlay");
 
-    const sliderEl = qs("productSlider");
-    const trackEl = qs("sliderTrack");
-    const dotsEl = qs("sliderDots");
-    const prevBtn = qs("slidePrev");
-    const nextBtn = qs("slideNext");
-    const thumbsEl = qs("thumbs");
-    const zoomPreviewEl = qs("zoomPreview");
+    zoomBtn?.addEventListener("click", openZoom);
+    zoomClose?.addEventListener("click", closeZoom);
+    overlay?.addEventListener("click", (e) => {
+      if (e.target === overlay) closeZoom();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeZoom();
+    });
 
-    const cartUI = wireCartDrawer(products, config, formatter);
-    window.addEventListener("storefront:accountchange", () => cartUI?.renderCart?.());
+    bindHoverZoom();
+  }
 
-    if (!product) {
-      const titleEl = qs("productTitle");
-      const descEl = qs("productDesc");
-      if (titleEl) titleEl.textContent = "المنتج غير موجود";
-      if (descEl) descEl.textContent = "تأكد من الرابط أو ارجع للمتجر.";
-      if (priceEl) priceEl.textContent = "";
-      if (compareEl) compareEl.hidden = true;
-      cartUI?.renderCart?.();
+  /*==================================================
+    PRODUCT OPTIONS (SIZE / COLOR)
+  ==================================================*/
+
+  /*==================================================
+    VARIANTS (SIZE / COLOR) — DATA NORMALIZATION
+    Products may still carry the old plain-string arrays
+    (sizes: ["S","M"], colors: ["Black"]) or the new object format
+    (sizes: [{name,available}], colors: [{name,hex,available,images}]).
+    Everything below normalizes to the new shape once, so the rest of
+    the file never has to branch on which format a given product uses.
+  ==================================================*/
+
+  /* Both normalizeSizes/normalizeColors delegate to the shared variant
+     system in store-core.js (Storefront.normalizeVariantColors /
+     normalizeVariantSizes) — the exact same function the quick-add
+     modal (store.js) uses. No second implementation. */
+  function normalizeSizes(product) {
+    return Storefront.normalizeVariantSizes(product);
+  }
+
+  function normalizeColors(product) {
+    return Storefront.normalizeVariantColors(product);
+  }
+
+  /** Resolves the correct gallery image list for the given color (shared
+   *  resolver in store-core.js: the color's own images if it has any,
+   *  otherwise the product's default gallery), and re-renders the
+   *  gallery whenever the image list actually changes. `force` bypasses
+   *  the no-op check — used for hover previews so the gallery always
+   *  snaps to the hovered color even if it briefly matches the current
+   *  list by coincidence. */
+  function applyColorGallery(product, colorEntry, force) {
+    const nextImages = Storefront.resolveVariantImages(product, colorEntry);
+
+    const current = state.images || [];
+    const same = !force && current.length === nextImages.length && current.every((src, i) => src === nextImages[i]);
+    if (same) return;
+
+    state.images = nextImages;
+    renderGallery(state.images, product.name);
+  }
+
+  /** Renders size chips if the product defines a `sizes` array; hides the group otherwise. */
+  function renderSizes(product) {
+    const host = qs("sizeOptions");
+    const group = host?.closest(".option-group");
+    const sizes = normalizeSizes(product);
+
+    if (!host) return;
+    host.innerHTML = "";
+
+    if (!sizes.length) {
+      if (group) group.hidden = true;
+      state.selectedSize = null;
+      return;
+    }
+
+    if (group) group.hidden = false;
+    state.selectedSize = null;
+    state.selectedSizeEntry = null;
+    sizes.forEach((size) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = size.name;
+      btn.dataset.size = size.name;
+      if (!size.available) {
+        btn.classList.add("is-unavailable");
+        btn.disabled = true;
+        btn.setAttribute("aria-disabled", "true");
+        btn.title = size.name + " — غير متاح";
+      } else if (!state.selectedSize) {
+        // Auto-select the first AVAILABLE size, never an unavailable one.
+        btn.classList.add("active");
+        state.selectedSize = size.name;
+        state.selectedSizeEntry = size;
+      }
+      host.appendChild(btn);
+    });
+  }
+
+  /** Renders color swatches if the product defines a `colors` array; hides the group otherwise. */
+  function renderColors(product) {
+    const host = qs("colorOptions");
+    const group = host?.closest(".option-group");
+    const colors = normalizeColors(product);
+
+    if (!host) return;
+    host.innerHTML = "";
+
+    if (!colors.length) {
+      if (group) group.hidden = true;
+      state.selectedColor = null;
+      return;
+    }
+
+    if (group) group.hidden = false;
+    state.selectedColor = null;
+    state.selectedColorEntry = null;
+    colors.forEach((color) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.title = color.name;
+      btn.dataset.color = color.name;
+      btn.style.background = color.hex;
+      if (!color.available) {
+        btn.classList.add("is-unavailable");
+        btn.disabled = true;
+        btn.setAttribute("aria-disabled", "true");
+        btn.title = color.name + " — غير متاح";
+      } else if (!state.selectedColor) {
+        // Auto-select the first AVAILABLE color, never an unavailable one.
+        btn.classList.add("active");
+        state.selectedColor = color.name;
+        state.selectedColorEntry = color;
+      }
+      host.appendChild(btn);
+    });
+
+    // If the initially-selected color ships its own photos, swap the
+    // gallery to them right away; otherwise the default gallery stands.
+    if (state.selectedColorEntry) applyColorGallery(product, state.selectedColorEntry);
+  }
+
+  /** Delegated click + hover handling for size/color option groups.
+   *  Click = permanent selection (updates state + gallery + stock/sku).
+   *  Hover/focus on a color chip = temporary gallery preview only,
+   *  reverting to the actually-selected color on mouseleave/blur. */
+  function bindOptionGroups(product) {
+    const sizeHost = qs("sizeOptions");
+    const colorHost = qs("colorOptions");
+
+    sizeHost?.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-size]");
+      if (!btn || btn.disabled || btn.classList.contains("is-unavailable")) return;
+      qsa("button", sizeHost).forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.selectedSize = btn.dataset.size;
+      state.selectedSizeEntry = normalizeSizes(product).find((s) => s.name === btn.dataset.size) || null;
+      refreshVariantAvailability(product);
+    });
+
+    colorHost?.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-color]");
+      if (!btn || btn.disabled || btn.classList.contains("is-unavailable")) return;
+      qsa("button", colorHost).forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.selectedColor = btn.dataset.color;
+
+      const entry = normalizeColors(product).find((c) => c.name === btn.dataset.color);
+      state.selectedColorEntry = entry || null;
+      if (entry) applyColorGallery(product, entry, true);
+      refreshVariantAvailability(product);
+    });
+
+    // Hover / keyboard-focus preview: swap the gallery to the hovered
+    // color's photos without touching state.selectedColor. Reverts to
+    // whichever color is actually selected once the pointer/focus leaves.
+    colorHost?.addEventListener(
+      "mouseover",
+      (e) => {
+        const btn = e.target.closest("button[data-color]");
+        if (!btn || btn.disabled || btn.classList.contains("is-unavailable")) return;
+        const entry = normalizeColors(product).find((c) => c.name === btn.dataset.color);
+        if (entry) applyColorGallery(product, entry, true);
+      },
+      true
+    );
+    colorHost?.addEventListener("mouseleave", () => {
+      if (state.selectedColorEntry) applyColorGallery(product, state.selectedColorEntry, true);
+    });
+    colorHost?.addEventListener(
+      "focusin",
+      (e) => {
+        const btn = e.target.closest("button[data-color]");
+        if (!btn || btn.disabled || btn.classList.contains("is-unavailable")) return;
+        const entry = normalizeColors(product).find((c) => c.name === btn.dataset.color);
+        if (entry) applyColorGallery(product, entry, true);
+      }
+    );
+    colorHost?.addEventListener("focusout", () => {
+      if (state.selectedColorEntry) applyColorGallery(product, state.selectedColorEntry, true);
+    });
+  }
+
+  /*==================================================
+    QUANTITY
+  ==================================================*/
+
+  /** Max purchasable qty for whatever color/size is CURRENTLY selected
+   *  (falls back to the product's overall stock when neither variant
+   *  defines its own). Recomputed on every call, never cached, so it
+   *  stays correct as the person switches color/size. */
+  function currentMaxQty(product) {
+    const stock = Storefront.resolveVariantStock(product, state.selectedColorEntry, state.selectedSizeEntry);
+    if (stock == null) return 99;
+    return Math.max(0, Math.min(99, stock));
+  }
+
+  function bindQuantity(product) {
+    const input = qs("qtyInput");
+    const minus = qs("qtyMinus");
+    const plus = qs("qtyPlus");
+    if (!input) return;
+
+    const max = currentMaxQty(product);
+    input.min = "1";
+    input.value = max <= 0 ? "0" : "1";
+    input.disabled = max <= 0;
+
+    function setQty(next) {
+      const liveMax = currentMaxQty(product);
+      input.value = String(clamp(next, liveMax <= 0 ? 0 : 1, Math.max(liveMax, 0)));
+    }
+
+    minus?.addEventListener("click", () => setQty(Number(input.value) - 1));
+    plus?.addEventListener("click", () => setQty(Number(input.value) + 1));
+    input.addEventListener("change", () => setQty(Number(input.value)));
+  }
+
+  /*==================================================
+    CART
+  ==================================================*/
+
+  const cartUi = {
+    overlayEl: null,
+    drawerEl: null,
+    itemsEl: null,
+    totalEl: null,
+    countEl: null
+  };
+
+  /** Renders the cart drawer contents from Storefront cart state. */
+  function renderCartDrawer() {
+    cartUi.itemsEl = cartUi.itemsEl || qs("cartItems");
+    cartUi.totalEl = cartUi.totalEl || qs("cartTotal");
+    cartUi.countEl = cartUi.countEl || qs("cartCount");
+
+    const cart = Storefront.cartLoad();
+    const count = Storefront.cartCount(cart);
+    if (cartUi.countEl) cartUi.countEl.textContent = String(count);
+
+    const subtotal = Storefront.cartSubtotal(products, cart);
+    if (cartUi.totalEl) cartUi.totalEl.textContent = formatter.format(subtotal);
+
+    if (!cartUi.itemsEl) return;
+    cartUi.itemsEl.innerHTML = "";
+
+    if (!cart.items.length) {
+      cartUi.itemsEl.innerHTML =
+        '<div class="empty-state"><p class="empty-title">السلة فاضية.</p>' +
+        '<p class="empty-subtitle">اختار منتج واضفه للسلة.</p></div>';
       Storefront.hydrateIcons();
       return;
     }
 
-    document.title = product.name + " | " + (config.name || "متجر");
-
-    const images = Array.isArray(product.images) && product.images.length ? product.images : ["assets/images/product-01.svg"];
-
-    const thumbs = createThumbs(thumbsEl, images, (idx) => slider.setIndex(idx));
-    const previewZoom = createPreviewZoom({ sliderEl, previewEl: zoomPreviewEl });
-    const slider = createSlider({
-      sliderEl,
-      trackEl,
-      dotsEl,
-      prevBtn,
-      nextBtn,
-      images,
-      alt: product.name,
-      onOpen: (src, altText) => {
-        previewZoom.hide();
-        zoom.open(src, altText);
-      },
-      onChange: (i) => thumbs.setActive(i)
+    const frag = document.createDocumentFragment();
+    cart.items.forEach((item) => {
+      const p = Storefront.getProductById(products, item.id);
+      if (!p) return;
+      frag.appendChild(buildCartRow(p, item));
     });
-    thumbs.setActive(slider.getIndex());
+    cartUi.itemsEl.appendChild(frag);
+    Storefront.hydrateIcons();
+  }
 
-    renderProductData(product);
+  function buildCartRow(product, item) {
+    const qty = item.qty;
+    const row = document.createElement("div");
+    row.className = "cart-item";
 
-    if (priceEl) priceEl.textContent = formatter.format(product.price || 0);
-    if (
-      compareEl &&
-      product.compareAt != null &&
-      Number.isFinite(product.compareAt) &&
-      product.compareAt > product.price
-    ) {
-      compareEl.hidden = false;
-      compareEl.textContent = formatter.format(product.compareAt);
-    } else if (compareEl) {
-      compareEl.hidden = true;
+    const thumb = document.createElement("a");
+    thumb.className = "thumb";
+    thumb.href = "product.html?id=" + encodeURIComponent(product.id);
+    const img = document.createElement("img");
+    img.alt = product.name;
+    img.loading = "lazy";
+    // Variant-aware: show the exact color's cover image, not just the
+    // product's default photo, so two rows for the same product in
+    // different colors are visually distinguishable at a glance.
+    Storefront.setImage(img, item.coverImage || product.images?.[0]);
+    thumb.appendChild(img);
+
+    const meta = document.createElement("div");
+    meta.className = "cart-meta";
+
+    const titleRow = document.createElement("div");
+    titleRow.className = "cart-title";
+    const link = document.createElement("a");
+    link.href = "product.html?id=" + encodeURIComponent(product.id);
+    link.textContent = product.name;
+    const price = document.createElement("span");
+    price.className = "text-muted";
+    price.textContent = formatter.format(product.price || 0);
+    titleRow.append(link, price);
+
+    const variantParts = [];
+    if (item.color) variantParts.push("اللون: " + item.color);
+    if (item.size) variantParts.push("المقاس: " + item.size);
+    let variantEl = null;
+    if (variantParts.length) {
+      variantEl = document.createElement("div");
+      variantEl.className = "cart-item-variant text-muted";
+      variantEl.textContent = variantParts.join(" • ");
     }
 
-    if (addBtn) {
-      addBtn.addEventListener("click", () => {
-        const qty = Storefront.clampInt(qtyInput?.value ?? 1, 1, 99);
-        Storefront.cartAdd(product.id, qty);
-        cartUI?.renderCart?.();
-        Storefront.toast("تمت الإضافة", product.name);
+    const qtyRow = document.createElement("div");
+    qtyRow.className = "qty-row";
+    const stepper = document.createElement("div");
+    stepper.className = "stepper";
+
+    const minus = document.createElement("button");
+    minus.type = "button";
+    minus.textContent = "-";
+    const qtyInput = document.createElement("input");
+    qtyInput.type = "number";
+    qtyInput.min = "1";
+    qtyInput.max = "99";
+    qtyInput.value = String(qty);
+    const plus = document.createElement("button");
+    plus.type = "button";
+    plus.textContent = "+";
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "btn btn-ghost";
+    remove.textContent = "حذف";
+
+    // Variant-aware: only touches this exact color+size row.
+    function setQty(next) {
+      const variant = { color: item.color || null, size: item.size || null };
+      if (typeof Storefront.cartSetQtyVariant === "function") {
+        Storefront.cartSetQtyVariant(product.id, next, variant);
+      } else {
+        Storefront.cartSetQty(product.id, next);
+      }
+      renderCartDrawer();
+    }
+
+    minus.addEventListener("click", () => setQty(Number(qtyInput.value) - 1));
+    plus.addEventListener("click", () => setQty(Number(qtyInput.value) + 1));
+    qtyInput.addEventListener("change", () => setQty(Number(qtyInput.value)));
+    remove.addEventListener("click", () => setQty(0));
+
+    stepper.append(minus, qtyInput, plus);
+
+    const lineTotal = document.createElement("strong");
+    lineTotal.textContent = formatter.format((product.price || 0) * qty);
+
+    qtyRow.append(stepper, lineTotal);
+    meta.append(titleRow);
+    if (variantEl) meta.appendChild(variantEl);
+    meta.append(qtyRow, remove);
+    row.append(thumb, meta);
+    return row;
+  }
+
+  function setCartDrawerOpen(isOpen) {
+    cartUi.overlayEl = cartUi.overlayEl || qs("drawerOverlay");
+    cartUi.drawerEl = cartUi.drawerEl || qs("cartDrawer");
+    if (!cartUi.overlayEl || !cartUi.drawerEl) return;
+
+    cartUi.overlayEl.hidden = !isOpen;
+    cartUi.drawerEl.classList.toggle("active", isOpen);
+    cartUi.overlayEl.classList.toggle("active", isOpen);
+    cartUi.drawerEl.setAttribute("aria-hidden", isOpen ? "false" : "true");
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    if (isOpen) renderCartDrawer();
+  }
+
+  function bindCartDrawer() {
+    qs("cartOpen")?.addEventListener("click", () => setCartDrawerOpen(true));
+    qs("cartClose")?.addEventListener("click", () => setCartDrawerOpen(false));
+    qs("drawerOverlay")?.addEventListener("click", () => setCartDrawerOpen(false));
+    qs("cartClear")?.addEventListener("click", () => {
+      Storefront.cartClear();
+      renderCartDrawer();
+      notify(config.name || "تم", "اتمسحت السلة");
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setCartDrawerOpen(false);
+    });
+    window.addEventListener("storefront:accountchange", renderCartDrawer);
+  }
+
+  /** Validates required option selections (size/color) before add-to-cart. */
+  function validateSelection(product) {
+    const sizeGroup = qs("sizeOptions")?.closest(".option-group");
+    const colorGroup = qs("colorOptions")?.closest(".option-group");
+
+    if (sizeGroup && !sizeGroup.hidden && normalizeSizes(product).length && !state.selectedSize) {
+      notify("اختار المقاس", "لازم تحدد المقاس الأول");
+      return false;
+    }
+    if (colorGroup && !colorGroup.hidden && normalizeColors(product).length && !state.selectedColor) {
+      notify("اختار اللون", "لازم تحدد اللون الأول");
+      return false;
+    }
+    return true;
+  }
+
+  /** Reads quantity + note inputs and adds the current product to the cart.
+   *  Sends the FULL resolved variant payload (cover image, gallery, sku)
+   *  so the cart/checkout never lose track of which color/size was
+   *  actually chosen — this was previously stripped down to just
+   *  {color, size}, which is why the checkout summary and cart drawer
+   *  used to fall back to the product's default photo. */
+  function addCurrentProductToCart(product) {
+    if (!product) return false;
+    const stock = Storefront.resolveVariantStock(product, state.selectedColorEntry, state.selectedSizeEntry);
+    if (stock != null && stock <= 0) {
+      notify("غير متاح", "المقاس/اللون ده غير متوفر حاليًا");
+      return false;
+    }
+    if (!validateSelection(product)) return false;
+
+    const qtyInput = qs("qtyInput");
+    const qty = Storefront.clampInt(qtyInput?.value ?? 1, 1, currentMaxQty(product) || 1);
+
+    const variant = {
+      color: state.selectedColor || null,
+      size: state.selectedSize || null,
+      coverImage: Storefront.resolveVariantCover(product, state.selectedColorEntry),
+      images: Storefront.resolveVariantImages(product, state.selectedColorEntry),
+      price: product.price,
+      name: product.name,
+      sku: Storefront.resolveVariantSku(product, state.selectedColorEntry, state.selectedSizeEntry)
+    };
+    if (typeof Storefront.cartAddVariant === "function") {
+      Storefront.cartAddVariant(product.id, qty, variant);
+    } else {
+      Storefront.cartAdd(product.id, qty);
+    }
+    renderCartDrawer();
+    notify("تمت الإضافة", product.name);
+    return true;
+  }
+
+  function bindAddToCart(product) {
+    const addBtn = qs("addToCartBtn");
+    if (!addBtn) return;
+
+    if (product.stock != null && product.stock <= 0) {
+      addBtn.disabled = true;
+      addBtn.textContent = "غير متاح";
+    }
+
+    addBtn.addEventListener("click", () => {
+      const wasEmpty = addBtn.disabled;
+      if (wasEmpty) return;
+      addBtn.classList.add("pulse");
+      window.setTimeout(() => addBtn.classList.remove("pulse"), 300);
+      addCurrentProductToCart(product);
+    });
+  }
+
+  /** "Buy Now" adds the item to the cart, then navigates straight to checkout. */
+  function bindBuyNow(product) {
+    const buyLink = qsa(".action-buttons a.btn").find((a) => a.getAttribute("href") === "checkout.html");
+    if (!buyLink) return;
+
+    buyLink.addEventListener("click", (e) => {
+      if (product.stock != null && product.stock <= 0) {
+        e.preventDefault();
+        notify("غير متاح", "المنتج غير متوفر حاليًا");
+        return;
+      }
+      if (!validateSelection(product)) {
+        e.preventDefault();
+        return;
+      }
+      addCurrentProductToCart(product);
+      // Let navigation proceed naturally to checkout.html.
+    });
+  }
+
+  /*==================================================
+    WISHLIST
+  ==================================================*/
+
+  /** Binds the hero wishlist heart button (top-end of the gallery).
+   *  Uses Storefront's real wishlist store (same one the shop/wishlist
+   *  pages use) so state is correctly per-account and synced live. */
+  function bindWishlist(product) {
+    const btn = qs("wishlistBtn");
+    if (!btn) return;
+
+    function paint() {
+      const saved = Storefront.wishlistHas(product.id);
+      btn.classList.toggle("is-saved", saved);
+      btn.setAttribute("aria-label", saved ? "إزالة من المفضلة" : "أضف للمفضلة");
+    }
+
+    paint();
+
+    btn.addEventListener("click", () => {
+      btn.classList.add("pc-pulse");
+      window.setTimeout(() => btn.classList.remove("pc-pulse"), 320);
+      const added = Storefront.wishlistToggle(product.id);
+      paint();
+      notify(added ? "أُضيف للمفضلة" : "اتشال من المفضلة", product.name);
+    });
+
+    // Keep in sync if the wishlist changes elsewhere (another tab, or the
+    // similar/recently-viewed cards on this same page).
+    window.addEventListener("storefront:change", (e) => {
+      if (e.detail?.kind !== "wishlist") return;
+      paint();
+    });
+  }
+
+  /*==================================================
+    REVIEWS
+  ==================================================*/
+
+  /** Builds the review summary/breakdown/list model from REAL, approved reviews only. */
+  function buildReviewModel(product) {
+    const all = typeof Storefront.reviewsLoad === "function" ? Storefront.reviewsLoad() : [];
+    const approved = all.filter((r) => r.productId === product.id && r.status === "approved");
+
+    const count = approved.length;
+    const average = count ? approved.reduce((sum, r) => sum + (r.rating || 0), 0) / count : 0;
+
+    // Rating breakdown 5..1 stars, computed from real approved reviews.
+    const breakdown = [5, 4, 3, 2, 1].map((stars) => approved.filter((r) => Math.round(r.rating) === stars).length);
+
+    const reviews = approved
+      .slice()
+      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+      .map((r) => ({
+        name: r.customerName || "عميل",
+        stars: clamp(r.rating, 1, 5),
+        text: r.text || "",
+        createdAt: r.createdAt
+      }));
+
+    return { count, average, breakdown, reviews };
+  }
+
+  function daysAgoLabel(iso) {
+    const created = new Date(iso).getTime();
+    if (!Number.isFinite(created)) return "";
+    const days = Math.max(0, Math.floor((Date.now() - created) / (24 * 60 * 60 * 1000)));
+    if (days === 0) return "اليوم";
+    if (days === 1) return "منذ يوم";
+    return "منذ " + days + " يوم";
+  }
+
+  function starString(n) {
+    const full = clamp(Math.round(n), 0, 5);
+    return "★".repeat(full) + "☆".repeat(5 - full);
+  }
+
+  function renderRatingSummary(model) {
+    const avgEl = qs("reviewAverage");
+    const starsEl = qs("reviewAverageStars");
+    const countEl = qs("reviewCount");
+    if (avgEl) avgEl.textContent = model.count ? model.average.toFixed(1) : "0.0";
+    if (starsEl) starsEl.textContent = starString(model.average);
+    if (countEl) countEl.textContent = model.count + " تقييم";
+  }
+
+  function renderRatingBreakdown(model) {
+    const host = qs("ratingBreakdown");
+    if (!host) return;
+    host.innerHTML = "";
+
+    const total = Math.max(1, model.count);
+    model.breakdown.forEach((num, idx) => {
+      const stars = 5 - idx;
+      const percent = Math.round((num / total) * 100);
+
+      const row = document.createElement("div");
+      row.className = "rating-bar";
+      row.innerHTML =
+        "<span>" +
+        stars +
+        ' نجوم</span><div class="rating-bar-track"><div class="rating-bar-fill" style="width:' +
+        percent +
+        '%"></div></div><span>' +
+        num +
+        "</span>";
+      host.appendChild(row);
+    });
+  }
+
+  function renderReviewsList(model) {
+    const host = qs("reviewsList");
+    if (!host) return;
+    host.innerHTML = "";
+
+    if (!model.reviews.length) {
+      const empty = document.createElement("p");
+      empty.className = "muted";
+      empty.textContent = "لسه مفيش تقييمات على المنتج ده. كن أول من يقيّم.";
+      host.appendChild(empty);
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    model.reviews.forEach((review) => {
+      const card = document.createElement("article");
+      card.className = "review-card fade-up";
+
+      const header = document.createElement("div");
+      header.className = "review-header";
+
+      const user = document.createElement("div");
+      user.className = "review-user";
+      const avatar = document.createElement("span");
+      avatar.className = "review-avatar";
+      avatar.textContent = review.name.charAt(0);
+      const nameWrap = document.createElement("div");
+      nameWrap.innerHTML =
+        "<strong>" + escapeHtml(review.name) + '</strong><br><span class="text-muted">' + daysAgoLabel(review.createdAt) + "</span>";
+      user.append(avatar, nameWrap);
+
+      const stars = document.createElement("span");
+      stars.className = "rating-stars";
+      stars.textContent = starString(review.stars);
+
+      header.append(user, stars);
+
+      const text = document.createElement("p");
+      text.className = "review-text";
+      text.textContent = review.text;
+
+      card.append(header, text);
+      frag.appendChild(card);
+    });
+    host.appendChild(frag);
+
+    // Trigger fade-up animation on the next frame.
+    window.requestAnimationFrame(() => {
+      qsa(".review-card", host).forEach((el) => el.classList.add("show"));
+    });
+  }
+
+  function renderReviews(product) {
+    const section = qs("productReviewsSection");
+    if (!section) return;
+    const model = buildReviewModel(product);
+    renderRatingSummary(model);
+    renderRatingBreakdown(model);
+    renderReviewsList(model);
+  }
+
+  /*==================================================
+    WRITE A REVIEW
+  ==================================================*/
+
+  function setReviewFormMsg(text, kind) {
+    const el = qs("reviewFormMsg");
+    if (!el) return;
+    el.hidden = !text;
+    el.textContent = text || "";
+    el.classList.remove("is-error", "is-success");
+    if (kind) el.classList.add(kind === "error" ? "is-error" : "is-success");
+  }
+
+  function bindReviewForm(product) {
+    const form = qs("reviewForm");
+    if (!form || typeof Storefront.reviewUpsert !== "function") return;
+
+    const starsHost = qs("reviewFormStars");
+    const nameInput = qs("reviewFormName");
+    const textInput = qs("reviewFormText");
+    const submitBtn = qs("reviewFormSubmit");
+
+    let selectedRating = 0;
+
+    function paintStars() {
+      qsa(".review-star-btn", starsHost).forEach((btn) => {
+        const value = Number(btn.dataset.value);
+        const on = value <= selectedRating;
+        btn.classList.toggle("active", on);
+        btn.textContent = on ? "★" : "☆";
       });
     }
 
-    cartUI?.renderCart?.();
+    starsHost?.addEventListener("click", (e) => {
+      const btn = e.target.closest(".review-star-btn");
+      if (!btn) return;
+      selectedRating = Number(btn.dataset.value);
+      paintStars();
+    });
+
+    const account = typeof Storefront.getAccount === "function" ? Storefront.getAccount() : null;
+    if (account?.name && nameInput) nameInput.value = account.name;
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const name = String(nameInput?.value || "").trim();
+      const text = String(textInput?.value || "").trim();
+
+      if (!name) {
+        setReviewFormMsg("اكتب اسمك الأول.", "error");
+        nameInput?.focus();
+        return;
+      }
+      if (!selectedRating) {
+        setReviewFormMsg("اختار تقييم من 1 لـ 5 نجوم.", "error");
+        return;
+      }
+      if (!text || text.length < 3) {
+        setReviewFormMsg("اكتب تعليق قصير عن المنتج.", "error");
+        textInput?.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+
+      Storefront.reviewUpsert({
+        productId: product.id,
+        customerName: name,
+        rating: selectedRating,
+        text,
+        status: "pending"
+      });
+
+      setReviewFormMsg("تم إرسال تقييمك، هيظهر بعد مراجعته من الإدارة. شكرًا ليك.", "success");
+      notify("تم إرسال التقييم", "شكرًا لمشاركة رأيك");
+
+      form.reset();
+      if (account?.name && nameInput) nameInput.value = account.name;
+      selectedRating = 0;
+      paintStars();
+      submitBtn.disabled = false;
+    });
+
+    paintStars();
+  }
+
+  /** Reviews are approved from the Admin Reviews page — re-render live when that happens. */
+  function bindReviewsLiveUpdate(product) {
+    window.addEventListener("storefront:change", (e) => {
+      if (e.detail?.kind === "reviews") renderReviews(product);
+    });
+  }
+
+  /*==================================================
+    SIMILAR PRODUCTS
+  ==================================================*/
+
+  /** Quick-adds a similar/recent product straight to the cart (qty 1). */
+  function quickAddToCart(id) {
+    const p = Storefront.getProductById(products, id);
+    if (!p) return;
+    Storefront.cartAdd(id, 1);
+    renderCartDrawer();
+    notify("تمت الإضافة", p.name);
+  }
+
+  /** Builds a compact card for similar/recent product grids — same shared
+   *  ProductCard component used on the shop grid, just in "compact" size. */
+  function buildMiniCard(product) {
+    return Storefront.buildProductCard(product, formatter, {
+      variant: "compact",
+      onAddToCart: quickAddToCart
+    });
+  }
+
+  function renderSimilarProducts(product) {
+    const section = qs("similarSection");
+    const host = qs("similarProducts");
+    if (!section || !host) return;
+
+    const similar = products.filter((p) => p.id !== product.id && p.category === product.category).slice(0, 8);
+
+    if (!similar.length) {
+      section.hidden = true;
+      return;
+    }
+
+    section.hidden = false;
+    host.innerHTML = "";
+    const frag = document.createDocumentFragment();
+    similar.forEach((p) => frag.appendChild(buildMiniCard(p)));
+    host.appendChild(frag);
+  }
+
+  /*==================================================
+    RECENTLY VIEWED
+  ==================================================*/
+
+  function loadRecentIds() {
+    const raw = Storefront.loadFromStorage(RECENT_KEY);
+    const parsed = raw ? Storefront.safeJsonParse(raw, []) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  }
+
+  /** Persists the current product id at the front of the recently-viewed list. */
+  function saveRecentlyViewed(id) {
+    const list = loadRecentIds().filter((existing) => existing !== id);
+    list.unshift(id);
+    Storefront.saveToStorage(RECENT_KEY, JSON.stringify(list.slice(0, RECENT_LIMIT)));
+  }
+
+  function renderRecentlyViewed(currentProduct) {
+    const section = qs("recentSection");
+    const host = qs("recentProducts");
+    if (!section || !host) return;
+
+    const ids = loadRecentIds().filter((id) => id !== currentProduct.id);
+    const recent = ids.map((id) => Storefront.getProductById(products, id)).filter(Boolean).slice(0, 8);
+
+    if (!recent.length) {
+      section.hidden = true;
+      return;
+    }
+
+    section.hidden = false;
+    host.innerHTML = "";
+    const frag = document.createDocumentFragment();
+    recent.forEach((p) => frag.appendChild(buildMiniCard(p)));
+    host.appendChild(frag);
+  }
+
+  /*==================================================
+    TABS
+  ==================================================*/
+
+  function bindTabs(product) {
+    const nav = document.querySelector(".tabs-nav");
+    if (!nav) return;
+
+    const buttons = qsa(".tab-btn", nav);
+    const keys = ["description", "specifications", "shipping"];
+
+    buttons.forEach((btn, idx) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.activeTab = keys[idx] || "description";
+        renderTabContent(product, state.activeTab);
+      });
+    });
+  }
+
+  /*==================================================
+    SHARE
+  ==================================================*/
+
+  /** Copies the current product URL to the clipboard, if a share control exists. */
+  async function copyProductLink() {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      notify("تم النسخ", "لينك المنتج اتنسخ");
+    } catch {
+      notify("تعذر النسخ", "انسخ اللينك يدويًا من شريط العنوان");
+    }
+  }
+
+  /** Uses the native Web Share API when available, falling back to copy-link. */
+  async function shareProduct(product) {
+    const shareData = {
+      title: product.name,
+      text: product.name + " - " + (config.name || "MOODY STORE"),
+      url: window.location.href
+    };
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch {
+        // User cancelled or share failed — fall through to copy-link.
+      }
+    }
+    copyProductLink();
+  }
+
+  function bindShare(product) {
+    const shareBtn = qs("shareBtn") || document.querySelector('[data-action="share"]');
+    const copyBtn = qs("copyLinkBtn") || document.querySelector('[data-action="copy-link"]');
+
+    shareBtn?.addEventListener("click", () => shareProduct(product));
+    copyBtn?.addEventListener("click", copyProductLink);
+  }
+
+  /*==================================================
+    TOAST
+  ==================================================*/
+  // Toast rendering itself lives in Storefront.toast (store-core.js).
+  // `notify()` above is the safe local wrapper used throughout this file.
+
+  /*==================================================
+    EVENTS
+  ==================================================*/
+
+  /** Wires the header's theme toggle button (mirrors behaviour on other pages). */
+  function bindThemeToggle() {
+    const btn = qs("themeToggle");
+    btn?.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") || "light";
+      Storefront.setTheme(current === "dark" ? "light" : "dark");
+    });
+  }
+
+  /** Re-renders cart-dependent UI when the account changes (guest <-> logged in). */
+  function bindAccountSync() {
+    window.addEventListener("storefront:accountchange", renderCartDrawer);
+  }
+
+  /*==================================================
+    INIT
+  ==================================================*/
+
+  function initProductPage(product) {
+    state.product = product;
+    state.images = Array.isArray(product.images) && product.images.length ? product.images : [Storefront.FALLBACK_IMAGE];
+
+    renderProductDetails(product);
+    updateSEO(product);
+    renderGallery(state.images, product.name);
+    bindGallery();
+    bindZoom();
+
+    // Sizes/colors must be resolved BEFORE the stock/sku refresh below,
+    // since renderProductDetails() (above) rendered them against no
+    // selection yet — this call re-syncs SKU/stock/add-button/qty-cap
+    // to whichever color+size ended up auto-selected.
+    renderSizes(product);
+    renderColors(product);
+    bindOptionGroups(product);
+    refreshVariantAvailability(product);
+
+    bindQuantity(product);
+    bindAddToCart(product);
+    bindBuyNow(product);
+    bindWishlist(product);
+    bindShare(product);
+    bindTabs(product);
+
+    renderReviews(product);
+    bindReviewForm(product);
+    bindReviewsLiveUpdate(product);
+    renderSimilarProducts(product);
+    renderRecentlyViewed(product);
+    saveRecentlyViewed(product.id);
+
     Storefront.hydrateIcons();
-  });
+  }
+
+  function init() {
+    bindThemeToggle();
+    bindCartDrawer();
+    bindAccountSync();
+    renderCartDrawer();
+
+    const product = loadCurrentProduct();
+    if (!product) {
+      renderNotFound();
+      Storefront.hydrateIcons();
+      return;
+    }
+
+    initProductPage(product);
+
+    // Shop Sync: reflect real-time admin edits (price/stock) without a full
+    // re-render — renderPrice/renderStock are idempotent DOM setters only,
+    // so this is safe to call repeatedly with no duplicate-listener risk.
+    window.addEventListener("storefront:change", (e) => {
+      if (e.detail?.kind !== "products") return;
+      const products = Storefront.loadProducts();
+      const fresh = Storefront.getProductById(products, product.id);
+      if (!fresh) return;
+      Object.assign(product, fresh);
+      renderPrice(product);
+      renderStock(product);
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
 })();

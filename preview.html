@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Slider Arrow Fix Preview</title>
+<link rel="stylesheet" href="product-cards.css">
+<style>
+  body{background:#0b0b0b;padding:40px;font-family:sans-serif;}
+  .products-grid{max-width:900px;margin:0 auto;}
+</style>
+</head>
+<body>
+  <div class="products-grid"></div>
+
+<script>
+// Minimal stand-in for the relevant parts of store-core.js's createGallery +
+// buildProductCard, using the SAME class names / DOM structure, so the CSS
+// fix can be checked against the real markup without touching store-core.js.
+function createGallery(container, images) {
+  const multi = images.length > 1;
+  const galleryWrap = document.createElement("div");
+  galleryWrap.className = "pc-gallery";
+  const imgEls = images.map((src, idx) => {
+    const im = document.createElement("img");
+    im.className = "pc-img" + (idx === 0 ? " pc-img--active" : "");
+    im.src = src;
+    galleryWrap.appendChild(im);
+    return im;
+  });
+  let frame = 0;
+  function showFrame(i) {
+    const total = images.length;
+    frame = (i % total + total) % total;
+    imgEls.forEach((im, idx) => im.classList.toggle("pc-img--active", idx === frame));
+    if (dotEls) dotEls.forEach((d, idx) => d.classList.toggle("active", idx === frame));
+  }
+  function next() { showFrame(frame + 1); }
+  function prev() { showFrame(frame - 1); }
+  let dotEls = null, dotsWrap = null, arrowsWrap = null;
+  if (multi) {
+    dotsWrap = document.createElement("div");
+    dotsWrap.className = "pc-gallery-dots";
+    dotEls = images.map((_, idx) => {
+      const dot = document.createElement("span");
+      dot.className = "pc-gallery-dot" + (idx === 0 ? " active" : "");
+      dotsWrap.appendChild(dot);
+      return dot;
+    });
+    arrowsWrap = document.createElement("div");
+    arrowsWrap.className = "pc-gallery-arrows";
+    const prevBtn = document.createElement("button");
+    prevBtn.type = "button";
+    prevBtn.className = "pc-gallery-arrow pc-gallery-arrow--prev";
+    prevBtn.setAttribute("aria-label", "الصورة السابقة");
+    prevBtn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    prevBtn.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); prev(); });
+    const nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.className = "pc-gallery-arrow pc-gallery-arrow--next";
+    nextBtn.setAttribute("aria-label", "الصورة التالية");
+    nextBtn.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    nextBtn.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); next(); });
+    arrowsWrap.appendChild(prevBtn);
+    arrowsWrap.appendChild(nextBtn);
+  }
+  return { galleryWrap, dotsWrap, arrowsWrap };
+}
+
+function buildCard(images) {
+  const card = document.createElement("article");
+  card.className = "product-card pc-loaded";
+  const media = document.createElement("div");
+  media.className = "pc-media";
+  const g = createGallery(media, images);
+  media.appendChild(g.galleryWrap);
+  if (g.dotsWrap) media.appendChild(g.dotsWrap);
+  if (g.arrowsWrap) media.appendChild(g.arrowsWrap);
+  card.appendChild(media);
+  const body = document.createElement("div");
+  body.className = "pc-body";
+  body.innerHTML = '<h3 class="pc-title">Test Product (hover the image)</h3>';
+  card.appendChild(body);
+  return card;
+}
+
+const grid = document.querySelector(".products-grid");
+grid.className = "products-grid";
+grid.appendChild(buildCard([
+  "https://placehold.co/400x500/222/fff?text=Image+1",
+  "https://placehold.co/400x500/333/fff?text=Image+2",
+  "https://placehold.co/400x500/444/fff?text=Image+3"
+]));
+</script>
+</body>
+</html>

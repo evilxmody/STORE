@@ -162,3 +162,90 @@ background-size:400px 100%;
 animation:skeleton 1.4s infinite linear;
 
 }
+
+/* ==========================================================
+   VARIANT COLOR CHIP - SELECT MICRO-INTERACTION
+
+   Additive only: no existing color-chip colors, sizes or layout
+   are touched. This just (1) lets the active ring/border ease in
+   instead of snapping, (2) gives the clicked circle a fast
+   shrink-then-bounce, and (3) adds a quick ripple pulse from the
+   circle on click.
+========================================================== */
+
+.color-chip{
+position:relative;
+transition:transform .22s cubic-bezier(.34,1.56,.64,1), box-shadow .28s ease, border-color .28s ease;
+}
+
+.color-chip.chip-pop{
+animation:chipPop .3s cubic-bezier(.34,1.56,.64,1) both;
+}
+
+@keyframes chipPop{
+0%{
+transform:scale(1);
+}
+40%{
+transform:scale(.86);
+}
+70%{
+transform:scale(1.08);
+}
+100%{
+transform:scale(1);
+}
+}
+
+.chip-ripple{
+position:absolute;
+inset:-3px;
+border-radius:50%;
+background:var(--chip-color, currentColor);
+opacity:.3;
+transform:scale(.5);
+pointer-events:none;
+will-change:transform,opacity;
+animation:chipRipple .45s ease-out forwards;
+}
+
+@keyframes chipRipple{
+to{
+opacity:0;
+transform:scale(1.85);
+}
+}
+
+/* ==========================================================
+   VARIANT MODAL - IMAGE SWAP TRANSITION
+
+   Applied only to the media frame right after a color click
+   commits, so the product image fades + settles in instead of
+   changing instantly. Hover previews stay instant.
+========================================================== */
+
+.variant-modal-media .variant-media-swap{
+animation:variantMediaSwapIn .32s cubic-bezier(.22,1,.36,1) both;
+will-change:transform,opacity;
+}
+
+@keyframes variantMediaSwapIn{
+from{
+opacity:0;
+transform:scale(1.03);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+@media (prefers-reduced-motion: reduce){
+.color-chip,
+.color-chip.chip-pop,
+.chip-ripple,
+.variant-modal-media .variant-media-swap{
+animation:none !important;
+transition:none !important;
+}
+}

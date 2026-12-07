@@ -1,0 +1,1108 @@
+<link rel="stylesheet" href="/admin/css/settings.css">
+<link rel="stylesheet" href="/admin/css/admin.css">
+<link rel="stylesheet" href="/admin/css/store.css">
+<link rel="stylesheet" href="/admin/css/admin-mobile.css">
+<script src="../js/store-data.js" defer></script>
+<script src="../js/store-core.js" defer></script>
+<script src="js/settings.js" defer></script>
+<script src="js/github-sync.js" defer></script>
+<main class="settings-page">
+
+<aside class="sidebar" id="mobileSidebar">
+    <div class="sidebar-logo">
+        <img src="../assets/images/mody.png" alt="MOODY">
+        <div>
+            <h2>MOODY</h2>
+            <span>Admin Panel</span>
+        </div>
+    </div>
+            <nav class="sidebar-nav" id="mobileSidebarNav">
+                <a href="index.html" class="nav-item">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Dashboard
+                </a>
+                <a href="products.html" class="nav-item">
+                    <i class="fa-solid fa-box"></i>
+                    Products
+                </a>
+                <a href="orders.html" class="nav-item">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    Orders
+                </a>
+                <a href="customers.html" class="nav-item">
+                    <i class="fa-solid fa-users"></i>
+                    Customers
+                </a>
+                <a href="reviews.html" class="nav-item">
+                    <i class="fa-solid fa-star"></i>
+                    Reviews
+                </a>
+                <a href="coupons.html" class="nav-item">
+                    <i class="fa-solid fa-ticket"></i>
+                    Coupons
+                </a>
+                <a href="appearance.html" class="nav-item">
+                    <i class="fa-solid fa-palette"></i>
+                    Appearance
+                </a>
+                <a href="settings.html" class="nav-item active">
+                    <i class="fa-solid fa-gear"></i>
+                    Settings
+                </a>
+            </nav>
+</aside>
+<button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileSidebar">
+    <i class="fa-solid fa-bars"></i>
+</button>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+<!-- PAGE HEADER -->
+
+
+<section class="page-header">
+
+    <div class="page-header-left">
+
+        <h1>Settings</h1>
+
+        <p>
+            Manage your store preferences, security and system configuration.
+        </p>
+
+    </div>
+
+    <div class="page-header-right">
+
+        <button class="btn btn-outline" id="settingsResetBtn">
+
+            <i class="fa-solid fa-rotate-left"></i>
+
+            Reset
+
+        </button>
+
+        <button class="btn btn-primary settings-save-btn">
+
+            <i class="fa-solid fa-floppy-disk"></i>
+
+            Save Changes
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- SETTINGS GRID -->
+
+<section class="settings-grid">
+
+<div class="settings-main">
+
+
+<!-- GENERAL -->
+
+<div class="drawer-card">
+
+<div class="section-header">
+
+<div>
+
+<h2>Store Information</h2>
+
+<p>
+Basic information about your store.
+</p>
+
+</div>
+
+</div>
+
+<div class="form-grid">
+
+<div class="form-group">
+
+<label>Store Name</label>
+
+<input
+type="text"
+id="settingStoreName"
+value="MOODY STORE">
+
+</div>
+
+<div class="form-group">
+
+<label>Store Email</label>
+
+<input
+type="email"
+id="settingStoreEmail"
+value="store@email.com">
+
+</div>
+
+<div class="form-group">
+
+<label>Phone Number</label>
+
+<input
+type="text"
+id="settingStorePhone"
+value="+20 100 0000000">
+
+</div>
+
+<div class="form-group">
+
+<label>Website</label>
+
+<input
+type="url"
+id="settingStoreWebsite"
+value="https://moodystore.com">
+
+</div>
+
+<div class="form-group full-width">
+
+<label>Store Address</label>
+
+<textarea id="settingStoreAddress">
+
+Egypt
+
+</textarea>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- REGIONAL -->
+
+<div class="drawer-card">
+
+<div class="section-header">
+
+<div>
+
+<h2>Regional Settings</h2>
+
+<p>
+
+Language, currency and timezone.
+
+</p>
+
+</div>
+
+</div>
+
+<div class="form-grid">
+
+<div class="form-group">
+
+<label>Language</label>
+
+<select id="settingLanguage">
+
+<option value="en">English</option>
+
+<option value="ar">Arabic</option>
+
+</select>
+
+</div>
+
+<div class="form-group">
+
+<label>Currency</label>
+
+<select id="settingCurrency">
+
+<option value="EGP">EGP</option>
+
+<option value="USD">USD</option>
+
+</select>
+
+</div>
+
+<div class="form-group">
+
+<label>Timezone</label>
+
+<select id="settingTimezone">
+
+<option>Africa/Cairo</option>
+
+</select>
+
+</div>
+
+<div class="form-group">
+
+<label>Date Format</label>
+
+<select id="settingDateFormat">
+
+<option>DD/MM/YYYY</option>
+
+</select>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<div class="drawer-card">
+
+    <div class="section-header">
+
+        <div>
+
+            <h2>Payment Methods</h2>
+
+            <p>Choose which payment methods are available.</p>
+
+        </div>
+
+    </div>
+
+    <div class="settings-switch-list">
+
+        <div class="setting-item">
+
+            <div>
+
+                <strong>Cash On Delivery</strong>
+
+                <span>Accept cash payments on delivery.</span>
+
+            </div>
+
+            <label class="switch">
+
+                <input type="checkbox" id="paymentCodToggle" checked>
+
+                <span class="slider"></span>
+
+            </label>
+
+        </div>
+
+        <div class="setting-item">
+
+            <div>
+
+                <strong>Vodafone Cash</strong>
+
+                <span>Receive payments using Vodafone Cash.</span>
+
+            </div>
+
+            <label class="switch">
+
+                <input type="checkbox" id="paymentVodafoneToggle">
+
+                <span class="slider"></span>
+
+            </label>
+
+        </div>
+
+        <div class="setting-item">
+
+            <div>
+
+                <strong>InstaPay</strong>
+
+                <span>Enable InstaPay transfers.</span>
+
+            </div>
+
+            <label class="switch">
+
+                <input type="checkbox" id="paymentInstapayToggle">
+
+                <span class="slider"></span>
+
+            </label>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<div class="drawer-card">
+
+    <div class="section-header">
+
+        <div>
+
+            <h2>Shipping</h2>
+
+            <p>Configure shipping costs and delivery options.</p>
+
+        </div>
+
+    </div>
+
+    <div class="form-grid">
+
+        <div class="form-group">
+
+            <label>Shipping Cost</label>
+
+            <input type="number" id="settingShippingCost" value="80">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Free Shipping Over</label>
+
+            <input type="number" id="settingFreeShippingOver" value="1000">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Processing Time</label>
+
+            <input type="text" id="settingProcessingTime" value="1 - 2 Days">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Delivery Time</label>
+
+            <input type="text" id="settingDeliveryTime" value="2 - 5 Days">
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+<!-- SIDEBAR -->
+
+
+<aside class="settings-sidebar">
+
+    <div class="drawer-card">
+
+        <div class="section-header">
+
+            <h3>Quick Actions</h3>
+
+        </div>
+
+        <button class="btn btn-primary w-100 settings-save-btn">
+
+            Save Changes
+
+        </button>
+
+        <button class="btn btn-outline w-100">
+
+            Publish Store
+
+        </button>
+
+        <button id="settingsExportBtn" class="btn btn-outline w-100">
+
+            Export Settings
+
+        </button>
+
+        <button id="settingsImportBtn" class="btn btn-outline w-100">
+
+            Import Settings
+
+        </button>
+
+        <input type="file" id="settingsImportFile" accept="application/json" hidden>
+
+    </div>
+
+    <div class="drawer-card">
+
+        <div class="section-header">
+
+            <h3>System</h3>
+
+        </div>
+
+        <div class="system-info">
+
+            <div>
+
+                <span>Status</span>
+
+                <strong>Online</strong>
+
+            </div>
+
+            <div>
+
+                <span>Version</span>
+
+                <strong>MOODY STORE V2</strong>
+
+            </div>
+
+            <div>
+
+                <span>Environment</span>
+
+                <strong>Production</strong>
+
+            </div>
+
+            <div>
+
+                <span>Last Backup</span>
+
+                <strong>Today 02:30 PM</strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
+
+</section>
+
+<!-- NOTIFICATIONS -->
+
+
+<div class="drawer-card">
+
+    <div class="section-header">
+
+        <div>
+
+            <h2>Notifications</h2>
+
+            <p>Manage administrator notifications.</p>
+
+        </div>
+
+    </div>
+
+    <div class="settings-switch-list">
+
+        <div class="setting-item">
+
+            <div>
+
+                <strong>New Orders</strong>
+
+                <span>Notify when a new order is placed.</span>
+
+            </div>
+
+            <label class="switch">
+
+                <input type="checkbox" id="notifyNewOrders" checked>
+
+                <span class="slider"></span>
+
+            </label>
+
+        </div>
+
+        <div class="setting-item">
+
+            <div>
+
+                <strong>Low Stock</strong>
+
+                <span>Warn when inventory reaches the minimum level.</span>
+
+            </div>
+
+            <label class="switch">
+
+                <input type="checkbox" id="notifyLowStock" checked>
+
+                <span class="slider"></span>
+
+            </label>
+
+        </div>
+
+        <div class="setting-item">
+
+            <div>
+
+                <strong>Customer Reviews</strong>
+
+                <span>Receive notifications for new reviews.</span>
+
+            </div>
+
+            <label class="switch">
+
+                <input type="checkbox" id="notifyReviews">
+
+                <span class="slider"></span>
+
+            </label>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- SECURITY -->
+
+
+<div class="drawer-card">
+
+    <div class="section-header">
+
+        <div>
+
+            <h2>Security</h2>
+
+            <p>Protect your store and administrator accounts.</p>
+
+        </div>
+
+    </div>
+
+    <div class="settings-switch-list">
+
+        <div class="setting-item">
+
+            <div>
+
+                <strong>Two-Factor Authentication</strong>
+
+                <span>Add an extra layer of security.</span>
+
+            </div>
+
+            <label class="switch">
+
+                <input type="checkbox" id="security2fa">
+
+                <span class="slider"></span>
+
+            </label>
+
+        </div>
+
+        <div class="setting-item">
+
+            <div>
+
+                <strong>Login Alerts</strong>
+
+                <span>Email notification on new login.</span>
+
+            </div>
+
+            <label class="switch">
+
+                <input type="checkbox" id="securityLoginAlerts" checked>
+
+                <span class="slider"></span>
+
+            </label>
+
+        </div>
+
+        <div class="setting-item">
+
+            <div>
+
+                <strong>Session Timeout</strong>
+
+                <span>Automatically sign out inactive users.</span>
+
+            </div>
+
+            <label class="switch">
+
+                <input type="checkbox" id="securitySessionTimeout">
+
+                <span class="slider"></span>
+
+            </label>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- SEO -->
+
+<div class="drawer-card">
+
+    <div class="section-header">
+
+        <div>
+
+            <h2>SEO</h2>
+
+            <p>Search engine optimization settings.</p>
+
+        </div>
+
+    </div>
+
+    <div class="form-grid">
+
+        <div class="form-group">
+
+            <label>Meta Title</label>
+
+            <input type="text" id="seoMetaTitle" value="MOODY STORE">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Meta Keywords</label>
+
+            <input
+            type="text"
+            id="seoMetaKeywords"
+            value="fashion, clothing, hoodie">
+
+        </div>
+
+        <div class="form-group full-width">
+
+            <label>Meta Description</label>
+
+            <textarea id="seoMetaDescription">Luxury fashion store for premium clothing.</textarea>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SOCIAL MEDIA -->
+
+
+<div class="drawer-card">
+
+    <div class="section-header">
+
+        <div>
+
+            <h2>Social Media</h2>
+
+            <p>Connect your social platforms.</p>
+
+        </div>
+
+    </div>
+
+    <div class="form-grid">
+
+        <div class="form-group">
+
+            <label>Instagram</label>
+
+            <input type="url" id="socialInstagram" placeholder="https://instagram.com/">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Facebook</label>
+
+            <input type="url" id="socialFacebook" placeholder="https://facebook.com/">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>TikTok</label>
+
+            <input type="url" id="socialTiktok" placeholder="https://tiktok.com/">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>X (Twitter)</label>
+
+            <input type="url" id="socialTwitter" placeholder="https://x.com/">
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- BACKUP -->
+
+
+<div class="drawer-card">
+
+    <div class="section-header">
+
+        <div>
+
+            <h2>Backup & Restore</h2>
+
+            <p>Create and restore your store backup.</p>
+
+        </div>
+
+    </div>
+
+    <div class="table-actions">
+
+        <button class="btn btn-outline">
+
+            <i class="fa-solid fa-download"></i>
+
+            Create Backup
+
+        </button>
+
+        <button class="btn btn-outline">
+
+            <i class="fa-solid fa-upload"></i>
+
+            Restore Backup
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- API -->
+
+
+<div class="drawer-card">
+
+    <div class="section-header">
+
+        <div>
+
+            <h2>API Configuration</h2>
+
+            <p>Manage your API credentials.</p>
+
+        </div>
+
+    </div>
+
+    <div class="form-grid">
+
+        <div class="form-group">
+
+            <label>API Key</label>
+
+            <input
+            type="password"
+            id="settingApiKey"
+            value="********************">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Webhook URL</label>
+
+            <input
+            type="url"
+            id="settingWebhookUrl"
+            placeholder="https://">
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- MAINTENANCE -->
+
+
+<div class="drawer-card">
+
+    <div class="section-header">
+
+        <div>
+
+            <h2>Maintenance Mode</h2>
+
+            <p>Temporarily disable customer access.</p>
+
+        </div>
+
+    </div>
+
+    <div class="settings-switch-list">
+
+        <div class="setting-item">
+
+            <div>
+
+                <strong>Enable Maintenance Mode</strong>
+
+                <span>Visitors will see the maintenance page.</span>
+
+            </div>
+
+            <label class="switch">
+
+                <input type="checkbox" id="maintenanceModeToggle">
+
+                <span class="slider"></span>
+
+            </label>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+<div class="drawer-card danger-card">
+
+    <div class="section-header">
+
+        <div>
+
+            <h2>Danger Zone</h2>
+
+            <p>These actions cannot be undone.</p>
+
+        </div>
+
+    </div>
+
+    <div class="table-actions">
+
+        <button class="btn btn-outline">
+
+            <i class="fa-solid fa-broom"></i>
+
+            Clear Cache
+
+        </button>
+
+        <button class="btn btn-danger" id="dangerResetSettingsBtn">
+
+            <i class="fa-solid fa-trash"></i>
+
+            Reset Settings
+
+        </button>
+
+    </div>
+
+</div>
+
+</div>
+
+
+<!-- SIDEBAR -->
+
+
+<aside class="settings-sidebar">
+
+    <div class="drawer-card">
+
+        <div class="section-header">
+
+            <h3>Quick Actions</h3>
+
+        </div>
+
+        <button class="btn btn-primary settings-save-btn">
+
+            <i class="fa-solid fa-floppy-disk"></i>
+
+            Save Changes
+
+        </button>
+
+        <button class="btn btn-outline" id="settingsPublishBtn2">
+
+            Publish Store
+
+        </button>
+
+        <button id="settingsExportBtn2" class="btn btn-outline">
+
+            Export Settings
+
+        </button>
+
+        <button id="settingsImportBtn2" class="btn btn-outline">
+
+            Import Settings
+
+        </button>
+
+        <input type="file" id="settingsImportFile2" accept="application/json" hidden>
+
+    </div>
+
+    <div class="drawer-card" id="githubSyncCard">
+
+        <div class="section-header">
+
+            <h3>GitHub Sync</h3>
+
+        </div>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Owner</label>
+                <input id="githubOwner" type="text" placeholder="username" autocomplete="off">
+            </div>
+
+            <div class="form-group">
+                <label>Repo</label>
+                <input id="githubRepo" type="text" placeholder="moody-store" autocomplete="off">
+            </div>
+
+            <div class="form-group">
+                <label>Branch</label>
+                <input id="githubBranch" type="text" placeholder="main" autocomplete="off">
+            </div>
+
+            <div class="form-group">
+                <label>Data File Path</label>
+                <input id="githubDataPath" type="text" placeholder="js/store-data.js" autocomplete="off">
+            </div>
+
+            <div class="form-group full-width">
+                <label>GitHub Token</label>
+                <input id="githubToken" type="password" placeholder="Fine-grained token" autocomplete="off">
+            </div>
+        </div>
+
+        <button class="btn btn-outline w-100" type="button" id="saveGithubSettings">Save Link</button>
+        <button class="btn btn-primary w-100" type="button" id="publishGithub">Publish to GitHub</button>
+        <button class="btn btn-outline w-100" type="button" id="loadGithubData">Pull from GitHub</button>
+
+        <p class="muted tiny">Use a token scoped to Contents read/write on this repo only. The token is stored on this device.</p>
+
+    </div>
+
+    <div class="drawer-card">
+
+        <div class="section-header">
+
+            <h3>System Status</h3>
+
+        </div>
+
+        <div class="system-info">
+
+            <div>
+
+                <span>Status</span>
+
+                <strong class="status-online">● Online</strong>
+
+            </div>
+
+            <div>
+
+                <span>Version</span>
+
+                <strong>MOODY STORE V2</strong>
+
+            </div>
+
+            <div>
+
+                <span>Environment</span>
+
+                <strong>Production</strong>
+
+            </div>
+
+            <div>
+
+                <span>Last Backup</span>
+
+                <strong>Today • 02:30 PM</strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
+
+</section>
+
+</main>
+
+<script>
+(function(){
+  var btn=document.getElementById('menuToggle');
+  var sidebar=document.getElementById('mobileSidebar');
+  var overlay=document.getElementById('sidebarOverlay');
+  if(!btn||!sidebar||!overlay) return;
+  function openSidebar(){
+    sidebar.classList.add('active');
+    overlay.classList.add('active');
+    document.body.classList.add('sidebar-open');
+    btn.setAttribute('aria-expanded','true');
+  }
+  function closeSidebar(){
+    sidebar.classList.remove('active');
+    overlay.classList.remove('active');
+    document.body.classList.remove('sidebar-open');
+    btn.setAttribute('aria-expanded','false');
+  }
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    sidebar.classList.contains('active') ? closeSidebar() : openSidebar();
+  });
+  overlay.addEventListener('click',closeSidebar);
+  sidebar.querySelectorAll('.nav-item').forEach(function(link){
+    link.addEventListener('click',closeSidebar);
+  });
+  document.addEventListener('click',function(e){
+    if(sidebar.classList.contains('active') && !sidebar.contains(e.target) && e.target!==btn && !btn.contains(e.target)){
+      closeSidebar();
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape') closeSidebar();
+  });
+})();
+</script>

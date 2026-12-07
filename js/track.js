@@ -1,14 +1,22 @@
 (() => {
+  /* =========================
+     Small DOM/format helpers
+     ========================= */
+
   function qs(id) {
     return document.getElementById(id);
   }
 
-  function getParam(name) {
-    return new URL(window.location.href).searchParams.get(name);
+  function show(el) {
+    if (el) el.classList.remove("hidden");
+  }
+
+  function hide(el) {
+    if (el) el.classList.add("hidden");
   }
 
   function fmtDate(value) {
-    if (!value) return "";
+    if (!value) return "--";
     try {
       return new Intl.DateTimeFormat("ar-EG", {
         dateStyle: "medium",
@@ -19,155 +27,147 @@
     }
   }
 
-  function statusClass(status) {
-    return "status-" + String(status || "pending");
+  function getParam(name) {
+    return new URL(window.location.href).searchParams.get(name);
   }
 
-  function canCancel(order) {
-    return order && !["shipped", "delivered", "rejected", "cancelled"].includes(order.status);
+  /* =========================
+     Order lookup 
+     ========================= */
+
+  // Orders live in the same storage checkout.js writes to (Storefront.ordersLoad()).
+  // We only change HOW they're searched here — never how/where they're saved.
+  function findOrdersByPhone(rawPhone) {
+    const key = Storefront.phoneDigits(rawPhone);
+    if (!key) return [];
+
+    return Storefront.ordersLoad()
+      .filter((order) => {
+        const orderPhone = order.customer?.phone ?? order.phone ?? "";
+        return Storefront.phoneDigits(orderPhone) === key;
+      })
+      .sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
   }
 
-  function renderOrder(order, host) {
+  /* ========================
+     Orders list
+     ========================= */
+
+  function renderOrdersList(orders, host, onView) {
     if (!host) return;
     host.innerHTML = "";
 
-    if (!order) {
-      const empty = document.createElement("div");
-      empty.className = "empty-state";
-      empty.innerHTML =
-        '<p class="empty-title">الطلب مش موجود.</p><p class="empty-subtitle">اكتب رقم الأوردر ورقم الموبايل صح.</p>';
-      host.appendChild(empty);
-      return;
-    }
-
-    const card = document.createElement("article");
-    card.className = "order-card";
-
-    const head = document.createElement("div");
-    head.className = "order-head";
-    const title = document.createElement("div");
-    title.innerHTML =
-      '<span class="muted tiny">رقم الأوردر</span><strong class="order-id">' +
-      order.id +
-      "</strong>";
-    const pill = document.createElement("span");
-    pill.className = "status-pill " + statusClass(order.status);
-    pill.textContent = Storefront.orderStatusLabel(order.status);
-    head.appendChild(title);
-    head.appendChild(pill);
-
-    const meta = document.createElement("div");
-    meta.className = "order-meta";
-    meta.innerHTML =
-      '<div><span class="muted tiny">العميل</span><strong>' +
-      (order.customer?.name || "-") +
-      "</strong></div>" +
-      '<div><span class="muted tiny">الموبايل</span><strong>' +
-      (order.customer?.phone || "-") +
-      "</strong></div>" +
-      '<div><span class="muted tiny">وقت الطلب</span><strong>' +
-      fmtDate(order.createdAt) +
-      "</strong></div>";
-
-    const items = document.createElement("div");
-    items.className = "summary order-items";
-    (order.items || []).forEach((it) => {
-      const row = document.createElement("div");
-      row.className = "summary-item";
-      row.innerHTML = "<span>" + it.name + " × " + it.qty + "</span><strong>" + it.lineTotal + "</strong>";
-      items.appendChild(row);
-    });
-
-    const totals = document.createElement("div");
-    totals.className = "summary order-totals";
-    totals.innerHTML =
-      '<div class="summary-item"><span class="muted">إجمالي المنتجات</span><strong>' +
-      (order.totals?.subtotal || "0") +
-      '</strong></div><div class="summary-item"><span class="muted">الشحن</span><strong>' +
-      (order.totals?.shipping || "0") +
-      '</strong></div><div class="summary-item"><span class="muted">الإجمالي النهائي</span><strong>' +
-      (order.totals?.total || "0") +
-      "</strong></div>";
-
-    const timeline = document.createElement("ol");
-    timeline.className = "timeline";
-    const history = order.history?.length
-      ? order.history
-      : [{ status: order.status || "pending", note: "", at: order.updatedAt || order.createdAt }];
-    history.forEach((step) => {
-      const li = document.createElement("li");
-      li.className = statusClass(step.status);
-      li.innerHTML =
-        '<strong>' +
-        Storefront.orderStatusLabel(step.status) +
-        '</strong><span class="muted tiny">' +
-        fmtDate(step.at) +
-        (step.note ? " - " + step.note : "") +
-        "</span>";
-      timeline.appendChild(li);
-    });
-
-    const actions = document.createElement("div");
-    actions.className = "drawer-actions order-actions";
-    if (canCancel(order)) {
-      const cancel = document.createElement("button");
-      cancel.type = "button";
-      cancel.className = "btn btn-danger";
-      cancel.textContent = "إلغاء الطلب";
-      cancel.addEventListener("click", () => {
-        const updated = Storefront.orderSetStatus(order.id, "cancelled", "إلغاء من العميل");
-        Storefront.toast("تم إلغاء الطلب", order.id);
-        renderOrder(updated, host);
-        renderSavedOrders();
-      });
-      actions.appendChild(cancel);
-    }
-
-    card.appendChild(head);
-    card.appendChild(meta);
-    card.appendChild(items);
-    card.appendChild(totals);
-    card.appendChild(timeline);
-    card.appendChild(actions);
-    host.appendChild(card);
-  }
-
-  function renderSavedOrders() {
-    const host = qs("savedOrders");
-    if (!host) return;
-    host.innerHTML = "";
-
-    const orders = Storefront.ordersForAccount();
     if (!orders.length) {
       const empty = document.createElement("div");
       empty.className = "empty-state";
-      empty.innerHTML = '<p class="empty-title">مفيش طلبات محفوظة.</p><p class="empty-subtitle">سجل باسمك ورقمك عشان الطلبات تظهر هنا.</p>';
+      empty.innerHTML =
+        '<p class="empty-title">No orders were found for this phone number.</p>' +
+        '<p class="empty-subtitle">تأكد من كتابة رقم الهاتف المستخدم عند تنفيذ الطلب.</p>';
       host.appendChild(empty);
+      show(host);
       return;
     }
 
+    const heading = document.createElement("h2");
+    heading.className = "track-orders-list-title";
+    heading.textContent = `الطلبات الموجودة (${orders.length})`;
+    host.appendChild(heading);
+
     orders.forEach((order) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "order-mini";
-      btn.innerHTML =
-        '<strong>' +
-        order.id +
-        '</strong><span class="status-pill ' +
-        statusClass(order.status) +
-        '">' +
-        Storefront.orderStatusLabel(order.status) +
-        '</span><span class="muted tiny">' +
-        fmtDate(order.createdAt) +
-        "</span>";
-      btn.addEventListener("click", () => {
-        qs("trackOrderInput").value = order.id;
-        renderOrder(order, qs("trackResult"));
-        history.replaceState(null, "", "track.html?id=" + encodeURIComponent(order.id));
-      });
-      host.appendChild(btn);
+      const card = document.createElement("article");
+      card.className = "track-card order-summary-card";
+
+      const info = document.createElement("div");
+      info.className = "info-list";
+      info.innerHTML =
+        "<div><span>رقم الطلب</span><strong>" + order.id + "</strong></div>" +
+        "<div><span>التاريخ</span><strong>" + fmtDate(order.createdAt) + "</strong></div>" +
+        "<div><span>الحالة</span><strong>" + Storefront.orderStatusLabel(order.status) + "</strong></div>" +
+        "<div><span>الإجمالي</span><strong>" + (order.totals?.total ?? "--") + "</strong></div>";
+
+      const actions = document.createElement("div");
+      actions.className = "track-actions";
+      const viewBtn = document.createElement("button");
+      viewBtn.type = "button";
+      viewBtn.className = "btn btn-primary";
+      viewBtn.textContent = "View Details";
+      viewBtn.addEventListener("click", () => onView(order));
+      actions.appendChild(viewBtn);
+
+      card.appendChild(info);
+      card.appendChild(actions);
+      host.appendChild(card);
     });
+
+    show(host);
   }
+
+  /* =========================
+     Order detail
+     ========================= */
+
+  const TIMELINE_STEPS = ["pending", "approved", "shipped", "delivered"];
+
+  function applyTimeline(status, timelineEl, progressFillEl) {
+    if (!timelineEl) return;
+    const items = timelineEl.querySelectorAll(".timeline-item");
+
+    if (status === "cancelled" || status === "rejected") {
+      items.forEach((item) => item.classList.remove("done", "active"));
+      if (progressFillEl) progressFillEl.style.width = "0%";
+      return;
+    }
+
+    let stepIndex = TIMELINE_STEPS.indexOf(status);
+    if (stepIndex === -1) stepIndex = 0; // unknown/pending -> just received
+    // "approved" shares the same visual step as "pending" (still preparing).
+    if (status === "approved") stepIndex = 1;
+
+    items.forEach((item, idx) => {
+      item.classList.remove("done", "active");
+      if (idx < stepIndex) item.classList.add("done");
+      else if (idx === stepIndex) item.classList.add("active");
+    });
+
+    if (progressFillEl) {
+      const pct = (stepIndex / (items.length - 1)) * 100;
+      progressFillEl.style.width = Math.max(0, Math.min(100, pct)) + "%";
+    }
+  }
+
+  function renderOrderDetail(order, refs) {
+    if (!order) return;
+
+    if (refs.orderNumber) refs.orderNumber.textContent = order.id;
+    if (refs.orderStatus) refs.orderStatus.textContent = Storefront.orderStatusLabel(order.status);
+    if (refs.orderDate) refs.orderDate.textContent = fmtDate(order.createdAt);
+    if (refs.paymentMethod) {
+      refs.paymentMethod.textContent = order.customer?.payment || order.customer?.paymentMethod || "--";
+    }
+    if (refs.orderTotal) refs.orderTotal.textContent = order.totals?.total ?? "0";
+
+    applyTimeline(order.status, refs.timeline, refs.progressFill);
+
+    if (refs.orderItems) {
+      refs.orderItems.innerHTML = "";
+      (order.items || []).forEach((it) => {
+        const row = document.createElement("div");
+        row.className = "order-item-row";
+        row.innerHTML =
+          "<span>" + it.name + " × " + it.qty + "</span><strong>" + it.lineTotal + "</strong>";
+        refs.orderItems.appendChild(row);
+      });
+    }
+
+    if (refs.customerName) refs.customerName.textContent = order.customer?.name || "--";
+    if (refs.customerPhone) refs.customerPhone.textContent = order.customer?.phone || "--";
+    if (refs.customerCity) refs.customerCity.textContent = order.customer?.city || "--";
+    if (refs.customerAddress) refs.customerAddress.textContent = order.customer?.address || "--";
+  }
+
+  /* =========================
+     Wiring
+     ========================= */
 
   document.addEventListener("DOMContentLoaded", () => {
     const themeToggle = qs("themeToggle");
@@ -179,35 +179,59 @@
     }
 
     const form = qs("trackForm");
-    const orderInput = qs("trackOrderInput");
-    const phoneInput = qs("trackPhoneInput");
-    const result = qs("trackResult");
-    const account = Storefront.getAccount();
-    if (account && phoneInput) phoneInput.value = account.phone;
+    const phoneInput = qs("trackKeyword");
+    const ordersListHost = qs("trackOrdersList");
+    const resultHost = qs("trackResult");
+    const backBtn = qs("backToOrdersList");
 
-    const id = getParam("id") || Storefront.safeJsonParse(Storefront.loadFromStorage(Storefront.STORAGE.lastOrder) || "null", null)?.id;
-    if (id && orderInput) {
-      orderInput.value = id;
-      renderOrder(Storefront.orderGet(id), result);
+    const detailRefs = {
+      orderNumber: qs("orderNumber"),
+      orderStatus: qs("orderStatus"),
+      orderDate: qs("orderDate"),
+      paymentMethod: qs("paymentMethod"),
+      orderTotal: qs("orderTotal"),
+      progressFill: qs("progressFill"),
+      timeline: document.querySelector("#trackResult .timeline"),
+      orderItems: qs("orderItems"),
+      customerName: qs("customerName"),
+      customerPhone: qs("customerPhone"),
+      customerCity: qs("customerCity"),
+      customerAddress: qs("customerAddress")
+    };
+
+    function showDetail(order) {
+      renderOrderDetail(order, detailRefs);
+      hide(ordersListHost);
+      show(resultHost);
+      resultHost?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
-    renderSavedOrders();
+
+    function runSearch(rawPhone) {
+      hide(resultHost);
+      const orders = findOrdersByPhone(rawPhone);
+      renderOrdersList(orders, ordersListHost, showDetail);
+
+      // Only auto-open the detail view when there's exactly one match.
+      if (orders.length === 1) {
+        showDetail(orders[0]);
+      }
+    }
+
+    backBtn?.addEventListener("click", () => {
+      hide(resultHost);
+      show(ordersListHost);
+    });
 
     form?.addEventListener("submit", (e) => {
       e.preventDefault();
-      const order = Storefront.orderGet(orderInput?.value);
-      const phone = Storefront.normalizePhone(phoneInput?.value || "");
-      if (order && phone && Storefront.phoneDigits(order.customer?.phone) !== Storefront.phoneDigits(phone)) {
-        renderOrder(null, result);
-        return;
-      }
-      renderOrder(order, result);
-      if (order) history.replaceState(null, "", "track.html?id=" + encodeURIComponent(order.id));
+      runSearch(phoneInput?.value || "");
     });
 
-    window.addEventListener("storefront:accountchange", () => {
-      const next = Storefront.getAccount();
-      if (next && phoneInput) phoneInput.value = next.phone;
-      renderSavedOrders();
-    });
+    // Optional deep-link support: /track.html?phone=010...
+    const phoneParam = getParam("phone");
+    if (phoneParam) {
+      if (phoneInput) phoneInput.value = phoneParam;
+      runSearch(phoneParam);
+    }
   });
 })();

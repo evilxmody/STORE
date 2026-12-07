@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="MOODY STORE - تصفح كل المنتجات، فلتر حسب التصنيف والسعر." />
+
+  <meta name="keywords" content="MOODY STORE, Fashion, Clothing, Luxury, Streetwear, Egypt" />
+
+  <meta name="author" content="MOODY STORE">
+
+  <meta name="robots" content="index, follow, max-image-preview:large">
+
+  <link rel="canonical" href="https://evilxmody.github.io/STORE/shop.html">
+
+  <meta property="og:site_name" content="MOODY STORE">
+
+  <meta property="og:title" content="المنتجات | MOODY STORE">
+
+  <meta property="og:description" content="Premium Fashion Essentials" />
+
+  <meta property="og:type" content="website">
+
+  <meta property="og:url" content="https://evilxmody.github.io/STORE/shop.html">
+
+  <meta property="og:image" content="https://evilxmody.github.io/STORE/assets/images/mody.png">
+
+  <meta property="og:locale" content="ar_EG">
+
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="المنتجات | MOODY STORE">
+  <meta name="twitter:description" content="Premium Fashion Essentials">
+  <meta name="twitter:image" content="https://evilxmody.github.io/STORE/assets/images/mody.png">
+
+  <title>المنتجات | MOODY STORE</title>
+
+
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components/components.css">
+  <link rel="stylesheet" href="css/components/cart-drawer.css">
+  <link rel="stylesheet" href="css/components/variant-modal.css">
+  <link rel="stylesheet" href="css/pages/shop.css">
+  <link rel="stylesheet" href="css/pages/product-cards.css">
+  <link rel="stylesheet" href="/MODY-AI/ai-chat.css">
+  <link rel="stylesheet" href="css/pages/products.css">
+  <link rel="stylesheet" href="/css/pages/shop-layout.css">
+
+  <link rel="icon" href="assets/images/mody.png" type="image/png" />
+  <script src="js/store-data.js" defer></script>
+  <script src="js/store-core.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="/js/shop-layout.js" defer></script>
+  <script src="/MODY-AI/prompts.js" defer></script>
+  <script src="/MODY-AI/context.js" defer></script>
+  <script src="/MODY-AI/memory.js" defer></script>
+  <script src="/MODY-AI/ai-search.js" defer></script>
+  <script src="/MODY-AI/actions.js" defer></script>
+  <script src="/MODY-AI/ai-ui.js" defer></script>
+  <script src="/MODY-AI/ai-chat.js" defer></script>
+  <script src="js/main.js" defer></script>
+
+</head>
+
+<body>
+  <header class="app-header">
+
+    <div class="container header-row">
+
+      <a href="/index.html" class="brand">
+        <img src="/assets/images/mody.png" alt="MOODY STORE" class="brand-logo">
+
+        <div class="brand-text">
+          <span class="brand-name">MOODY STORE</span>
+          <span class="brand-tagline">Premium Fashion</span>
+        </div>
+      </a>
+
+      <nav class="nav">
+        <a href="/index.html" class="nav-link">Home</a>
+        <a href="/index.html#Featured Products" class="nav-link active">Shop</a>
+        <a href="/index.html#categories" class="nav-link">Categories</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+
+      <div class="header-search">
+        <input id="searchInput" class="search-input" type="search" placeholder="Search products...">
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" type="button" id="accountOpen" aria-label="تسجيل العميل" title="الحساب">
+          <span class="icon" aria-hidden="true" data-icon="user"></span>
+        </button>
+
+        <button class="icon-btn" type="button" aria-label="المفضلة" title="المفضلة">
+          ❤️
+        </button>
+
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="تبديل الوضع" title="الوضع">
+          🌙
+        </button>
+
+        <button id="cartOpen" class="icon-btn cart-btn" type="button" aria-label="فتح السلة" title="السلة">
+          🛒
+          <span id="cartCount" class="badge">0</span>
+        </button>
+
+        <button class="icon-btn menu-toggle" type="button" id="mobileNavOpen" aria-label="القائمة" title="القائمة">
+          <span class="icon" data-icon="menu" aria-hidden="true"></span>
+        </button>
+
+      </div>
+    </div>
+
+  </header>
+
+
+  
+
+  <main class="main shop-page" id="products">
+
+    
+    <nav class="shop-breadcrumb" aria-label="Breadcrumb">
+      <div class="container">
+        <a href="/index.html">الرئيسية</a>
+        <span aria-hidden="true">/</span>
+        <span class="crumb-current">المنتجات</span>
+      </div>
+    </nav>
+
+    
+    <div class="container">
+      <div class="shop-collection-head">
+        <span class="shop-eyebrow">تشكيلة مميزة</span>
+        <h2 class="section-title" data-store-title>
+          المنتجات
+        </h2>
+        <p class="section-subtitle">
+          تصفح كل مجموعة MOODY STORE، فلتر حسب التصنيف أو رتّب حسب السعر.
+        </p>
+      </div>
+    </div>
+
+    
+    <div class="container">
+      <div class="shop-layout">
+
+        
+        <select id="categorySelect" class="visually-hidden" aria-hidden="true" tabindex="-1"></select>
+
+        <div class="shop-sidebar-slot">
+          <aside class="shop-sidebar" id="shopSidebar" aria-label="فلاتر المنتجات">
+
+          <div class="sidebar-head">
+            <span class="sidebar-icon" aria-hidden="true">⚲</span>
+            <h2>الفلاتر</h2>
+            <button type="button" class="reset-link" id="clearFiltersBtn">مسح الكل</button>
+            <button type="button" class="sidebar-close" id="sidebarClose" aria-label="إغلاق الفلاتر">✕</button>
+          </div>
+
+          <div class="filter-group">
+            <h3>بحث</h3>
+            <input type="search" id="sidebarSearchInput" class="sidebar-search-input filter-select"
+                   placeholder="ابحث عن منتج..." aria-label="بحث عن منتج">
+          </div>
+
+          <div class="filter-group is-open">
+            <button type="button" class="filter-group-toggle" aria-expanded="true">
+              <h3>التصنيف</h3>
+              <span class="toggle-caret" aria-hidden="true"></span>
+            </button>
+            <div class="filter-group-body">
+              <ul class="category-list" id="categoryList"></ul>
+            </div>
+          </div>
+
+          <div class="filter-group is-open">
+            <button type="button" class="filter-group-toggle" aria-expanded="true">
+              <h3>السعر</h3>
+              <span class="toggle-caret" aria-hidden="true"></span>
+            </button>
+            <div class="filter-group-body">
+              <div class="price-slider">
+                <div class="price-track"></div>
+                <div class="price-range-fill" id="priceRangeFill"></div>
+                <input type="range" id="priceMin" class="range-input" aria-label="أدنى سعر">
+                <input type="range" id="priceMax" class="range-input" aria-label="أعلى سعر">
+              </div>
+              <div class="price-values">
+                <span id="priceMinLabel">0</span>
+                <span id="priceMaxLabel">0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <button type="button" class="filter-group-toggle" aria-expanded="false">
+              <h3>اللون</h3>
+              <span class="toggle-caret" aria-hidden="true"></span>
+            </button>
+            <div class="filter-group-body">
+              <div class="color-filters" id="colorFilters"></div>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <button type="button" class="filter-group-toggle" aria-expanded="false">
+              <h3>المقاس</h3>
+              <span class="toggle-caret" aria-hidden="true"></span>
+            </button>
+            <div class="filter-group-body">
+              <div class="size-filters" id="sizeFilters"></div>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <button type="button" class="filter-group-toggle" aria-expanded="false">
+              <h3>التقييم</h3>
+              <span class="toggle-caret" aria-hidden="true"></span>
+            </button>
+            <div class="filter-group-body">
+              <div class="rating-filters" id="ratingFilters"></div>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h3>التوفر</h3>
+            <label class="availability-toggle">
+              <input type="checkbox" id="availabilityToggle">
+              متوفر بالمخزون فقط
+            </label>
+          </div>
+
+          <button type="button" class="btn btn-primary sidebar-apply-btn" id="sidebarApplyBtn">
+            عرض النتائج
+          </button>
+
+        </aside>
+        </div>
+
+        <div class="shop-content">
+
+          <div class="shop-toolbar-top shop-toolbar">
+            <div class="shop-toolbar-left">
+              <span class="shop-results-count" id="resultsCount"></span>
+            </div>
+            <div class="shop-toolbar-right">
+              <select id="sortSelect" class="filter-select" aria-label="ترتيب حسب">
+                <option value="">الأحدث</option>
+                <option value="priceAsc">السعر: من الأقل للأعلى</option>
+                <option value="priceDesc">السعر: من الأعلى للأقل</option>
+                <option value="nameAsc">الاسم: أ - ي</option>
+              </select>
+              <div class="grid-view-switch" id="gridViewSwitch">
+                <button type="button" class="view-btn" data-cols="2" aria-label="عمودين">2</button>
+                <button type="button" class="view-btn is-active" data-cols="3" aria-label="3 أعمدة">3</button>
+                <button type="button" class="view-btn" data-cols="4" aria-label="4 أعمدة">4</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="active-filters" id="activeFilters" hidden></div>
+
+          <div id="productsGrid" class="products-grid cols-3" aria-live="polite"></div>
+
+          <div id="emptyState" class="empty-state" hidden>
+
+            <p class="empty-title">
+              لا توجد نتائج.
+            </p>
+
+            <p class="empty-subtitle">
+              جرّب كلمات بحث مختلفة أو غيّر التصنيف.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <button type="button" class="mobile-filter-fab" id="mobileFilterFab">
+      ⚲ الفلاتر
+    </button>
+    <div class="filter-sheet-overlay" id="filterSheetOverlay" hidden></div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+
+      
+      <div class="footer-brand">
+        <h2>MOODY STORE</h2>
+
+        <p>
+          تفاصيل أوضح، تجربة أفضل، وتسوق يليق بذوقك.
+        </p>
+
+        <div class="footer-socials">
+
+          <a href="https://instagram.com/evilxmody" target="_blank" aria-label="Instagram">
+            <img src="assets/icon/social/insta.png" alt="Instagram">
+          </a>
+
+          <a href="https://facebook.com/evilxmody" target="_blank" aria-label="Facebook">
+            <img src="assets/icon/social/facebook.png" alt="Facebook">
+          </a>
+
+          <a href="https://tiktok.com/@evilxmody0" target="_blank" aria-label="TikTok">
+            <img src="assets/icon/social/tik.png" alt="TikTok">
+          </a>
+
+          <a href="https://wa.me/201096817968" target="_blank" aria-label="WhatsApp">
+            <img src="assets/icon/social/wa.png" alt="WhatsApp">
+
+            <a href="https://github.com/evilxmody" target="_blank" aria-label="github">
+              <img src="assets/icon/social/2.png" alt="github">
+            </a>
+
+        </div>
+      </div>
+
+      
+      <div class="footer-links">
+        <h4>Company</h4>
+
+        <a href="contact.html">
+          <img src="assets/icon/footer/support.png" alt="">
+          Contact Us
+        </a>
+
+        <a href="about.html">
+          <img src="assets/icon/footer/about.png" alt="">
+          About Us
+        </a>
+
+        <a href="track.html">
+          <img src="assets/icon/footer/track.png" alt="">
+          Track Order
+        </a>
+
+        <a href="shipping-returns.html">
+          <img src="assets/icon/footer/ret.png" alt="">
+          Shipping & Returns
+        </a>
+
+        <a href="privacy.html">
+          <img src="assets/icon/footer/privacy.png" alt="">
+          Privacy Policy
+        </a>
+
+        <a href="terms.html">
+          <img src="assets/icon/footer/terms.png" alt="">
+          Terms & Conditions
+        </a>
+      </div>
+
+      
+      <div class="footer-links">
+        <h4>Support</h4>
+
+        <a href="contact.html">
+          <img src="assets/icon/footer/sup.png" alt="">
+          Contact Us
+        </a>
+
+        <a href="privacy.html">
+          <img src="assets/icon/footer/privacy.png" alt="">
+          Privacy
+        </a>
+
+        <a href="terms.html">
+          <img src="assets/icon/footer/term.png" alt="">
+          Terms
+        </a>
+
+        <a href="faq.html">
+          <img src="assets/icon/footer/faq.png" alt="">
+          FAQ
+        </a>
+      </div>
+
+      
+      <div class="footer-payment">
+
+        <h4>Payment Methods</h4>
+
+        <div class="payment-icons">
+
+          <a href="#">
+            <img src="assets/icon/payments/visa.png" alt="Visa">
+          </a>
+
+          <a href="#">
+            <img src="assets/icon/payments/master.png" alt="Mastercard">
+          </a>
+
+          <a href="#">
+            <img src="assets/icon/payments/instapay.png" alt="InstaPay">
+          </a>
+
+          <a href="#">
+            <img src="assets/icon/payments/vodafone-cash.svg" alt="Vodafone Cash">
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+      <span>Designed by EVIL</span>
+
+      <span>© 2026 MOODY STORE</span>
+
+    </div>
+  </footer>
+
+  <div id="drawerOverlay" class="drawer-overlay" hidden></div>
+
+  <aside id="cartDrawer" class="drawer" aria-hidden="true">
+
+    <header class="drawer-head">
+
+      <h2 class="drawer-title">سلة المشتريات</h2>
+
+      <button id="cartClose" class="icon-btn" type="button">
+        ✕
+      </button>
+
+    </header>
+
+    <div id="cartItems" class="drawer-body"></div>
+
+    <footer class="drawer-foot">
+
+      <div class="totals">
+
+        <div class="totals-row">
+
+          <span>الإجمالي</span>
+
+          <strong id="cartTotal">0</strong>
+
+        </div>
+
+      </div>
+
+      <div class="drawer-actions">
+
+        <a href="/checkout.html" class="btn btn-primary">
+          إتمام الطلب
+        </a>
+
+        <button id="cartClear" class="btn btn-ghost" type="button">
+          تفريغ
+        </button>
+
+      </div>
+
+    </footer>
+
+  </aside>
+  
+  <div id="toastHost" class="toast-host" aria-live="polite"></div>
+
+<button id="aiLauncher" class="ai-launcher">
+    <img src="assets/icon/randoms/AI.png" alt="">
+    <span> </span>
+</button>
+</body>
+</html>

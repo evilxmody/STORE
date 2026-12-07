@@ -2,47 +2,158 @@
 <html lang="ar" dir="rtl">
 
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description"
-    content="MOODY STORE - Premium fashion essentials with timeless style, luxury quality and modern shopping experience." />
+  <link rel="manifest" href="site.webmanifest">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <meta name="keywords" content="MOODY STORE, Fashion, Clothing, Luxury, Streetwear, Egypt" />
+  <title>MOODY STORE | Premium Fashion & Luxury Clothing</title>
+
+  <meta name="title" content="MOODY STORE | Premium Fashion & Luxury Clothing">
+
+  <meta name="description"
+    content="Discover premium fashion at MOODY STORE. Shop luxury clothing inspired by Scandinavian minimalism, timeless essentials, and modern streetwear.">
+
+  <meta name="keywords"
+    content="MOODY STORE, Premium Fashion, Luxury Clothing, Streetwear, Men's Fashion, Women's Fashion, Minimal Fashion, Online Clothing Store, Egypt">
 
   <meta name="author" content="MOODY STORE">
 
-  <meta property="og:title" content="MOODY STORE">
+  <meta name="robots" content="index, follow, max-image-preview:large">
 
-  <meta property="og:description" content="Premium Fashion Essentials" />
+  <meta name="theme-color" content="#0B0B0D">
 
+  <meta name="application-name" content="MOODY STORE">
+  <meta name="apple-mobile-web-app-title" content="MOODY STORE">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <link rel="canonical" href="https://evilxmody.github.io/STORE/">
+
+  
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MOODY STORE">
+  <meta property="og:title" content="MOODY STORE | Premium Fashion & Luxury Clothing">
+  <meta property="og:description" content="Luxury fashion inspired by Scandinavian minimalism.">
+  <meta property="og:url" content="https://evilxmody.github.io/STORE/">
+  <meta property="og:image" content="https://evilxmody.github.io/STORE/assets/images/mody.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
 
-  <meta property="og:image" content="assets/images/evil-logo.png">
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MOODY STORE | Premium Fashion & Luxury Clothing">
+  <meta name="twitter:description" content="Luxury fashion inspired by Scandinavian minimalism.">
+  <meta name="twitter:image" content="https://evilxmody.github.io/STORE/assets/images/mody.png">
 
-  <meta property="og:locale" content="ar_EG">
+  <link rel="icon" href="assets/images/mody.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/images/mody.png">
 
-  <title>MOODY STORE | Premium Fashion</title>
 
-<link rel="stylesheet" href="css/main.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+    rel="stylesheet">
 
-  <link rel="icon" href="assets/images/evil-logo.png" type="image/png" />
+
+  <link rel="preload" as="image" href="assets/images/hero1.png">
+
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components/components.css">
+  <link rel="stylesheet" href="css/components/cart-drawer.css">
+  <link rel="stylesheet" href="css/components/variant-modal.css">
+  <link rel="stylesheet" href="css/components/welcome-modal.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/MODY-AI/ai-chat.css">
+  <link rel="stylesheet" href="css/pages/products.css">
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    #products {
+      scroll-margin-top: calc(var(--header-height) + var(--promo-height) + 16px);
+    }
+  </style>
+
+  <noscript>
+    <style>
+      .hero-eyebrow,
+      .hero-title-line,
+      .hero-rule,
+      .hero-text,
+      .hero-actions,
+      .hero-media-frame,
+      .hero-card {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+      }
+
+      .hero-media-frame::before {
+        display: none !important;
+      }
+    </style>
+  </noscript>
+
   <script src="js/store-data.js" defer></script>
   <script src="js/store-core.js" defer></script>
   <script src="js/store.js" defer></script>
+  <script src="/MODY-AI/prompts.js" defer></script>
+  <script src="/MODY-AI/context.js" defer></script>
+  <script src="/MODY-AI/memory.js" defer></script>
+  <script src="/MODY-AI/ai-search.js" defer></script>
+  <script src="/MODY-AI/actions.js" defer></script>
+  <script src="/MODY-AI/ai-ui.js" defer></script>
+  <script src="/MODY-AI/ai-chat.js" defer></script>
+  <script src="js/main.js" defer></script>
+
+  <script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"MOODY STORE",
+  "url":"https://evilxmody.github.io/STORE/",
+  "logo":"https://evilxmody.github.io/STORE/assets/images/mody.png",
+  "image":"https://evilxmody.github.io/STORE/assets/images/mody.png",
+  "description":"Premium Fashion Store",
+  "sameAs":[
+    "https://github.com/evilxmody",
+    "https://instagram.com/evilxmody",
+    "https://facebook.com/evilxmody"
+  ]
+}
+</script>
+
+  <script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "url":"https://evilxmody.github.io/STORE/",
+  "name":"MOODY STORE",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://evilxmody.github.io/STORE/shop.html?search={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+
 </head>
 
 <body>
 
-  <!-- ===========================
-       HEADER
-  ============================ -->
+
+  
 
   <header class="app-header">
 
     <div class="container header-row">
 
-      <a href="index.html" class="brand">
-        <img src="assets/images/logo.png" alt="MOODY STORE" class="brand-logo">
+      <a href="admin/admin.html" class="brand">
+        <img src="assets/images/mody.png" alt="MOODY STORE" class="brand-logo">
 
         <div class="brand-text">
           <span class="brand-name">MOODY STORE</span>
@@ -52,10 +163,9 @@
 
       <nav class="nav">
         <a href="#" class="nav-link active">Home</a>
-        <a href="#products" class="nav-link">Shop</a>
+        <a href="shop.html" class="nav-link">Shop</a>
         <a href="#categories" class="nav-link">Categories</a>
-        <a href="#">New</a>
-        <a href="#">Contact</a>
+        <a href="contact.html">Contact</a>
       </nav>
 
       <div class="header-search">
@@ -63,25 +173,26 @@
       </div>
 
       <div class="header-actions">
+        <button class="icon-btn" type="button" id="accountOpen" aria-label="تسجيل العميل" title="الحساب">
+          <span class="icon" aria-hidden="true" data-icon="user"></span>
+        </button>
 
-        <button class="icon-btn">
+        <button class="icon-btn" type="button" aria-label="المفضلة" title="المفضلة"
+          onclick="window.location.href='wishlist.html'">
           ❤️
         </button>
 
-        <button id="themeToggle" class="icon-btn">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="تبديل الوضع" title="الوضع">
           🌙
         </button>
 
-        <button id="cartOpen" class="icon-btn cart-btn" type="button">
-
+        <button id="cartOpen" class="icon-btn cart-btn" type="button" aria-label="فتح السلة" title="السلة">
           🛒
-
           <span id="cartCount" class="badge">0</span>
-
         </button>
 
-        <button class="icon-btn menu-toggle">
-          ☰
+        <button class="icon-btn menu-toggle" type="button" id="mobileNavOpen" aria-label="القائمة" title="القائمة">
+          <span class="icon" aria-hidden="true" data-icon="menu"></span>
         </button>
 
       </div>
@@ -90,24 +201,27 @@
   </header>
 
 
-  <!-- ===========================
-       HERO
-  ============================ -->
+  
 
-  <section class="hero">
+  <section class="hero" id="hero">
+
+    <div class="hero-noise" aria-hidden="true"></div>
 
     <div class="container hero-grid">
 
       <div class="hero-content">
 
-        <div class="hero-badge">
-          ✨ New Collection 2026
-        </div>
+        <span class="hero-eyebrow">
+          <i class="hero-eyebrow-dot" aria-hidden="true"></i>
+          New Collection — 2026
+        </span>
 
         <h1 class="hero-title">
-          Wear Your
-          <span>Mood</span>
+          <span class="hero-title-line">Wear Your</span>
+          <span class="hero-title-line hero-title-accent">Mood</span>
         </h1>
+
+        <span class="hero-rule" aria-hidden="true"></span>
 
         <p class="hero-text">
           Premium streetwear designed with minimal aesthetics and luxury quality.
@@ -115,26 +229,27 @@
 
         <div class="hero-actions">
 
-          <a href="#products" class="btn btn-primary">
+          <a href="shop.html" class="btn btn-primary">
             Shop Now
           </a>
 
-          <a href="#categories" class="btn btn-secondary">
+          <a href="#products" class="btn btn-secondary">
             Explore
+            <span class="hero-btn-arrow" aria-hidden="true">→</span>
           </a>
 
         </div>
 
       </div>
 
-      <div class="hero-image">
+      <div class="hero-media" data-hero-parallax>
 
-        <img src="assets/images/hero1.png" alt="Hero">
-
-        <div class="hero-card">
-          <strong>Free Shipping</strong>
-          <span>Orders over 1500 EGP</span>
+        <div class="hero-media-frame">
+          <img src="assets/images/hero1.png" alt="Hero" class="hero-media-img">
+          <div class="hero-media-overlay" aria-hidden="true"></div>
         </div>
+
+
 
       </div>
 
@@ -143,9 +258,7 @@
   </section>
 
 
-  <!-- ===========================
-       PRODUCTS
-  ============================ -->
+  
 
   <section class="section" id="products">
 
@@ -163,9 +276,9 @@
           </p>
         </div>
 
-        <button class="btn btn-outline">
+        <a href="shop.html" class="btn btn-outline">
           View All
-        </button>
+        </a>
 
       </div>
 
@@ -191,180 +304,341 @@
 
 
   <main class="container main">
-  
-      <!-- ===========================
-         CATEGORIES
-    ============================ -->
 
-      <section class="categories" id="categories">
+    
 
-        <div class="section-head">
+    <section class="categories section" id="categories">
 
-          <span>COLLECTIONS</span>
+      <div class="section-head center">
 
-          <h2>
-            Shop by Category
-          </h2>
+        <span class="section-badge">COLLECTIONS</span>
 
+        <h2 class="section-title">
+          Shop by Category
+        </h2>
+
+        <p class="section-subtitle">
+          Discover premium essentials crafted for every style.
+        </p>
+
+      </div>
+
+      <div class="categories-grid">
+
+        <a href="shop.html" class="category-card">
+
+          <img src="assets/images/glasses (1).jpg" alt="Hoodies">
+
+          <div class="category-overlay">
+
+            <span class="category-label">
+              New Season
+            </span>
+
+            <h3>others</h3>
+
+            <button class="category-btn">
+              Shop Collection →
+            </button>
+
+          </div>
+
+        </a>
+
+        <a href="shop.html" class="category-card">
+
+          <img src="assets/images/polo2.jpg" alt="T-Shirts">
+
+          <div class="category-overlay">
+
+            <span class="category-label">
+              Best Seller
+            </span>
+
+            <h3>T-SHIRTS</h3>
+
+            <button class="category-btn">
+              Shop Collection →
+            </button>
+
+          </div>
+
+        </a>
+
+        <a href="shop.html" class="category-card">
+
+          <img src="assets/images/bagy1.jpg" alt="Pants">
+
+          <div class="category-overlay">
+
+            <span class="category-label">
+              Trending
+            </span>
+
+            <h3>PANTS</h3>
+
+            <button class="category-btn">
+              Shop Collection →
+            </button>
+
+          </div>
+
+        </a>
+
+        <a href="shop.html" class="category-card">
+
+          <img src="assets/images/lacoste1.jpg" alt="Accessories">
+
+          <div class="category-overlay">
+
+            <span class="category-label">
+              Premium
+            </span>
+
+            <h3>ACCESSORIES</h3>
+
+            <button class="category-btn">
+              Shop Collection →
+            </button>
+
+          </div>
+
+        </a>
+
+      </div>
+
+    </section>
+
+    
+
+    <section class="features">
+
+      <article class="feature-card">
+
+        <div class="feature-icon">
+          🚚
         </div>
 
-        <div class="categories-grid">
+        <h3>Free Shipping</h3>
 
-          <a href="#" class="category-card">
+        <p>Orders over 1500 EGP</p>
 
-            <img src="assets/images/boxfit (4).jpg">
+      </article>
 
-            <div class="category-overlay">
-              <h3>HOODIES</h3>
-              <span>SHOP NOW →</span>
-            </div>
+      <article class="feature-card">
 
-          </a>
-
-          <a href="#" class="category-card">
-
-            <img src="assets/images/polo2.jpg">
-
-            <div class="category-overlay">
-              <h3>T-SHIRTS</h3>
-              <span>SHOP NOW →</span>
-            </div>
-
-          </a>
-
-          <a href="#" class="category-card">
-
-            <img src="assets/images/bagy1.jpg">
-
-            <div class="category-overlay">
-              <h3>PANTS</h3>
-              <span>SHOP NOW →</span>
-            </div>
-
-          </a>
-
-          <a href="#" class="category-card">
-
-            <img src="assets/images/lacoste1.jpg">
-
-            <div class="category-overlay">
-              <h3>ACCESSORIES</h3>
-              <span>SHOP NOW →</span>
-            </div>
-
-          </a>
-
+        <div class="feature-icon">
+          🔄
         </div>
 
-      </section>
+        <h3>Easy Returns</h3>
 
+        <p>14 Day Return</p>
 
-      <!-- ===========================
-         FEATURES
-    ============================ -->
+      </article>
 
-      <section class="features">
+      <article class="feature-card">
 
-        <article class="feature-card">
+        <div class="feature-icon">
+          🔒
+        </div>
 
-          <div class="feature-icon">
-            🚚
-          </div>
+        <h3>Secure Payment</h3>
 
-          <h3>Free Shipping</h3>
+        <p>100% Secure Checkout</p>
 
-          <p>Orders over 1500 EGP</p>
+      </article>
 
-        </article>
-
-        <article class="feature-card">
-
-          <div class="feature-icon">
-            🔄
-          </div>
-
-          <h3>Easy Returns</h3>
-
-          <p>14 Day Return</p>
-
-        </article>
-
-        <article class="feature-card">
-
-          <div class="feature-icon">
-            🔒
-          </div>
-
-          <h3>Secure Payment</h3>
-
-          <p>100% Secure Checkout</p>
-
-        </article>
-
-      </section>
+    </section>
 
   </main>
 
-  <div id="drawerOverlay"></div>
-  <aside id="cartDrawer"></aside>
-  <div id="toastHost"></div>
-<footer class="site-footer">
+  <footer class="footer">
+    <div class="footer-container">
 
-  <div class="container">
+      
+      <div class="footer-brand">
+        <h2>MOODY STORE</h2>
 
-    <p>© 2026 MOODY STORE. All rights reserved.</p>
+        <p>
+          تفاصيل أوضح، تجربة أفضل، وتسوق يليق بذوقك.
+        </p>
 
-  </div>
+        <div class="footer-socials">
 
-</footer>
+          <a href="https://instagram.com/evilxmody" target="_blank" aria-label="Instagram">
+            <img src="assets/icon/social/insta.png" alt="Instagram">
+          </a>
 
-<div id="drawerOverlay" class="drawer-overlay" hidden></div>
+          <a href="https://facebook.com/evilxmody" target="_blank" aria-label="Facebook">
+            <img src="assets/icon/social/facebook.png" alt="Facebook">
+          </a>
 
-<aside id="cartDrawer" class="drawer" aria-hidden="true">
+          <a href="https://tiktok.com/@evilxmody0" target="_blank" aria-label="TikTok">
+            <img src="assets/icon/social/tik.png" alt="TikTok">
+          </a>
 
-  <header class="drawer-head">
+          <a href="https://wa.me/201096817968" target="_blank" aria-label="WhatsApp">
+            <img src="assets/icon/social/wa.png" alt="WhatsApp">
 
-    <h2 class="drawer-title">سلة المشتريات</h2>
+            <a href="https://github.com/evilxmody" target="_blank" aria-label="github">
+              <img src="assets/icon/social/2.png" alt="github">
+            </a>
 
-    <button id="cartClose" class="icon-btn" type="button">
-      ✕
-    </button>
+        </div>
+      </div>
 
-  </header>
+      
+      <div class="footer-links">
+        <h4>Company</h4>
 
-  <div id="cartItems" class="drawer-body"></div>
+        <a href="contact.html">
+          <img src="assets/icon/footer/support.png" alt="">
+          Contact Us
+        </a>
 
-  <footer class="drawer-foot">
+        <a href="about.html">
+          <img src="assets/icon/footer/about.png" alt="">
+          About Us
+        </a>
 
-    <div class="totals">
+        <a href="track.html">
+          <img src="assets/icon/footer/track.png" alt="">
+          Track Order
+        </a>
 
-      <div class="totals-row">
+        <a href="shipping-returns.html">
+          <img src="assets/icon/footer/ret.png" alt="">
+          Shipping & Returns
+        </a>
 
-        <span>الإجمالي</span>
+        <a href="privacy.html">
+          <img src="assets/icon/footer/privacy.png" alt="">
+          Privacy Policy
+        </a>
 
-        <strong id="cartTotal">0</strong>
+        <a href="terms.html">
+          <img src="assets/icon/footer/terms.png" alt="">
+          Terms & Conditions
+        </a>
+      </div>
+
+      
+      <div class="footer-links">
+        <h4>Support</h4>
+
+        <a href="contact.html">
+          <img src="assets/icon/footer/sup.png" alt="">
+          Contact Us
+        </a>
+
+        <a href="privacy.html">
+          <img src="assets/icon/footer/privacy.png" alt="">
+          Privacy
+        </a>
+
+        <a href="terms.html">
+          <img src="assets/icon/footer/term.png" alt="">
+          Terms
+        </a>
+
+        <a href="faq.html">
+          <img src="assets/icon/footer/faq.png" alt="">
+          FAQ
+        </a>
+      </div>
+
+      
+      <div class="footer-payment">
+
+        <h4>Payment Methods</h4>
+
+        <div class="payment-icons">
+
+          <a href="#">
+            <img src="assets/icon/payments/visa.png" alt="Visa">
+          </a>
+
+          <a href="#">
+            <img src="assets/icon/payments/master.png" alt="Mastercard">
+          </a>
+
+          <a href="#">
+            <img src="assets/icon/payments/instapay.png" alt="InstaPay">
+          </a>
+
+          <a href="#">
+            <img src="assets/icon/payments/vodafone-cash.svg" alt="Vodafone Cash">
+          </a>
+        </div>
 
       </div>
 
     </div>
 
-    <div class="drawer-actions">
+    <div class="footer-bottom">
 
-      <a href="checkout.html" class="btn btn-primary">
-        إتمام الطلب
-      </a>
+      <span>Designed by EVIL</span>
 
-      <button id="cartClear" class="btn btn-ghost" type="button">
-        تفريغ
-      </button>
+      <span>© 2026 MOODY STORE</span>
+
+    </div>
+  </footer>
+
+ <div id="drawerOverlay" class="drawer-overlay" hidden></div>
+
+<aside id="cartDrawer" class="drawer" aria-hidden="true">
+
+    <header class="drawer-head">
+
+        <h2 class="drawer-title">Shopping Cart</h2>
+
+        <button id="cartClose" class="icon-btn" type="button">
+            ✕
+        </button>
+
+    </header>
+
+    <div id="cartItems" class="drawer-body">
 
     </div>
 
-  </footer>
+    <footer class="drawer-foot">
+
+        <div class="totals">
+
+            <div class="totals-row">
+
+                <span>Total</span>
+
+                <strong id="cartTotal">0 EGP</strong>
+
+            </div>
+
+        </div>
+
+        <div class="drawer-actions">
+
+            <a href="checkout.html" class="btn btn-primary">
+                Checkout
+            </a>
+
+            <button id="cartClear" class="btn btn-ghost" type="button">
+                Clear Cart
+            </button>
+
+        </div>
+
+    </footer>
 
 </aside>
 
-<div id="toastHost" class="toast-host" aria-live="polite"></div>
+  <div id="toastHost" class="toast-host" aria-live="polite"></div>
 
+<button id="aiLauncher" class="ai-launcher">
+    <img src="assets/icon/randoms/AI.png" alt="">
+    <span>ASK MODY </span>
+</button>
 </body>
-</html> 
+
+</html>

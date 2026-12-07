@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishlist | MOODY STORE</title>
+
+    <link rel="stylesheet" href="css/core/base.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components/components.css">
+    <link rel="stylesheet" href="css/pages/product-cards.css">
+    <link rel="stylesheet" href="css/pages/products.css">
+    <link rel="stylesheet" href="css//pages/wishlist.css">
+    <link rel="stylesheet" href="css//store.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="promo-bar">
+    🚚 شحن مجاني للطلبات فوق 1500 ج
+</div>
+
+<!-- ===========================
+     HEADER 
+============================ -->
+
+<header class="app-header">
+
+    <div class="container header-row">
+
+        <a href="index.html" class="brand">
+            <img src="assets/images/mody.png" alt="MOODY STORE" class="brand-logo">
+
+            <div class="brand-text">
+                <span class="brand-name">MOODY STORE</span>
+                <span class="brand-tagline">Premium Fashion</span>
+            </div>
+        </a>
+
+        <nav class="nav">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="shop.html" class="nav-link">Shop</a>
+            <a href="index.html#categories" class="nav-link">Categories</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="header-search">
+            <input id="searchInput" class="search-input" type="search" placeholder="Search products...">
+        </div>
+
+        <div class="header-actions">
+            <button class="icon-btn" type="button" id="accountOpen" aria-label="تسجيل العميل" title="الحساب">
+                <span class="icon" aria-hidden="true" data-icon="user"></span>
+            </button>
+
+            <button class="icon-btn" type="button" aria-label="المفضلة" title="المفضلة">
+                ❤️
+            </button>
+
+            <button id="themeToggle" class="icon-btn" type="button" aria-label="تبديل الوضع" title="الوضع">
+                🌙
+            </button>
+
+            <button id="cartOpen" class="icon-btn cart-btn" type="button" aria-label="فتح السلة" title="السلة">
+                🛒
+                <span id="cartCount" class="badge">0</span>
+            </button>
+
+            <button class="icon-btn menu-toggle" type="button" id="mobileNavOpen" aria-label="القائمة" title="القائمة">
+                <span class="icon" data-icon="menu" aria-hidden="true"></span>
+            </button>
+
+        </div>
+    </div>
+
+</header>
+
+<header class="page-header">
+
+    <div class="container">
+
+        <div class="wishlist-title">
+
+            <span class="eyebrow">
+                Wishlist
+            </span>
+
+            <h1>Your Favorites</h1>
+
+            <p>
+                Save your favorite pieces and come back anytime.
+            </p>
+
+        </div>
+
+        <div class="wishlist-stats">
+
+            <div class="stat-card">
+
+                <i class="fa-regular fa-heart"></i>
+
+                <div>
+
+                    <h3 id="wishlistCount">0</h3>
+
+                    <span>Saved Items</span>
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <i class="fa-solid fa-tag"></i>
+
+                <div>
+
+                    <h3 id="saleCount">0</h3>
+
+                    <span>On Sale</span>
+
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <i class="fa-solid fa-money-bill-wave"></i>
+
+                <div>
+
+                    <h3 id="wishlistTotal">
+                        0 EGP
+                    </h3>
+
+                    <span>Total Value</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+<section class="wishlist-toolbar">
+
+    <div class="container toolbar">
+
+        <input
+                id="wishlistSearch"
+                type="search"
+                placeholder="Search your wishlist..."
+        >
+
+        <select id="wishlistSort">
+
+            <option value="latest">
+                Latest
+            </option>
+
+            <option value="price-low">
+                Price: Low to High
+            </option>
+
+            <option value="price-high">
+                Price: High to Low
+            </option>
+
+            <option value="name">
+                Name
+            </option>
+
+        </select>
+
+        <button
+                id="moveAllCart"
+                class="primary-btn">
+
+            <i class="fa-solid fa-cart-shopping"></i>
+
+            Move All To Cart
+
+        </button>
+
+        <button
+                id="clearWishlist"
+                class="outline-btn">
+
+            Clear Wishlist
+
+        </button>
+
+    </div>
+
+</section>
+
+<main class="wishlist-section">
+
+    <div class="container">
+
+        <div
+                id="wishlistGrid"
+                class="wishlist-grid products-grid cols-3">
+
+        </div>
+
+        <div
+                id="wishlistEmpty"
+                class="wishlist-empty hidden">
+
+            <i class="fa-regular fa-heart"></i>
+
+            <h2>
+                Your wishlist is empty
+            </h2>
+
+            <p>
+
+                Start exploring our latest collection.
+
+            </p>
+
+            <a
+                    href="index.html"
+                    class="primary-btn">
+
+                Continue Shopping
+
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+<div id="drawerOverlay" class="drawer-overlay" hidden></div>
+
+<aside id="cartDrawer" class="drawer" aria-hidden="true">
+
+    <header class="drawer-head">
+
+        <h2 class="drawer-title">سلة المشتريات</h2>
+
+        <button id="cartClose" class="icon-btn" type="button">
+            ✕
+        </button>
+
+    </header>
+
+    <div id="cartItems" class="drawer-body"></div>
+
+    <footer class="drawer-foot">
+
+        <div class="totals">
+
+            <div class="totals-row">
+
+                <span>الإجمالي</span>
+
+                <strong id="cartTotal">0</strong>
+
+            </div>
+
+        </div>
+
+        <div class="drawer-actions">
+
+            <a href="checkout.html" class="btn btn-primary">
+                إتمام الطلب
+            </a>
+
+            <button id="cartClear" class="btn btn-ghost" type="button">
+                تفريغ
+            </button>
+
+        </div>
+
+    </footer>
+
+</aside>
+
+<div id="toastHost" class="toast-host" aria-live="polite"></div>
+
+<script src="js/store-data.js"></script>
+<script src="js/store-core.js"></script>
+<script src="js/store.js"></script>
+<script src="js/wishlist.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const themeToggle = document.getElementById("themeToggle");
+    if (themeToggle) {
+        themeToggle.addEventListener("click", () => {
+            const current = document.documentElement.getAttribute("data-theme") || "light";
+            Storefront.setTheme(current === "dark" ? "light" : "dark");
+        });
+    }
+
+    const overlay = document.getElementById("drawerOverlay");
+    const drawer = document.getElementById("cartDrawer");
+    const openBtn = document.getElementById("cartOpen");
+    const closeBtn = document.getElementById("cartClose");
+    const clearBtn = document.getElementById("cartClear");
+    const itemsHost = document.getElementById("cartItems");
+    const cartTotalEl = document.getElementById("cartTotal");
+    const countEl = document.getElementById("cartCount");
+
+    function formatter() {
+        return Storefront.moneyFormatter(Storefront.getConfig());
+    }
+
+    function renderCart() {
+        const products = Storefront.loadProducts();
+        const cart = Storefront.cartLoad();
+        const count = Storefront.cartCount(cart);
+        if (countEl) countEl.textContent = String(count);
+
+        const subtotal = Storefront.cartSubtotal(products, cart);
+        if (cartTotalEl) cartTotalEl.textContent = formatter().format(subtotal);
+
+        if (!itemsHost) return;
+        itemsHost.innerHTML = "";
+
+        if (!cart.items.length) {
+            const empty = document.createElement("div");
+            empty.className = "empty-state";
+            const p1 = document.createElement("p");
+            p1.className = "empty-title";
+            p1.textContent = "السلة فاضية.";
+            const p2 = document.createElement("p");
+            p2.className = "empty-subtitle";
+            p2.textContent = "اختار منتج واضفه للسلة.";
+            empty.appendChild(p1);
+            empty.appendChild(p2);
+            itemsHost.appendChild(empty);
+            Storefront.hydrateIcons();
+            return;
+        }
+
+        cart.items.forEach((it) => {
+            const product = Storefront.getProductById(products, it.id);
+            if (!product) return;
+
+            const row = document.createElement("div");
+            row.className = "cart-item";
+
+            const thumb = document.createElement("a");
+            thumb.className = "thumb";
+            thumb.href = "product.html?id=" + encodeURIComponent(product.id);
+            const img = document.createElement("img");
+            img.alt = product.name;
+            img.loading = "lazy";
+            Storefront.setImage(img, product.images?.[0]);
+            thumb.appendChild(img);
+
+            const meta = document.createElement("div");
+            meta.className = "cart-meta";
+
+            const titleRow = document.createElement("div");
+            titleRow.className = "cart-title";
+            const link = document.createElement("a");
+            link.href = "product.html?id=" + encodeURIComponent(product.id);
+            link.textContent = product.name;
+            const price = document.createElement("span");
+            price.className = "muted tiny";
+            price.textContent = formatter().format(product.price || 0);
+            titleRow.appendChild(link);
+            titleRow.appendChild(price);
+
+            const qtyRow = document.createElement("div");
+            qtyRow.className = "qty-row";
+
+            const stepper = document.createElement("div");
+            stepper.className = "stepper";
+
+            const minus = document.createElement("button");
+            minus.type = "button";
+            minus.setAttribute("aria-label", "تقليل");
+            minus.innerHTML = '<span class="icon" data-icon="minus"></span>';
+
+            const input = document.createElement("input");
+            input.type = "number";
+            input.min = "1";
+            input.max = "99";
+            input.value = String(it.qty);
+            input.inputMode = "numeric";
+
+            const plus = document.createElement("button");
+            plus.type = "button";
+            plus.setAttribute("aria-label", "زيادة");
+            plus.innerHTML = '<span class="icon" data-icon="plus"></span>';
+
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "btn btn-ghost";
+            remove.title = "حذف";
+            remove.setAttribute("aria-label", "حذف");
+            remove.innerHTML = '<span class="icon" data-icon="trash"></span>';
+
+            function setQty(nextQty) {
+                Storefront.cartSetQtyVariant(product.id, nextQty, { color: it.color, size: it.size });
+                renderCart();
+                Storefront.hydrateIcons();
+            }
+
+            minus.addEventListener("click", () => setQty(Number(input.value) - 1));
+            plus.addEventListener("click", () => setQty(Number(input.value) + 1));
+            input.addEventListener("change", () => setQty(Number(input.value)));
+            remove.addEventListener("click", () => setQty(0));
+
+            stepper.appendChild(minus);
+            stepper.appendChild(input);
+            stepper.appendChild(plus);
+
+            const lineTotal = document.createElement("strong");
+            lineTotal.textContent = formatter().format((product.price || 0) * it.qty);
+
+            qtyRow.appendChild(stepper);
+            qtyRow.appendChild(lineTotal);
+
+            meta.appendChild(titleRow);
+            meta.appendChild(qtyRow);
+            meta.appendChild(remove);
+
+            row.appendChild(thumb);
+            row.appendChild(meta);
+            itemsHost.appendChild(row);
+        });
+
+        Storefront.hydrateIcons();
+    }
+
+    function setOpen(isOpen) {
+        if (!overlay || !drawer) return;
+        overlay.hidden = !isOpen;
+        drawer.classList.toggle("active", isOpen);
+        overlay.classList.toggle("active", isOpen);
+        drawer.setAttribute("aria-hidden", isOpen ? "false" : "true");
+        document.body.style.overflow = isOpen ? "hidden" : "";
+        if (isOpen) renderCart();
+    }
+
+    if (openBtn) openBtn.addEventListener("click", () => setOpen(true));
+    if (closeBtn) closeBtn.addEventListener("click", () => setOpen(false));
+    if (overlay) overlay.addEventListener("click", () => setOpen(false));
+    if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+            Storefront.cartClear();
+            renderCart();
+            Storefront.toast(Storefront.getConfig().name || "تم", "اتمسحت السلة");
+        });
+    }
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") setOpen(false);
+    });
+    window.addEventListener("storefront:change", (e) => {
+        if (e.detail?.kind === "cart") renderCart();
+    });
+
+    renderCart();
+});
+</script>
+
+</body>
+</html>
